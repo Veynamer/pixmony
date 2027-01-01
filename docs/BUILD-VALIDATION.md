@@ -1,30 +1,30 @@
-# Подтверждение сборки Pixmony
+# Pixmony 构建验证
 
-Дата: 1 января 2027.
+日期：2027 年 1 月 1 日。仓库：Veynamer/pixmony，分支：harmonyos。
 
-- Репозиторий: Veynamer/pixmony, GitHub fork darriousliu/PiPixiv; основная ветка harmonyos.
-- Исходная ревизия HAP: 6a605ccde624f229371642f7f63846328db8b511.
-- GitHub Actions: [успешный прогон №11](https://github.com/Veynamer/pixmony/actions/runs/53135942989), задания checks и hap завершились успешно.
-- В сборку включены веб-вход Pixiv с PKCE, ArkWeb, плавающая панель HdsTabs с системным материалом ADAPTIVE, компактная верхняя панель Tabs с размытием и заголовки HdsNavigation/HdsNavDestination с системным материалом. Ленты подгружаются автоматически. Добавлены карточка аккаунта, работы пользователя, просмотр работы с описанием/тегами/статистикой, полноэкранная галерея с жестами и похожие работы.
-- Локально выполнены только проверки без компиляции: согласованность проекта, ресурсов и импортов, семь Python-тестов, семь Node-тестов жизненного цикла WebAuth и автоматической пагинации, git diff --check и проверка скачанного пакета.
-- C++-тесты ядра, компиляция ArkTS и кросс-компиляция C++ выполнены только в GitHub Actions.
-- SDK: HarmonyOS 6.1.1 (24), Command Line Tools 6.1.1.280, Hvigor 6.24.2 — по образцу HeliBoard.
+- [第 16 次 GitHub Actions](https://github.com/Veynamer/pixmony/actions/runs/53149701335) 的 checks 和 hap 均通过。
+- HAP 源码提交：`dc3239c20ad31aadf078fd00de2367e1f0981f3d`。
+- 工具链沿用 HeliBoard：HarmonyOS SDK 6.1.1 (24)、Command Line Tools 6.1.1.280、Hvigor 6.24.2。
+- C++23 为必需标准，禁用编译器扩展；主机核心测试、ArkTS 编译和两种原生架构编译仅在 CI 执行。
+- 本地未编译；项目/资源/导入校验、7 项 Python 测试、13 项 Node 测试及 git diff --check 通过。
 
-Опубликованы ровно два отдельных артефакта без ZIP-обёртки:
+本次包含详情与全屏控件的上下定位修复、瀑布流实测列宽、标题栏显式 HDS 模糊及深色主题搜索图标修复。此前的网页登录、自动分页、账号页、漫画推荐、全屏原图和当前页原图保存也包含在包内。
 
-| Файл | Размер |
+两个构建产物分别发布，均不附加外层 ZIP：
+
+| 文件 | 大小 |
 | --- | ---: |
-| Pixmony-0.1.0-build11-unsigned.hap | 4 472 248 байт |
-| BUILD-INFO.txt | 446 байт |
+| Pixmony-0.1.0-build16-unsigned.hap | 4,571,122 字节 |
+| BUILD-INFO.txt | 511 字节 |
 
-SHA-256 HAP:
+HAP SHA-256：
 
-    e008b2714af83d91a095b36617080afce65eb0a90dfd3a57e5b8784626926a79
+```text
+6be24f796753246930fc965d9074e664b6482c26e0c2248bf847a87f2b4b23f0
+```
 
-После скачивания через GitHub API проверены совпадение SHA-256 с BUILD-INFO.txt, исходная ревизия, целостность пакета, module.json, resources.index, ELF-заголовки libpixmony.so для arm64-v8a (AArch64) и x86_64, наличие байткода ArkUI ets/modules.abc с заголовком PANDA. Внешнего ZIP с вложенным HAP нет; сам формат HAP является ZIP-контейнером приложения. BUILD-INFO.txt скачивается обычным текстом.
+下载后已核对 BUILD-INFO.txt 的源码版本、C++23 标记和哈希；包完整性、module.json、resources.index、PANDA 字节码及 arm64-v8a/x86_64 两种 ELF 头均验证通过。HAP 格式自身是 ZIP 容器，下载文件中没有再次嵌套 HAP。
 
-Локальные копии находятся в /home/vehans/pixmony-artifacts/run-11/.
+本地副本：`/home/vehans/pixmony-artifacts/run-16/`。
 
-Официальные декларации HdsTabsFloatingStyle.systemMaterialEffect, HdsNavigationTitleBarOptions.style.systemMaterialEffect и hdsMaterial из выбранного SDK прочитаны в логе CI; тип и уровень ADAPTIVE передают выбор материала системе. Установка, живая авторизация Pixiv, сеть и внешний вид на устройстве HarmonyOS 7 пока не проверены. HAP не подписан. Это первая версия порта, а не полное соответствие функциям PiPixiv; оставшиеся функции указаны в README и harmony/docs/port-status.md.
-
-第 11 次构建启用共享标题栏的组件级安全区，并移除窄页签的默认垂直内边距，针对 ADB 截图中的顶部重叠和文字裁切问题。CI 编译及下载产物校验通过；修复后的账号和顶部页签外观仍需安装本次 HAP 后复核。
+用户 ADB 截图用于确认旧版本缺陷。第 16 次构建尚未在设备上完成视觉复核；需检查上下控件、卡片尺寸、滚动时最上方标题的模糊、深色图标以及原图查看/保存。编译成功不等于 HarmonyOS 7 运行验证通过；HAP 未签名，安装前需签名。功能范围与剩余项见 README 和 harmony/docs/port-status.md。
