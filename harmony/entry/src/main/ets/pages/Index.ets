@@ -15,7 +15,7 @@ struct Index {
   private open(item: Artwork): void { this.paths.pushPath({ name: 'artwork', param: item }); }
   @Builder
   destination(name: string, param: Object) {
-    if (name === 'artwork') { Detail({ item: param as Artwork }) }
+    if (name === 'artwork') { Detail({ item: param as Artwork, onBookmarkChanged: () => { ++this.epoch; } }) }
   }
   build() {
     Navigation(this.paths) {
@@ -50,7 +50,7 @@ struct Index {
             onOpen: (item: Artwork) => this.open(item) })
         }.tabBar($r('app.string.bookmarks'))
         TabContent() {
-          Account({ onChanged: () => { ++this.epoch; } })
+          Account({ onChanged: () => { this.paths.clear(); ++this.epoch; } })
         }.tabBar($r('app.string.account'))
       }.barMode(BarMode.Fixed).width('100%').height('100%')
     }.title($r('app.string.app_name')).titleMode(NavigationTitleMode.Mini)

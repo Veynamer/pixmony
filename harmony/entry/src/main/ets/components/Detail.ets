@@ -4,6 +4,7 @@ import { ArtworkImage } from './ArtworkImage';
 @Component
 export struct Detail {
   @Prop item: Artwork;
+  onBookmarkChanged: () => void = () => {};
   @State private artwork: Artwork | undefined = undefined;
   @State private busy: boolean = false;
   @State private failed: boolean = false;
@@ -23,7 +24,7 @@ export struct Detail {
       const copy: Artwork = { id: this.artwork.id, title: this.artwork.title, author: this.artwork.author,
         userId: this.artwork.userId, preview: this.artwork.preview, pages: this.artwork.pages,
         bookmarked: !this.artwork.bookmarked, type: this.artwork.type, pageCount: this.artwork.pageCount };
-      this.artwork = copy;
+      this.artwork = copy; this.onBookmarkChanged();
     } catch (_) { this.failed = true; }
     finally { this.busy = false; }
   }
