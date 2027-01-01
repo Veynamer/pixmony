@@ -28,6 +28,10 @@ Huawei отдаёт руководства через JavaScript-приложе�
 
 标题栏统一设置 `enableComponentSafeArea: true`，启用 HDS 标题栏的组件级安全区，处理账号卡片和顶部页签与标题重叠的问题，不使用固定标题高度补偿。依据：所选官方 SDK 的 `HdsNavigationTitleBarOptions` 声明；该属性默认 `false`。48 vp 页签栏将 `SubTabBarStyle.padding` 的上下内边距设为 0，保留左右 8 vp，避免默认上下 17/18 vp 内边距裁切文字；依据：[官方 SubTabBarStyle.padding 文档](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-container-tabcontent.md#padding10)。
 
+针对滚动截图中最上方标题仍为黑色背景的问题，标题栏显式配置 `BlurStrategy.ENABLE`、`ScrollEffectType.GRADIENT_BLUR`、透明背景与 24 vp 模糊半径，关闭随滚动渐变，保留系统 ADAPTIVE 材质；依据所选 SDK 的 `TitleBarStyleOptions`、`ScrollEffectOptions` 和 `HdsNavigationBackgroundStyle`。主页通过 `bindToScrollable` 绑定当前页的控制器，相关容器采用 `clip(false)`，瀑布流使用 `cachedCount(2, true)`，保留视口外缓存项的绘制。参考：[Huawei HdsNavigation 模糊示例](https://developer.huawei.com/consumer/cn/doc/harmonyOS-guides/ui-design-navigation-dynamic-blur-demo/)、[HdsNavigation 顶部背景问题](https://developer.huawei.com/consumer/cn/doc/harmonyos-faqs/faqs-arkui-1095/)、[WaterFlow.cachedCount](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-container-waterflow.md#cachedcount14)。搜索图标显式使用系统前景色，适配深色背景。
+
+瀑布流按实际可用宽度、列数和 8 vp 列间距计算卡片宽度，统一设置 FlowItem、卡片及图片尺寸，避免百分比子项溢出列宽。详情和全屏查看器的上下覆盖控件使用 API 20 的 `layoutGravity(LocalizedAlignment.TOP/BOTTOM)`；`align` 只对齐容器内部内容，不能决定该容器在父 Stack 中的位置。依据：[官方位置属性文档](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-universal-attributes-location.md#layoutgravity20)。
+
 Вход открывается внутри ArkWeb, как WebView в PiPixiv. Обрабатывается только верхнеуровневый возврат pixiv://account, код однократный, PKCE-проверяющая строка живёт в памяти до 10 минут. Отмена и повторный вход сбрасывают попытку. Ошибки сертификата отменяют загрузку через SslErrorHandler.handleCancel(). Приложение не читает пароль и не внедряет JavaScript для извлечения сессии.
 
 作品详情按用户提供的 PiPixiv 截图调整：等比例通栏图片、标题/统计、标签、作者卡片；顶部返回/主页、居中页码和菜单，底部保存/收藏悬浮按钮。按钮由 ArkUI Button、SymbolGlyph 和 backgroundBlurStyle(COMPONENT_THICK) 实现，不自行绘制玻璃材质。顶部控件在交互后 3.5 秒隐藏；全屏查看器也采用覆盖式控件，保留完整图片区域。

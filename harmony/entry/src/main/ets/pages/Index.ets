@@ -14,6 +14,12 @@ import { GlassIconButton } from '../components/GlassIconButton';
 @Component
 struct Index {
   private paths: NavPathStack = new NavPathStack();
+  private illustrations: Scroller = new Scroller();
+  private manga: Scroller = new Scroller();
+  private ranking: Scroller = new Scroller();
+  private following: Scroller = new Scroller();
+  private search: Scroller = new Scroller();
+  private account: ListScroller = new ListScroller();
   @State private selected: number = 0;
   @State private section: number = 0;
   @State private epoch: number = 0;
@@ -24,10 +30,18 @@ struct Index {
     const options = glassTitle($r('app.string.app_name'));
     options.content = {
       title: { mainTitle: $r('app.string.app_name') },
-      menu: { value: [{ content: { icon: new SymbolGlyphModifier($r('sys.symbol.magnifyingglass')),
+      menu: { value: [{ content: { icon: new SymbolGlyphModifier($r('sys.symbol.magnifyingglass'))
+        .fontColor([$r('sys.color.ohos_id_color_text_primary')]),
         label: $r('app.string.search_tab'), action: () => { this.selected = 3; } } }] }
     };
     return options;
+  }
+  private currentScroller(): Scroller {
+    if (this.selected === 0) return this.section === 0 ? this.illustrations : this.manga;
+    if (this.selected === 1) return this.ranking;
+    if (this.selected === 2) return this.following;
+    if (this.selected === 3) return this.search;
+    return this.account;
   }
   @Builder
   destination(name: string, param: Object) {
@@ -62,23 +76,23 @@ struct Index {
           TabContent() {
             Tabs({ index: $$this.section }) {
               TabContent() {
-                Feed({ operation: 'recommended', topInset: 64, epoch: this.epoch, active: this.selected === 0 && this.section === 0,
+                Feed({ operation: 'recommended', scroller: this.illustrations, topInset: 64, epoch: this.epoch, active: this.selected === 0 && this.section === 0,
                   onOpen: (item: Artwork) => this.open(item) })
               }.tabBar(SubTabBarStyle.of($r('app.string.illustrations')).padding({ left: 8, right: 8, top: 0, bottom: 0 }))
               TabContent() {
-                Feed({ operation: 'manga', topInset: 64, epoch: this.epoch, active: this.selected === 0 && this.section === 1,
+                Feed({ operation: 'manga', scroller: this.manga, topInset: 64, epoch: this.epoch, active: this.selected === 0 && this.section === 1,
                   onOpen: (item: Artwork) => this.open(item) })
               }.tabBar(SubTabBarStyle.of($r('app.string.manga')).padding({ left: 8, right: 8, top: 0, bottom: 0 }))
             }.barMode(BarMode.Fixed).barWidth('100%').barHeight(48).barOverlap(true)
               .barBackgroundColor(Color.Transparent).barBackgroundBlurStyle(BlurStyle.COMPONENT_THICK)
-              .width('100%').height('100%')
+              .width('100%').height('100%').clip(false)
           }.tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.house')) }, $r('app.string.home_tab')))
           TabContent() {
-            Feed({ operation: 'ranking', epoch: this.epoch, active: this.selected === 1,
+            Feed({ operation: 'ranking', scroller: this.ranking, epoch: this.epoch, active: this.selected === 1,
               onOpen: (item: Artwork) => this.open(item) })
           }.tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.ranking')) }, $r('app.string.ranking')))
           TabContent() {
-            Feed({ operation: 'following', epoch: this.epoch, active: this.selected === 2,
+            Feed({ operation: 'following', scroller: this.following, epoch: this.epoch, active: this.selected === 2,
               onOpen: (item: Artwork) => this.open(item) })
           }.tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.heart')) }, $r('app.string.new_tab')))
           TabContent() {
@@ -86,12 +100,12 @@ struct Index {
               Search({ value: this.input, placeholder: $r('app.string.search') })
                 .onChange((value: string) => { this.input = value; })
                 .onSubmit((value: string) => { this.query = value; }).margin(16)
-              Feed({ operation: 'search', word: this.query, epoch: this.epoch, active: this.selected === 3,
+              Feed({ operation: 'search', scroller: this.search, word: this.query, epoch: this.epoch, active: this.selected === 3,
                 onOpen: (item: Artwork) => this.open(item) }).layoutWeight(1)
             }.width('100%').height('100%')
           }.tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.magnifyingglass')) }, $r('app.string.search_tab')))
           TabContent() {
-            Account({ epoch: this.epoch, active: this.selected === 4,
+            Account({ scroller: this.account, epoch: this.epoch, active: this.selected === 4,
               onProfile: (id: string, name: string) => this.paths.pushPath({ name: 'user', param: { id: id, name: name } as UserRoute }),
               onBookmarks: () => this.paths.pushPath({ name: 'bookmarks' }), onFollowing: () => { this.selected = 2; },
               onAbout: () => this.paths.pushPath({ name: 'about' }), onWebLogin: () => this.paths.pushPath({ name: 'login' }),
@@ -105,13 +119,14 @@ struct Index {
               materialLevel: hdsMaterial.MaterialLevel.ADAPTIVE
             }
           })
-          .onChange((index: number) => { this.selected = index; }).width('100%').height('100%')
+          .onChange((index: number) => { this.selected = index; }).width('100%').height('100%').clip(false)
         if (this.selected === 0) {
           GlassIconButton({ glyph: $r('sys.symbol.bookmark'), label: $r('app.string.bookmarks'), buttonSize: 56,
             onAction: () => this.paths.pushPath({ name: 'bookmarks' }) }).margin({ right: 16, bottom: 104 })
         }
       }.width('100%').height('100%')
     }.titleBar(this.header()).titleMode(HdsNavigationTitleMode.MINI).hideBackButton(true)
+      .bindToScrollable([this.currentScroller()])
       .mode(NavigationMode.Auto).navDestination(this.destination)
       .width('100%').height('100%').backgroundColor($r('sys.color.ohos_id_color_background'))
   }

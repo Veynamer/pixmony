@@ -4,6 +4,7 @@ import { ArtworkImage } from './ArtworkImage';
 
 @Component
 export struct Account {
+  scroller: ListScroller = new ListScroller();
   onChanged: () => void = () => {};
   onWebLogin: () => void = () => {};
   onProfile: (id: string, name: string) => void = () => {};
@@ -63,7 +64,7 @@ export struct Account {
     }.padding(20).width('100%').onClick(action).focusable(true).accessibilityGroup(true)
   }
   build() {
-    List({ space: 24 }) {
+    List({ space: 24, scroller: this.scroller }) {
       ListItemGroup({ style: ListItemGroupStyle.CARD }) {
         ListItem() {
           Row({ space: 16 }) {
@@ -126,6 +127,6 @@ export struct Account {
           }.width('100%')
         }
       }
-    }.width('100%').height('100%').contentStartOffset(16).contentEndOffset(96).padding({ left: 16, right: 16 })
+    }.width('100%').height('100%').contentStartOffset(16).contentEndOffset(96).padding({ left: 16, right: 16 }).clip(false)
   }
 }

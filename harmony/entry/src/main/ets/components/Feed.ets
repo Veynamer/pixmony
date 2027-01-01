@@ -6,6 +6,7 @@ import { ArtworkCard } from './ArtworkCard';
 
 @Component
 export struct Feed {
+  scroller: Scroller = new Scroller();
   @Prop operation: string = 'recommended';
   @Prop @Watch('invalidate') epoch: number = 0;
   @Prop @Watch('activate') active: boolean = true;
@@ -20,6 +21,7 @@ export struct Feed {
   @State private error: boolean = false;
   @State private count: number = 0;
   @State private columns: string = '1fr 1fr';
+  @State private cardWidth: number = 160;
   private source: ArtworkSource = new ArtworkSource();
   private rows: Artwork[] = [];
   private model: FeedModel = new FeedModel((operation: string, args: RequestArgs) => Client.shared.feed(operation, args),
@@ -57,22 +59,24 @@ export struct Feed {
       Column({ space: 8 }) {
       if (this.count === 0) { Column() { this.status() }.padding({ top: this.topInset }) }
       Refresh({ refreshing: $$this.refreshing }) {
-        WaterFlow() {
+        WaterFlow({ scroller: this.scroller }) {
           LazyForEach(this.source, (item: Artwork) => {
             FlowItem() {
-              ArtworkCard({ item: item, onOpen: this.onOpen })
-            }
+              ArtworkCard({ item: item, cardWidth: this.cardWidth, onOpen: this.onOpen })
+            }.width(this.cardWidth)
           }, (item: Artwork) => item.id)
-        }.columnsTemplate(this.columns).columnsGap(8).rowsGap(16).cachedCount(2)
+        }.columnsTemplate(this.columns).columnsGap(8).rowsGap(16).cachedCount(2, true).clip(false)
           .contentStartOffset(this.topInset).contentEndOffset(this.bottomInset)
           .width('100%').height('100%')
           .onScrollIndex((_first: number, last: number) => this.model.visible(last))
           .onReachEnd(() => this.model.visible(this.count - 1))
           .onAreaChange((_old: Area, area: Area) => {
             const width = Number(area.width);
-            this.columns = width >= 840 ? '1fr 1fr 1fr 1fr' : width >= 600 ? '1fr 1fr 1fr' : '1fr 1fr';
+            const count = width >= 840 ? 4 : width >= 600 ? 3 : 2;
+            this.columns = count === 4 ? '1fr 1fr 1fr 1fr' : count === 3 ? '1fr 1fr 1fr' : '1fr 1fr';
+            this.cardWidth = Math.max(1, (width - (count - 1) * 8) / count);
           })
-      }.layoutWeight(1).onRefreshing(() => { this.model.refresh(); if (!this.busy) this.refreshing = false; })
+      }.layoutWeight(1).clip(false).onRefreshing(() => { this.model.refresh(); if (!this.busy) this.refreshing = false; })
       if (this.count > 0 && this.error) { Column() { this.status() }.padding({ bottom: this.bottomInset }) }
       }.width('100%').height('100%').padding({ left: 16, right: 16 })
       if (this.count > 0 && this.busy && !this.refreshing) {

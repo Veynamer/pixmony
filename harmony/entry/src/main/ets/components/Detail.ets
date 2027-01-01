@@ -113,7 +113,7 @@ export struct Detail {
       Text((this.selected + 1).toString() + ' / ' + (this.artwork?.pages.length ?? 1).toString())
         .fontWeight(FontWeight.Medium).padding({ left: 14, right: 14, top: 10, bottom: 10 })
         .borderRadius(24).backgroundBlurStyle(BlurStyle.COMPONENT_THICK).accessibilityDescription($r('app.string.pages'))
-    }.width('100%').padding(12).align(Alignment.Top)
+    }.width('100%').padding(12).layoutGravity(LocalizedAlignment.TOP)
   }
   @Builder
   actionBar() {
@@ -124,7 +124,7 @@ export struct Detail {
         label: this.artwork?.bookmarked ? $r('app.string.bookmark_remove') : $r('app.string.bookmark_add'),
         marked: this.artwork?.bookmarked ?? false, working: this.busy, available: !this.loading, buttonSize: 56,
         onAction: () => this.bookmark() })
-    }.padding(8).margin({ bottom: 16 }).align(Alignment.Bottom)
+    }.padding(8).margin({ bottom: 16 }).layoutGravity(LocalizedAlignment.BOTTOM)
   }
   @Builder
   stat(icon: Resource, value: string, label: Resource) {

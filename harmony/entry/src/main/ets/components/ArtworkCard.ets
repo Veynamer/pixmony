@@ -5,6 +5,7 @@ import { ArtworkImage } from './ArtworkImage';
 @Component
 export struct ArtworkCard {
   @Prop @Watch('sync') item: Artwork;
+  @Prop cardWidth: number = 160;
   onOpen: (item: Artwork) => void = () => {};
   @State private bookmarked: boolean = false;
   @State private busy: boolean = false;
@@ -34,13 +35,14 @@ export struct ArtworkCard {
     Column() {
       Stack({ alignContent: Alignment.TopStart }) {
         ArtworkImage({ src: this.item.preview })
-          .aspectRatio(this.item.width > 0 && this.item.height > 0 ? Math.max(0.5, Math.min(2, this.item.width / this.item.height)) : 1)
+          .width(this.cardWidth)
+          .height(this.cardWidth / (this.item.width > 0 && this.item.height > 0 ? Math.max(0.5, Math.min(2, this.item.width / this.item.height)) : 1))
           .onClick(() => this.onOpen(this.current())).accessibilityText(this.item.title).focusable(true)
         if (this.item.pageCount > 1) {
           Text(this.item.pageCount.toString()).fontSize(12).padding({ left: 8, right: 8, top: 4, bottom: 4 })
             .margin(8).borderRadius(12).backgroundBlurStyle(BlurStyle.COMPONENT_THICK)
         }
-      }.width('100%')
+      }.width(this.cardWidth)
       Row({ space: 4 }) {
         Column({ space: 4 }) {
           Text(this.item.title).fontSize($r('sys.float.ohos_id_text_size_body1')).fontWeight(FontWeight.Medium)
@@ -58,6 +60,6 @@ export struct ArtworkCard {
         }.width(40).height(40).backgroundColor(Color.Transparent).enabled(!this.busy).onClick(() => this.bookmark())
           .accessibilityText(this.bookmarked ? $r('app.string.bookmark_remove') : $r('app.string.bookmark_add'))
       }.padding(12).width('100%')
-    }.width('100%').backgroundColor($r('sys.color.ohos_id_color_component_normal')).borderRadius(20).clip(true)
+    }.width(this.cardWidth).backgroundColor($r('sys.color.ohos_id_color_component_normal')).borderRadius(20).clip(true)
   }
 }

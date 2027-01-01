@@ -96,9 +96,9 @@ export struct ArtworkViewer {
           Text((this.selected + 1).toString() + ' / ' + this.pages.length.toString())
             .padding(12).borderRadius(24).backgroundBlurStyle(BlurStyle.COMPONENT_THICK)
             .accessibilityDescription($r('app.string.pages'))
-        }.padding(12).width('100%').align(Alignment.Top)
+        }.padding(12).width('100%').layoutGravity(LocalizedAlignment.TOP)
         Text($r('app.string.zoom_help')).fontSize(12).padding(12).borderRadius(20)
-          .backgroundBlurStyle(BlurStyle.COMPONENT_THICK).margin({ bottom: 16 }).align(Alignment.Bottom)
+          .backgroundBlurStyle(BlurStyle.COMPONENT_THICK).margin({ bottom: 16 }).layoutGravity(LocalizedAlignment.BOTTOM)
       }
     }.width('100%').height('100%').backgroundColor(Color.Black)
       .onTouch((event: TouchEvent) => { if (event.type === TouchType.Down) this.showControls(); })
