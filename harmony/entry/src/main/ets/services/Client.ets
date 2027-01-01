@@ -1,0 +1,115 @@
+import core from 'libpixmony.so';
+import { http } from '@kit.NetworkKit';
+import { cryptoFramework } from '@kit.CryptoArchitectureKit';
+import { util } from '@kit.ArkTS';
+import { common } from '@kit.AbilityKit';
+import { Artwork, FeedPage, Session, RequestArgs, RequestPlan } from '../model/Models';
+import { Vault } from './Vault';
+
+export class Client {
+  static readonly shared: Client = new Client();
+  private session?: Session;
+  private savedToken: string = '';
+  private deadline: number = 0;
+  private generation: number = 0;
+  private authFlight?: Promise<void>;
+  private requests: Set<http.HttpRequest> = new Set();
+
+  async init(_context: common.UIAbilityContext): Promise<void> {
+    this.savedToken = await Vault.read();
+  }
+  signedIn(): boolean { return this.savedToken.length > 0; }
+  name(): string { return this.session?.name ?? ''; }
+  private async headers(token: string): Promise<Record<string, string>> {
+    const time = new Date().toISOString().replace(/\.\d{3}Z$/, '+00:00');
+    const digest = cryptoFramework.createMd('MD5');
+    await digest.update({ data: new util.TextEncoder().encodeInto(time +
+      '28c1fdd170a5204386cb1313c7077b34f83e4aaf4aa829ce78c231e05b0bae2c') });
+    const hash = await digest.digest();
+    let hex = '';
+    hash.data.forEach((value: number) => { hex += value.toString(16).padStart(2, '0'); });
+    let result: Record<string, string> = {
+      'User-Agent': 'PixivAndroidApp/5.0.234 (Android 14; Pixmony)',
+      'App-OS': 'android', 'App-OS-Version': '14', 'App-Version': '5.0.234',
+      'Accept-Language': 'en_US', 'App-Accept-Language': 'en',
+      'X-Client-Time': time, 'X-Client-Hash': hex,
+      'Content-Type': 'application/x-www-form-urlencoded'
+    };
+    if (token.length > 0) result['Authorization'] = 'Bearer ' + token;
+    return result;
+  }
+  private async send(plan: RequestPlan, token: string): Promise<string> {
+    const headers = await this.headers(token);
+    const req = http.createHttp();
+    this.requests.add(req);
+    try {
+      const response = await req.request(plan.url, {
+        method: plan.method === 'POST' ? http.RequestMethod.POST : http.RequestMethod.GET,
+        header: headers, extraData: plan.body, expectDataType: http.HttpDataType.STRING,
+        usingCache: false, connectTimeout: 15000, readTimeout: 30000,
+        maxLimit: 8 * 1024 * 1024, maxRedirects: 0
+      });
+      if (response.responseCode === 401) throw new Error('SESSION_EXPIRED');
+      if (response.responseCode < 200 || response.responseCode >= 300) throw new Error('HTTP_ERROR');
+      return response.result as string;
+    } finally { this.requests.delete(req); req.destroy(); }
+  }
+  private plan(operation: string, args: RequestArgs): RequestPlan {
+    return JSON.parse(core.dispatch(operation, JSON.stringify(args))) as RequestPlan;
+  }
+  private async refresh(token: string, generation: number): Promise<void> {
+    const raw = await this.send(this.plan('refresh', { refreshToken: token }), '');
+    const session = JSON.parse(core.dispatch('decodeSession', raw)) as Session;
+    if (generation !== this.generation) throw new Error('STALE');
+    await Vault.save(session.refreshToken);
+    if (generation !== this.generation) throw new Error('STALE');
+    this.session = session;
+    this.savedToken = session.refreshToken;
+    this.deadline = Date.now() + Math.max(0, session.expiresIn - 60) * 1000;
+  }
+  async login(token: string): Promise<void> {
+    if (this.authFlight) await this.authFlight.catch(() => {});
+    const generation = ++this.generation;
+    this.authFlight = this.refresh(token.trim(), generation);
+    try { await this.authFlight; } finally { this.authFlight = undefined; }
+  }
+  private async ensureSession(): Promise<void> {
+    if (this.authFlight) { await this.authFlight; return; }
+    if (this.session && Date.now() < this.deadline) return;
+    if (!this.savedToken) throw new Error('LOGIN_REQUIRED');
+    this.authFlight = this.refresh(this.savedToken, this.generation);
+    try { await this.authFlight; } finally { this.authFlight = undefined; }
+  }
+  async logout(): Promise<void> {
+    ++this.generation;
+    this.requests.forEach((req: http.HttpRequest) => { req.destroy(); });
+    if (this.authFlight) await this.authFlight.catch(() => {});
+    this.session = undefined; this.savedToken = ''; this.deadline = 0;
+    await Vault.clear();
+  }
+  private async call(operation: string, args: RequestArgs): Promise<string> {
+    const generation = this.generation;
+    await this.ensureSession();
+    const actual: RequestArgs = {
+      userId: args.userId ?? this.session?.userId, id: args.id, word: args.word, next: args.next
+    };
+    const plan = this.plan(operation, actual);
+    let raw: string;
+    try { raw = await this.send(plan, this.session?.accessToken ?? ''); }
+    catch (error) {
+      if ((error as Error).message !== 'SESSION_EXPIRED' || generation !== this.generation) throw error;
+      this.deadline = 0;
+      await this.ensureSession();
+      raw = await this.send(plan, this.session?.accessToken ?? '');
+    }
+    if (generation !== this.generation) throw new Error('STALE');
+    return raw;
+  }
+  async feed(operation: string, args: RequestArgs): Promise<FeedPage> {
+    const raw = await this.call(operation, args);
+    return JSON.parse(core.dispatch('decodeFeed', raw)) as FeedPage;
+  }
+  async bookmark(item: Artwork): Promise<void> {
+    await this.call(item.bookmarked ? 'bookmarkDelete' : 'bookmarkAdd', { id: item.id });
+  }
+}

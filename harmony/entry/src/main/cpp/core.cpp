@@ -1,0 +1,101 @@
+#include "core.h"
+#include <stdexcept>
+#include <cctype>
+namespace pixmony {
+namespace {
+const std::string origin = "https://app-api.pixiv.net/";
+std::string Id(const Json &v) {
+    std::string id = v.is_string() ? v.get<std::string>() : v.dump();
+    if (id.empty() || id.size() > 20) throw std::invalid_argument("Invalid ID");
+    for (unsigned char c : id) if (!std::isdigit(c)) throw std::invalid_argument("Invalid ID");
+    return id;
+}
+std::string Image(const Json &v) {
+    if (!v.is_string()) return "";
+    auto s = v.get<std::string>();
+    return s.rfind("https://i.pximg.net/", 0) == 0 ? s : "";
+}
+std::string Next(const Json &v) {
+    if (v.is_null()) return "";
+    const auto s = v.get<std::string>();
+    if (s.empty()) return "";
+    if (s.rfind(origin + "v1/", 0) != 0 && s.rfind(origin + "v2/", 0) != 0)
+        throw std::invalid_argument("Invalid pagination destination");
+    if (s.find_first_of("\r\n\\#") != std::string::npos)
+        throw std::invalid_argument("Invalid pagination URL");
+    return s;
+}
+}
+std::string Encode(const std::string &value) {
+    const char *hex = "0123456789ABCDEF";
+    std::string out;
+    for (unsigned char c : value) {
+        if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+            (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.' || c == '~') out += c;
+        else { out += '%'; out += hex[c >> 4]; out += hex[c & 15]; }
+    }
+    return out;
+}
+Json Plan(const std::string &op, const Json &a) {
+    std::string path, body, method = "GET";
+    bool auth = true;
+    if (op == "recommended") path = "v1/illust/recommended?filter=for_android";
+    else if (op == "ranking") path = "v1/illust/ranking?mode=day&filter=for_android";
+    else if (op == "following") path = "v2/illust/follow?restrict=public";
+    else if (op == "bookmarks") path = "v1/user/bookmarks/illust?restrict=public&user_id=" + Id(a.at("userId"));
+    else if (op == "search") {
+        auto word = a.at("word").get<std::string>();
+        if (word.empty() || word.size() > 1024) throw std::invalid_argument("Invalid search term");
+        path = "v1/search/illust?search_target=partial_match_for_tags&sort=date_desc&filter=for_android&word=" + Encode(word);
+    } else if (op == "detail") path = "v1/illust/detail?illust_id=" + Id(a.at("id"));
+    else if (op == "user") path = "v1/user/illusts?filter=for_android&type=illust&user_id=" + Id(a.at("userId"));
+    else if (op == "bookmarkAdd" || op == "bookmarkDelete") {
+        path = op == "bookmarkAdd" ? "v2/illust/bookmark/add" : "v1/illust/bookmark/delete";
+        method = "POST"; body = "illust_id=" + Id(a.at("id"));
+        if (op == "bookmarkAdd") body += "&restrict=public";
+    } else if (op == "next") {
+        auto url = Next(a.at("next"));
+        if (url.empty()) throw std::invalid_argument("No next page");
+        path = url.substr(origin.size());
+    } else if (op == "refresh") {
+        auto token = a.at("refreshToken").get<std::string>();
+        if (token.empty() || token.size() > 4096) throw std::invalid_argument("Invalid token");
+        method = "POST"; auth = false;
+        body = "client_id=MOBrBDS8blbauoSck0ZfDbtuzpyT&client_secret=lsACyCD94FhDUtGTXi3QzcFE2uU1hqtDaKeqrdwj&grant_type=refresh_token&get_secure_url=1&include_policy=true&refresh_token=" + Encode(token);
+        path = "auth/token";
+    } else throw std::invalid_argument("Unknown operation");
+    return {{"url", (auth ? origin : "https://oauth.secure.pixiv.net/") + path},
+            {"method", method}, {"body", body}, {"authenticated", auth}};
+}
+Json DecodeFeed(const Json &r) {
+    if (r.contains("error")) throw std::runtime_error("Pixiv API error");
+    Json items = Json::array();
+    Json list = r.contains("illust") ? Json::array({r.at("illust")}) : r.at("illusts");
+    for (const auto &i : list) {
+        Json pages = Json::array();
+        if (i.contains("meta_pages")) for (const auto &p : i.at("meta_pages")) {
+            auto url = Image(p.at("image_urls").value("large", Json("")));
+            if (!url.empty()) pages.push_back(url);
+        }
+        auto urls = i.value("image_urls", Json::object());
+        auto preview = Image(urls.value("medium", Json("")));
+        auto large = Image(urls.value("large", Json("")));
+        if (pages.empty() && !large.empty()) pages.push_back(large);
+        auto user = i.value("user", Json::object());
+        items.push_back({{"id", Id(i.at("id"))}, {"title", i.value("title", "")},
+            {"author", user.value("name", "")}, {"userId", Id(user.at("id"))},
+            {"preview", preview}, {"pages", pages}, {"bookmarked", i.value("is_bookmarked", false)},
+            {"type", i.value("type", "illust")}, {"pageCount", i.value("page_count", 1)}});
+    }
+    return {{"items", items}, {"next", Next(r.value("next_url", Json(nullptr)))}};
+}
+Json DecodeSession(const Json &r) {
+    const auto &v = r.contains("response") ? r.at("response") : r;
+    auto access = v.at("access_token").get<std::string>();
+    auto refresh = v.at("refresh_token").get<std::string>();
+    auto expires = v.at("expires_in").get<int>();
+    if (access.empty() || refresh.empty() || expires <= 0) throw std::runtime_error("Invalid session");
+    return {{"accessToken", access}, {"refreshToken", refresh}, {"expiresIn", expires},
+        {"userId", Id(v.at("user").at("id"))}, {"name", v.at("user").value("name", "")}};
+}
+}

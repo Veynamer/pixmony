@@ -1,0 +1,113 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "Pixmony"
+    },
+    {
+      "name": "module_desc",
+      "value": "Pixiv client for HarmonyOS"
+    },
+    {
+      "name": "recommended",
+      "value": "For you"
+    },
+    {
+      "name": "ranking",
+      "value": "Ranking"
+    },
+    {
+      "name": "following",
+      "value": "Following"
+    },
+    {
+      "name": "bookmarks",
+      "value": "Bookmarks"
+    },
+    {
+      "name": "account",
+      "value": "Account"
+    },
+    {
+      "name": "search",
+      "value": "Search Pixiv"
+    },
+    {
+      "name": "load_more",
+      "value": "Load more"
+    },
+    {
+      "name": "retry",
+      "value": "Retry"
+    },
+    {
+      "name": "empty",
+      "value": "No works found"
+    },
+    {
+      "name": "sign_in",
+      "value": "Sign in with a Pixiv refresh token"
+    },
+    {
+      "name": "token_hint",
+      "value": "Pixiv refresh token"
+    },
+    {
+      "name": "connect",
+      "value": "Sign in"
+    },
+    {
+      "name": "sign_out",
+      "value": "Sign out"
+    },
+    {
+      "name": "connected",
+      "value": "Connected to Pixiv"
+    },
+    {
+      "name": "account_help",
+      "value": "Enter a refresh token from your own Pixiv session. It is stored encrypted on this device."
+    },
+    {
+      "name": "login_required",
+      "value": "Sign in to load your Pixiv feed."
+    },
+    {
+      "name": "request_failed",
+      "value": "The request failed. Check your connection and try again."
+    },
+    {
+      "name": "session_expired",
+      "value": "Your session expired. Sign in again."
+    },
+    {
+      "name": "bookmark_add",
+      "value": "Add bookmark"
+    },
+    {
+      "name": "bookmark_remove",
+      "value": "Remove bookmark"
+    },
+    {
+      "name": "pages",
+      "value": "Pages"
+    },
+    {
+      "name": "novels",
+      "value": "Novels"
+    },
+    {
+      "name": "illustrations",
+      "value": "Illustrations"
+    },
+    {
+      "name": "about",
+      "value": "Pixmony · PiPixiv port · Apache-2.0"
+    },
+    {
+      "name": "unsupported",
+      "value": "This feature has not been ported yet."
+    }
+  ]
+}
+

@@ -1,0 +1,113 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "Pixmony"
+    },
+    {
+      "name": "module_desc",
+      "value": "Клиент Pixiv для HarmonyOS"
+    },
+    {
+      "name": "recommended",
+      "value": "Для вас"
+    },
+    {
+      "name": "ranking",
+      "value": "Рейтинг"
+    },
+    {
+      "name": "following",
+      "value": "Подписки"
+    },
+    {
+      "name": "bookmarks",
+      "value": "Закладки"
+    },
+    {
+      "name": "account",
+      "value": "Аккаунт"
+    },
+    {
+      "name": "search",
+      "value": "Поиск в Pixiv"
+    },
+    {
+      "name": "load_more",
+      "value": "Загрузить ещё"
+    },
+    {
+      "name": "retry",
+      "value": "Повторить"
+    },
+    {
+      "name": "empty",
+      "value": "Работы не найдены"
+    },
+    {
+      "name": "sign_in",
+      "value": "Вход с refresh-токеном Pixiv"
+    },
+    {
+      "name": "token_hint",
+      "value": "Refresh-токен Pixiv"
+    },
+    {
+      "name": "connect",
+      "value": "Войти"
+    },
+    {
+      "name": "sign_out",
+      "value": "Выйти"
+    },
+    {
+      "name": "connected",
+      "value": "Вход в Pixiv выполнен"
+    },
+    {
+      "name": "account_help",
+      "value": "Введите refresh-токен собственной сессии Pixiv. Он хранится на устройстве в зашифрованном виде."
+    },
+    {
+      "name": "login_required",
+      "value": "Войдите, чтобы загрузить ленту Pixiv."
+    },
+    {
+      "name": "request_failed",
+      "value": "Не удалось выполнить запрос. Проверьте соединение и повторите."
+    },
+    {
+      "name": "session_expired",
+      "value": "Сессия истекла. Войдите снова."
+    },
+    {
+      "name": "bookmark_add",
+      "value": "Добавить в закладки"
+    },
+    {
+      "name": "bookmark_remove",
+      "value": "Убрать из закладок"
+    },
+    {
+      "name": "pages",
+      "value": "Страницы"
+    },
+    {
+      "name": "novels",
+      "value": "Романы"
+    },
+    {
+      "name": "illustrations",
+      "value": "Иллюстрации"
+    },
+    {
+      "name": "about",
+      "value": "Pixmony · порт PiPixiv · Apache-2.0"
+    },
+    {
+      "name": "unsupported",
+      "value": "Эта функция ещё не перенесена."
+    }
+  ]
+}
+

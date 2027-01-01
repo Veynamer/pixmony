@@ -1,0 +1,77 @@
+name: Build Pixmony HarmonyOS HAP
+on:
+  push:
+    branches: [harmonyos]
+    paths: ['harmony/**', '.github/workflows/build-harmony-hap.yml']
+  pull_request:
+    paths: ['harmony/**', '.github/workflows/build-harmony-hap.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pixmony-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: harmony
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Validate project without SDK
+        run: python3 scripts/check_project.py && python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Test C++ core on CI
+        run: |
+          cmake -S entry/src/main/cpp -B /tmp/pixmony-core -DCMAKE_BUILD_TYPE=Debug
+          cmake --build /tmp/pixmony-core --parallel 2
+          ctest --test-dir /tmp/pixmony-core --output-on-failure
+  hap:
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: harmony
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install HarmonyOS tools 6.1.1.280 (same as HeliBoard)
+        uses: libsdl-org/SDL/.github/actions/setup-harmonyos-toolchain@f4d12869063359f7180d72f5b4a63a93e50b9d8f
+      - name: Install dependencies
+        run: ohpm install --all
+      - name: Build unsigned debug HAP
+        run: |
+          set -o pipefail
+          hvigorw assembleHap --mode module -p module=entry@default -p product=default -p buildMode=debug --no-daemon --stacktrace 2>&1 | tee build.log
+      - name: Record hashes and revision
+        run: |
+          find entry/build -type f -name '*.hap' -exec sha256sum {} + > SHA256SUMS
+          test -s SHA256SUMS
+          echo "Source: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA" > BUILD-INFO.txt
+          echo 'HarmonyOS SDK 6.1.1(24); Command Line Tools 6.1.1.280; Hvigor 6.24.2' >> BUILD-INFO.txt
+          echo 'Unsigned debug HAP; sign before installing. HarmonyOS 7 device testing pending.' >> BUILD-INFO.txt
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: Pixmony-Harmony-debug-${{ github.run_number }}
+          path: |
+            harmony/entry/build/**/outputs/**/*.hap
+            harmony/SHA256SUMS
+            harmony/BUILD-INFO.txt
+          if-no-files-found: error
+          retention-days: 14
+      - name: Upload build diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: Pixmony-diagnostics-${{ github.run_number }}
+          path: |
+            harmony/build.log
+            harmony/.hvigor/report/**
+            harmony/entry/build/**/logs/**
+          if-no-files-found: ignore
+          retention-days: 7

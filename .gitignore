@@ -39,3 +39,17 @@ node_modules/
 .swiftpm-locks
 iosApp/KotlinMultiplatformLinkedPackage/**/.build/
 iosApp/KotlinMultiplatformLinkedPackage/**/.swiftpm/
+
+# HarmonyOS 本地构建和签名数据
+harmony/.hvigor/
+harmony/**/build/
+harmony/**/oh_modules/
+harmony/local.properties
+harmony/**/oh-package-lock.json5
+harmony/**/*.p12
+harmony/**/*.p7b
+harmony/**/*.cer
+harmony/build.log
+harmony/SHA256SUMS
+harmony/BUILD-INFO.txt
+__pycache__/

@@ -1,0 +1,10 @@
+{
+  "modelVersion": "6.0.0",
+  "name": "pixmony",
+  "version": "0.1.0",
+  "description": "ArkUI and C++ port of PiPixiv",
+  "license": "Apache-2.0",
+  "dependencies": {},
+  "devDependencies": {}
+}
+
