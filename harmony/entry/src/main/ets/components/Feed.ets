@@ -53,8 +53,9 @@ export struct Feed {
     }
   }
   build() {
-    Column({ space: 8 }) {
-      if (this.count === 0) { this.status() }
+    Stack({ alignContent: Alignment.Bottom }) {
+      Column({ space: 8 }) {
+      if (this.count === 0) { Column() { this.status() }.padding({ top: this.topInset }) }
       Refresh({ refreshing: $$this.refreshing }) {
         Grid() {
           LazyForEach(this.source, (item: Artwork) => {
@@ -76,6 +77,7 @@ export struct Feed {
             }
           }, (item: Artwork) => item.id)
         }.columnsTemplate(this.columns).columnsGap(8).rowsGap(16).cachedCount(2)
+          .contentStartOffset(this.topInset).contentEndOffset(this.bottomInset)
           .width('100%').height('100%')
           .onScrollIndex((_first: number, last: number) => this.model.visible(last))
           .onReachEnd(() => this.model.visible(this.count - 1))
@@ -84,10 +86,12 @@ export struct Feed {
             this.columns = width >= 840 ? '1fr 1fr 1fr 1fr' : width >= 600 ? '1fr 1fr 1fr' : '1fr 1fr';
           })
       }.layoutWeight(1).onRefreshing(() => { this.model.refresh(); if (!this.busy) this.refreshing = false; })
-      if (this.count > 0 && this.error) { this.status() }
+      if (this.count > 0 && this.error) { Column() { this.status() }.padding({ bottom: this.bottomInset }) }
+      }.width('100%').height('100%').padding({ left: 16, right: 16 })
       if (this.count > 0 && this.busy && !this.refreshing) {
         LoadingProgress().width(24).height(24).accessibilityText($r('app.string.loading'))
+          .margin({ bottom: this.bottomInset + 8 }).backgroundBlurStyle(BlurStyle.COMPONENT_THICK)
       }
-    }.width('100%').height('100%').padding({ top: this.topInset, left: 16, right: 16, bottom: this.bottomInset })
+    }.width('100%').height('100%')
   }
 }

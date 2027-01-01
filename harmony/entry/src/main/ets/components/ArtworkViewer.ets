@@ -5,49 +5,49 @@ struct ZoomableArtwork {
   @Prop src: string = '';
   @Prop @Watch('reset') active: boolean = true;
   onZoom: (zoomed: boolean) => void = () => {};
-  @State private scale: number = 1;
+  @State private zoomScale: number = 1;
   @State private x: number = 0;
   @State private y: number = 0;
   private initialScale: number = 1;
   private initialX: number = 0;
   private initialY: number = 0;
-  private width: number = 1;
-  private height: number = 1;
-  private reset(): void { this.scale = 1; this.x = 0; this.y = 0; this.onZoom(false); }
+  private viewportWidth: number = 1;
+  private viewportHeight: number = 1;
+  private reset(): void { this.zoomScale = 1; this.x = 0; this.y = 0; this.onZoom(false); }
   private constrain(value: number, size: number): number {
-    const limit = (this.scale - 1) * size / 2;
+    const limit = (this.zoomScale - 1) * size / 2;
     return Math.max(-limit, Math.min(limit, value));
   }
   build() {
     Stack() {
       ArtworkImage({ src: this.src, large: true })
-        .scale({ x: this.scale, y: this.scale }).translate({ x: this.x, y: this.y })
+        .scale({ x: this.zoomScale, y: this.zoomScale }).translate({ x: this.x, y: this.y })
     }.width('100%').height('100%').clip(true)
-      .onAreaChange((_old: Area, area: Area) => { this.width = Number(area.width); this.height = Number(area.height); })
+      .onAreaChange((_old: Area, area: Area) => { this.viewportWidth = Number(area.width); this.viewportHeight = Number(area.height); })
       .gesture(GestureGroup(GestureMode.Exclusive,
         TapGesture({ count: 2 }).onAction(() => {
-          if (this.scale > 1) this.reset(); else { this.scale = 2; this.onZoom(true); }
+          if (this.zoomScale > 1) this.reset(); else { this.zoomScale = 2; this.onZoom(true); }
         }),
         GestureGroup(GestureMode.Parallel,
           PinchGesture({ fingers: 2 })
-            .onActionStart(() => { this.initialScale = this.scale; })
+            .onActionStart(() => { this.initialScale = this.zoomScale; })
             .onActionUpdate((event: GestureEvent) => {
-              this.scale = Math.max(1, Math.min(5, this.initialScale * event.scale));
-              this.x = this.constrain(this.x, this.width); this.y = this.constrain(this.y, this.height);
-              this.onZoom(this.scale > 1);
+              this.zoomScale = Math.max(1, Math.min(5, this.initialScale * event.scale));
+              this.x = this.constrain(this.x, this.viewportWidth); this.y = this.constrain(this.y, this.viewportHeight);
+              this.onZoom(this.zoomScale > 1);
             }),
           PanGesture({ fingers: 1 }).tag('image-pan')
             .onActionStart(() => { this.initialX = this.x; this.initialY = this.y; })
             .onActionUpdate((event: GestureEvent) => {
-              if (this.scale > 1) {
-                this.x = this.constrain(this.initialX + event.offsetX, this.width);
-                this.y = this.constrain(this.initialY + event.offsetY, this.height);
+              if (this.zoomScale > 1) {
+                this.x = this.constrain(this.initialX + event.offsetX, this.viewportWidth);
+                this.y = this.constrain(this.initialY + event.offsetY, this.viewportHeight);
               }
             })
         )
       ))
       .onGestureJudgeBegin((info: GestureInfo) => {
-        if (info.tag === 'image-pan' && this.scale <= 1) return GestureJudgeResult.REJECT;
+        if (info.tag === 'image-pan' && this.zoomScale <= 1) return GestureJudgeResult.REJECT;
         return GestureJudgeResult.CONTINUE;
       })
   }

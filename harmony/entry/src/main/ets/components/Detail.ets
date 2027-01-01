@@ -54,7 +54,7 @@ export struct Detail {
       onPageChanged: (index: number) => { this.selected = index; }, onClose: () => { this.fullscreen = false; } })
   }
   @Builder
-  stat(icon: Resource, value: string, label: ResourceStr) {
+  stat(icon: Resource, value: string, label: Resource) {
     Row({ space: 4 }) {
       SymbolGlyph(icon).fontSize(16).fontColor([$r('sys.color.ohos_id_color_text_secondary')])
       Text(value).fontSize($r('sys.float.ohos_id_text_size_body2')).fontColor($r('sys.color.ohos_id_color_text_secondary'))
@@ -86,16 +86,16 @@ export struct Detail {
             Column({ space: 16 }) {
               Text(this.artwork?.title ?? this.item.title).fontSize($r('sys.float.ohos_id_text_size_headline6'))
                 .fontWeight(FontWeight.Bold).width('100%').copyOption(CopyOptions.InApp)
-              Flex({ wrap: FlexWrap.Wrap }) {
+              Flex({ wrap: FlexWrap.Wrap, justifyContent: FlexAlign.SpaceBetween }) {
                 this.stat($r('sys.symbol.eye'), (this.artwork?.views ?? 0).toString(), $r('app.string.views'))
                 this.stat($r('sys.symbol.heart'), (this.artwork?.bookmarks ?? 0).toString(), $r('app.string.bookmarks'))
                 Text((this.artwork?.created ?? '').slice(0, 10)).fontSize($r('sys.float.ohos_id_text_size_body2'))
                   .fontColor($r('sys.color.ohos_id_color_text_secondary'))
-              }.width('100%').justifyContent(FlexAlign.SpaceBetween)
+              }.width('100%')
               Row({ space: 12 }) {
                 if (this.artwork?.avatar) {
                   ArtworkImage({ src: this.artwork?.avatar ?? '' }).width(48).height(48).borderRadius(24).clip(true)
-                } else { SymbolGlyph($r('sys.symbol.person_crop_circle')).fontSize(48) }
+                } else { SymbolGlyph($r('sys.symbol.person')).fontSize(48) }
                 Column({ space: 4 }) {
                   Text(this.artwork?.author ?? this.item.author).fontWeight(FontWeight.Medium).maxLines(2)
                   Text($r('app.string.view_profile')).fontSize($r('sys.float.ohos_id_text_size_body2'))

@@ -68,9 +68,9 @@ export struct Account {
         ListItem() {
           Row({ space: 16 }) {
             if (this.profile?.avatar) {
-              ArtworkImage({ src: this.profile?.avatar ??  }).width(64).height(64).borderRadius(32).clip(true)
+              ArtworkImage({ src: this.profile?.avatar ?? '' }).width(64).height(64).borderRadius(32).clip(true)
             } else {
-              SymbolGlyph($r('sys.symbol.person_crop_circle')).fontSize(64)
+              SymbolGlyph($r('sys.symbol.person')).fontSize(64)
                 .fontColor([$r('sys.color.ohos_id_color_text_secondary')])
             }
             Column({ space: 6 }) {
@@ -106,7 +106,7 @@ export struct Account {
         ListItemGroup({ style: ListItemGroupStyle.CARD }) {
           ListItem() { this.entry($r('sys.symbol.bookmark'), $r('app.string.bookmarks'), this.onBookmarks) }
           ListItem() { this.entry($r('sys.symbol.person'), $r('app.string.following_feed'), this.onFollowing) }
-          ListItem() { this.entry($r('sys.symbol.photo'), $r('app.string.my_works'), () => this.openProfile()) }
+          ListItem() { this.entry($r('sys.symbol.house'), $r('app.string.my_works'), () => this.openProfile()) }
         }.divider({ strokeWidth: 0.5, startMargin: 60, endMargin: 16, color: $r('sys.color.ohos_id_color_component_normal') })
       } else {
         ListItem() { Button($r('app.string.connect')).onClick(() => this.onWebLogin()).width('100%') }
@@ -126,6 +126,6 @@ export struct Account {
           }.width('100%')
         }
       }
-    }.width('100%').height('100%').padding({ top: 16, left: 16, right: 16, bottom: 96 })
+    }.width('100%').height('100%').contentStartOffset(16).contentEndOffset(96).padding({ left: 16, right: 16 })
   }
 }
