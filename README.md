@@ -1,34 +1,50 @@
+<div align="center">
+
+<img src="harmony/AppScope/resources/base/media/app_icon.svg" width="88" height="88" alt="Pixmony logo" />
+
 # Pixmony
 
-Нативный перенос [PiPixiv](https://github.com/darriousliu/PiPixiv) на HarmonyOS: интерфейс ArkUI (ArkTS), прикладное ядро C++17, взаимодействие через Node-API. Исходники нового приложения находятся в [harmony](harmony/). История и исходники PiPixiv сохранены.
+An open-source Pixiv client for HarmonyOS, forked from [PiPixiv](https://github.com/darriousliu/PiPixiv).
 
-Целевая система — HarmonyOS 7. По согласованию используется та же сборочная среда, что в Veynamer/HeliBoard: HarmonyOS SDK 6.1.1 (API 24), Command Line Tools 6.1.1.280, Hvigor 6.24.2. Минимальный API — 24. Проверка на устройстве с HarmonyOS 7 ещё требуется.
+**[Download](#download)** &nbsp;·&nbsp; **[Features](#features)** &nbsp;·&nbsp; **[Development](#development)**
 
-Это первая реализация порта, пока без полного соответствия функциям PiPixiv. Реализованы вход через официальную веб-страницу Pixiv в ArkWeb с PKCE, автоматическое обновление сессии, рекомендации, дневной рейтинг, лента подписок, поиск иллюстраций, публичные закладки, просмотр страниц работы и добавление/удаление закладки. Пароль вводится на странице Pixiv. Код возврата обменивается на сессию, refresh-токен хранится в системном Asset Store.
+[![Build](https://github.com/Veynamer/pixmony/actions/workflows/build-harmony-hap.yml/badge.svg?branch=harmonyos)](https://github.com/Veynamer/pixmony/actions/workflows/build-harmony-hap.yml)
+![ArkUI](https://img.shields.io/badge/UI-ArkUI-0A59F7)
+![C++17](https://img.shields.io/badge/Core-C%2B%2B17-00599C)
 
-Романы, комментарии, управление подписками, скачивание и экспорт, анимация ugoira, перевод, OCR, автономный кеш, несколько аккаунтов и обход сетевых блокировок ещё не перенесены. Для ugoira показывается статичное превью. Сетевые функции требуют доступности Pixiv из сети устройства. Успешная сборка сама по себе не подтверждает работу авторизации и API на устройстве.
+</div>
 
-## Сборка
+## Features
 
-Сборка HAP подтверждена успешным прогоном GitHub Actions №5; [результаты и контрольная сумма](docs/BUILD-VALIDATION.md).
+- **Browse:** recommendations, daily rankings, following feed, illustration search and multi-page artwork.
+- **Bookmarks:** view public bookmarks and add or remove artwork.
+- **Sign in:** Pixiv web login with PKCE, automatic session renewal and secure token storage.
+- **Native UI:** ArkUI navigation, HDS floating bottom tabs, system styling and 13 languages.
 
-GitHub Actions: **Build Pixmony HarmonyOS HAP**. При push в harmonyos сначала выполняются общие проверки и C++-тесты на CI, затем сборка HAP. Публикуются два отдельных файла без ZIP-обёртки: Pixmony-0.1.0-buildN-unsigned.hap и BUILD-INFO.txt с ревизией, SDK и SHA-256 пакета. Перед установкой нужна персональная подпись, как для HeliBoard. Ключи и профили подписи в проект не включены.
+Early port: novels, downloads, animated ugoira, comments and multiple accounts are still pending. See [port status](harmony/docs/port-status.md).
 
-Локально только проверки без SDK и компиляции:
+## Download
+
+Open the latest successful [GitHub Actions build](https://github.com/Veynamer/pixmony/actions/workflows/build-harmony-hap.yml) and download the two individual artifacts:
+
+- **Pixmony-0.1.0-buildN-unsigned.hap** — application package, without an outer ZIP.
+- **BUILD-INFO.txt** — source revision, toolchain and SHA-256.
+
+Sign the HAP before installing. Target: HarmonyOS 7; device compatibility and live sign-in still need verification.
+
+## Development
+
+Source: [harmony/](harmony/). ArkUI/ArkTS handles the interface and platform services; C++17 handles request planning and data models through Node-API.
+
+Builds run in GitHub Actions using the same toolchain as HeliBoard: SDK 6.1.1 (API 24), Command Line Tools 6.1.1.280 and Hvigor 6.24.2. Local checks require Python 3 and Node.js 24+; no local compilation:
 
     cd harmony
     python3 scripts/check_project.py
     python3 -m unittest discover -s tests -p 'test_*.py'
     node --test tests/web_auth.test.mjs
 
-## Архитектура и интерфейс
+[Native UI references](harmony/docs/native-ui.md) · [Build validation](docs/BUILD-VALIDATION.md)
 
-- C++: маршруты Pixiv, параметры и кодирование запросов, проверка пагинации, нормализация моделей работ и сессии.
-- ArkTS: HTTP, системный Asset Store для refresh-токена, обновление сессии, управление запросами и жизненным циклом.
-- ArkUI: Navigation/NavDestination, HdsTabs из UI Design Kit с нативной плавающей панелью, Tabs, Search, Refresh, Grid/LazyForEach, List, ArkWeb, Button и Slider. Цвета и типографика системные; собственные навигационные панели и темы не рисуются.
-- [Источники официальной документации и соответствие компонентам](harmony/docs/native-ui.md).
-- [Границы порта и проверка на устройстве](harmony/docs/port-status.md).
+## Credits & license
 
-## Происхождение и лицензия
-
-Основа: darriousliu/PiPixiv, commit 47f8fb41435d3553d7b4c01d6b5ed4658931a219. Лицензия Apache-2.0, см. LICENSE. Оригинальный README сохранён в docs/README-upstream.md. Старые release workflows перенесены в docs/upstream-workflows, чтобы не запускать публикацию Android/iOS из порта. nlohmann/json 3.11.3 распространяется по MIT; лицензия рядом с заголовком в vendor.
+Based on [darriousliu/PiPixiv](https://github.com/darriousliu/PiPixiv). Upstream sources and history are preserved; the original README is [here](docs/README-upstream.md). Licensed under [Apache-2.0](LICENSE). nlohmann/json is licensed under MIT.
