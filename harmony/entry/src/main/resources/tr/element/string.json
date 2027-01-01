@@ -191,6 +191,18 @@
     {
       "name": "more_actions",
       "value": "Diğer işlemler"
+    },
+    {
+      "name": "home_tab",
+      "value": "Ana sayfa"
+    },
+    {
+      "name": "manga",
+      "value": "Manga"
+    },
+    {
+      "name": "new_tab",
+      "value": "Yeni"
     }
   ]
 }

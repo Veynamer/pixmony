@@ -191,6 +191,18 @@
     {
       "name": "more_actions",
       "value": "Другие действия"
+    },
+    {
+      "name": "home_tab",
+      "value": "Главная"
+    },
+    {
+      "name": "manga",
+      "value": "Манга"
+    },
+    {
+      "name": "new_tab",
+      "value": "Новое"
     }
   ]
 }

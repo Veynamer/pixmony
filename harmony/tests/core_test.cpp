@@ -10,6 +10,7 @@ template<class F> void Reject(F operation) {
 int main() {
     assert(Encode("a b&猫") == "a%20b%26%E7%8C%AB");
     auto search = Plan("search", {{"word", "cat&sort=popular"}});
+    assert(Plan("manga", Json::object())["url"] == "https://app-api.pixiv.net/v1/manga/recommended?filter=for_android");
     assert(search["url"].get<std::string>().find("cat%26sort%3Dpopular") != std::string::npos);
     assert(Plan("bookmarkAdd", {{"id", "42"}})["body"] == "illust_id=42&restrict=public");
     assert(Plan("related", {{"id", "42"}})["url"] == "https://app-api.pixiv.net/v2/illust/related?filter=for_android&illust_id=42");

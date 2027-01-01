@@ -191,6 +191,18 @@
     {
       "name": "more_actions",
       "value": "更多操作"
+    },
+    {
+      "name": "home_tab",
+      "value": "首頁"
+    },
+    {
+      "name": "manga",
+      "value": "漫畫"
+    },
+    {
+      "name": "new_tab",
+      "value": "動態"
     }
   ]
 }

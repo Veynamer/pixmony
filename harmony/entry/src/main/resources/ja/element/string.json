@@ -191,6 +191,18 @@
     {
       "name": "more_actions",
       "value": "その他の操作"
+    },
+    {
+      "name": "home_tab",
+      "value": "ホーム"
+    },
+    {
+      "name": "manga",
+      "value": "マンガ"
+    },
+    {
+      "name": "new_tab",
+      "value": "新着"
     }
   ]
 }

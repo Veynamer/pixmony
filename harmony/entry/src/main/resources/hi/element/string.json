@@ -191,6 +191,18 @@
     {
       "name": "more_actions",
       "value": "अन्य कार्रवाइयाँ"
+    },
+    {
+      "name": "home_tab",
+      "value": "होम"
+    },
+    {
+      "name": "manga",
+      "value": "मंगा"
+    },
+    {
+      "name": "new_tab",
+      "value": "नया"
     }
   ]
 }

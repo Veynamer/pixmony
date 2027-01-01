@@ -191,6 +191,18 @@
     {
       "name": "more_actions",
       "value": "إجراءات أخرى"
+    },
+    {
+      "name": "home_tab",
+      "value": "الرئيسية"
+    },
+    {
+      "name": "manga",
+      "value": "مانغا"
+    },
+    {
+      "name": "new_tab",
+      "value": "الجديد"
     }
   ]
 }

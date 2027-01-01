@@ -104,7 +104,7 @@ export struct Detail {
         GlassIconButton({ glyph: $r('sys.symbol.arrow_left'), label: $r('app.string.go_back'), onAction: this.onBack })
         GlassIconButton({ glyph: $r('sys.symbol.house'), label: $r('app.string.go_home'), onAction: this.onHome })
         Blank()
-        GlassIconButton({ glyph: $r('sys.symbol.ellipsis'), label: $r('app.string.more_actions') })
+        GlassIconButton({ glyph: $r('sys.symbol.more'), label: $r('app.string.more_actions') })
           .bindMenu([
             { value: $r('app.string.open_viewer'), action: () => { this.fullscreen = true; } },
             { value: $r('app.string.download_current'), action: () => this.save() }

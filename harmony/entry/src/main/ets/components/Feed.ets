@@ -2,7 +2,7 @@ import { Artwork, RequestArgs } from '../model/Models';
 import { ArtworkSource } from '../model/ArtworkSource';
 import { FeedModel, FeedState } from '../model/FeedModel';
 import { Client } from '../services/Client';
-import { ArtworkImage } from './ArtworkImage';
+import { ArtworkCard } from './ArtworkCard';
 
 @Component
 export struct Feed {
@@ -57,23 +57,10 @@ export struct Feed {
       Column({ space: 8 }) {
       if (this.count === 0) { Column() { this.status() }.padding({ top: this.topInset }) }
       Refresh({ refreshing: $$this.refreshing }) {
-        Grid() {
+        WaterFlow() {
           LazyForEach(this.source, (item: Artwork) => {
-            GridItem() {
-              Column({ space: 4 }) {
-                Stack({ alignContent: Alignment.BottomEnd }) {
-                  ArtworkImage({ src: item.preview }).aspectRatio(1)
-                  if (item.pageCount > 1) {
-                    Text(item.pageCount.toString()).fontSize(12).padding(6).margin(6)
-                      .backgroundColor($r('sys.color.ohos_id_color_background')).borderRadius(8)
-                  }
-                }
-                Text(item.title).fontSize($r('sys.float.ohos_id_text_size_body1')).maxLines(1)
-                  .textOverflow({ overflow: TextOverflow.Ellipsis }).width('100%')
-                Text(item.author).fontSize($r('sys.float.ohos_id_text_size_body2'))
-                  .fontColor($r('sys.color.ohos_id_color_text_secondary')).maxLines(1).width('100%')
-              }.onClick(() => this.onOpen(item)).accessibilityGroup(true)
-                .accessibilityText(item.title + ', ' + item.author).focusable(true)
+            FlowItem() {
+              ArtworkCard({ item: item, onOpen: this.onOpen })
             }
           }, (item: Artwork) => item.id)
         }.columnsTemplate(this.columns).columnsGap(8).rowsGap(16).cachedCount(2)

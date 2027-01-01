@@ -87,6 +87,7 @@ Json Plan(const std::string &op, const Json &a) {
     std::string path, body, method = "GET";
     bool auth = true;
     if (op == "recommended") path = "v1/illust/recommended?filter=for_android";
+    else if (op == "manga") path = "v1/manga/recommended?filter=for_android";
     else if (op == "ranking") path = "v1/illust/ranking?mode=day&filter=for_android";
     else if (op == "following") path = "v2/illust/follow?restrict=public";
     else if (op == "bookmarks") path = "v1/user/bookmarks/illust?restrict=public&user_id=" + Id(a.at("userId"));

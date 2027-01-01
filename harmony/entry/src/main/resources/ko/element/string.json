@@ -191,6 +191,18 @@
     {
       "name": "more_actions",
       "value": "추가 작업"
+    },
+    {
+      "name": "home_tab",
+      "value": "홈"
+    },
+    {
+      "name": "manga",
+      "value": "만화"
+    },
+    {
+      "name": "new_tab",
+      "value": "새 소식"
     }
   ]
 }

@@ -1,7 +1,7 @@
 @Component
 export struct GlassIconButton {
   @Prop glyph: Resource = $r('sys.symbol.heart');
-  @Prop label: ResourceStr = '';
+  @Prop label: Resource = $r('app.string.more_actions');
   @Prop marked: boolean = false;
   @Prop working: boolean = false;
   @Prop available: boolean = true;
