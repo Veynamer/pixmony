@@ -1,0 +1,72 @@
+import { Artwork, FeedPage, RequestArgs } from './Models';
+
+export interface FeedState {
+  items: Artwork[];
+  next: string;
+  busy: boolean;
+  failed: boolean;
+}
+
+// 分页状态独立于组件，重置后旧请求不得覆盖新会话或搜索结果。
+export class FeedModel {
+  private fetch: (operation: string, args: RequestArgs) => Promise<FeedPage>;
+  private changed: (state: FeedState) => void;
+  private operation: string = '';
+  private args: RequestArgs = {};
+  private state: FeedState = { items: [], next: '', busy: false, failed: false };
+  private generation: number = 0;
+  private active: boolean = false;
+  private lastVisible: number = -1;
+  private cursors: Set<string> = new Set();
+
+  constructor(fetch: (operation: string, args: RequestArgs) => Promise<FeedPage>, changed: (state: FeedState) => void) {
+    this.fetch = fetch; this.changed = changed;
+  }
+  reset(operation: string, args: RequestArgs): void {
+    ++this.generation;
+    this.operation = operation; this.args = args;
+    this.lastVisible = -1; this.cursors.clear();
+    this.state = { items: [], next: '', busy: false, failed: false };
+    this.changed(this.state);
+    if (this.active) this.load(false);
+  }
+  activate(active: boolean): void {
+    this.active = active;
+    if (!active) return;
+    if (this.state.items.length === 0 && !this.state.failed) this.load(false);
+    else this.appendIfVisible();
+  }
+  dispose(): void { ++this.generation; this.active = false; }
+  visible(index: number): void { this.lastVisible = index; this.appendIfVisible(); }
+  retry(): void { this.load(this.state.items.length > 0); }
+  refresh(): void { this.load(false); }
+  private appendIfVisible(): void {
+    if (this.state.items.length > 0 && !this.state.failed && this.lastVisible >= this.state.items.length - 4) this.load(true);
+  }
+  private async load(append: boolean): Promise<void> {
+    if (!this.active || this.state.busy || !this.operation || (append && !this.state.next)) return;
+    const generation = this.generation;
+    const cursor = append ? this.state.next : '';
+    this.state = { items: this.state.items, next: this.state.next, busy: true, failed: false };
+    this.changed(this.state);
+    try {
+      const page = await this.fetch(append ? 'next' : this.operation, append ? { next: cursor } : this.args);
+      if (generation !== this.generation) return;
+      const items: Artwork[] = append ? this.state.items.slice() : [];
+      const ids: Set<string> = new Set();
+      items.forEach((item: Artwork) => ids.add(item.id));
+      page.items.forEach((item: Artwork) => { if (!ids.has(item.id)) { ids.add(item.id); items.push(item); } });
+      if (!append) { this.cursors.clear(); this.lastVisible = -1; }
+      else this.cursors.add(cursor);
+      // 服务端重复游标时停止，避免自动滚动触发无限请求。
+      const next = this.cursors.has(page.next) ? '' : page.next;
+      this.state = { items: items, next: next, busy: false, failed: false };
+    } catch (_) {
+      if (generation !== this.generation) return;
+      this.state = { items: this.state.items, next: this.state.next, busy: false, failed: true };
+    }
+    if (generation !== this.generation) return;
+    this.changed(this.state);
+    this.appendIfVisible();
+  }
+}

@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "check": "python3 scripts/check_project.py",
-    "test": "python3 -m unittest discover -s tests -p test_*.py && node --test tests/web_auth.test.mjs"
+    "test": "python3 -m unittest discover -s tests -p test_*.py && node --test tests/*.test.mjs"
   },
   "engines": {
     "node": ">=24"

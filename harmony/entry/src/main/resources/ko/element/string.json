@@ -33,10 +33,6 @@
       "value": "Pixiv 검색"
     },
     {
-      "name": "load_more",
-      "value": "더 불러오기"
-    },
-    {
       "name": "retry",
       "value": "다시 시도"
     },
@@ -107,6 +103,70 @@
     {
       "name": "search_tab",
       "value": "검색"
+    },
+    {
+      "name": "loading",
+      "value": "불러오는 중…"
+    },
+    {
+      "name": "sign_out_confirm",
+      "value": "이 기기에서 Pixiv 계정을 로그아웃할까요?"
+    },
+    {
+      "name": "cancel",
+      "value": "취소"
+    },
+    {
+      "name": "view_profile",
+      "value": "프로필 보기"
+    },
+    {
+      "name": "works",
+      "value": "작품"
+    },
+    {
+      "name": "following_feed",
+      "value": "팔로우 새 작품"
+    },
+    {
+      "name": "my_works",
+      "value": "내 작품"
+    },
+    {
+      "name": "about_title",
+      "value": "앱 정보"
+    },
+    {
+      "name": "close",
+      "value": "닫기"
+    },
+    {
+      "name": "zoom_help",
+      "value": "두 손가락으로 조절하거나 두 번 탭하여 확대"
+    },
+    {
+      "name": "open_viewer",
+      "value": "전체 화면으로 보기"
+    },
+    {
+      "name": "views",
+      "value": "조회수"
+    },
+    {
+      "name": "ugoira_preview",
+      "value": "우고이라 · 정지 미리보기"
+    },
+    {
+      "name": "related_works",
+      "value": "관련 작품"
+    },
+    {
+      "name": "works_count",
+      "value": "작품: %d"
+    },
+    {
+      "name": "about_desc",
+      "value": "Pixiv 계정으로 일러스트와 만화를 감상하세요."
     }
   ]
 }

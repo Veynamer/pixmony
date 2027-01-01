@@ -8,6 +8,22 @@ export interface Artwork {
   bookmarked: boolean;
   type: string;
   pageCount: number;
+  avatar: string;
+  caption: string;
+  tags: string[];
+  views: number;
+  bookmarks: number;
+  created: string;
+  width: number;
+  height: number;
+}
+export interface UserProfile {
+  id: string;
+  name: string;
+  avatar: string;
+  comment: string;
+  works: number;
+  following: number;
 }
 export interface FeedPage { items: Artwork[]; next: string; }
 export interface Session {

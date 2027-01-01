@@ -33,10 +33,6 @@
       "value": "Pixiv を検索"
     },
     {
-      "name": "load_more",
-      "value": "さらに読み込む"
-    },
-    {
       "name": "retry",
       "value": "再試行"
     },
@@ -107,6 +103,70 @@
     {
       "name": "search_tab",
       "value": "検索"
+    },
+    {
+      "name": "loading",
+      "value": "読み込み中…"
+    },
+    {
+      "name": "sign_out_confirm",
+      "value": "この端末でPixivアカウントからログアウトしますか？"
+    },
+    {
+      "name": "cancel",
+      "value": "キャンセル"
+    },
+    {
+      "name": "view_profile",
+      "value": "プロフィールを見る"
+    },
+    {
+      "name": "works",
+      "value": "作品"
+    },
+    {
+      "name": "following_feed",
+      "value": "フォロー新着"
+    },
+    {
+      "name": "my_works",
+      "value": "自分の作品"
+    },
+    {
+      "name": "about_title",
+      "value": "このアプリについて"
+    },
+    {
+      "name": "close",
+      "value": "閉じる"
+    },
+    {
+      "name": "zoom_help",
+      "value": "ピンチまたはダブルタップで拡大"
+    },
+    {
+      "name": "open_viewer",
+      "value": "全画面で表示"
+    },
+    {
+      "name": "views",
+      "value": "閲覧数"
+    },
+    {
+      "name": "ugoira_preview",
+      "value": "うごイラ · 静止画プレビュー"
+    },
+    {
+      "name": "related_works",
+      "value": "関連作品"
+    },
+    {
+      "name": "works_count",
+      "value": "作品数：%d"
+    },
+    {
+      "name": "about_desc",
+      "value": "Pixivアカウントでイラストや漫画を楽しめます。"
     }
   ]
 }

@@ -1,3 +1,5 @@
+import { HdsNavDestination } from '@kit.UIDesignKit';
+import { glassTitle } from './NativeStyle';
 import { webview } from '@kit.ArkWeb';
 import { WebAuth } from '../services/WebAuth';
 import { Client } from '../services/Client';
@@ -40,7 +42,7 @@ export struct WebLogin {
     }
   }
   build() {
-    NavDestination() {
+    HdsNavDestination() {
       Column({ space: 8 }) {
         if (this.busy) {
           LoadingProgress().width(40).height(40)
@@ -66,7 +68,7 @@ export struct WebLogin {
             .layoutWeight(1).width('100%')
         }
       }.width('100%').height('100%')
-    }.title($r('app.string.sign_in')).hideBackButton(this.busy)
+    }.titleBar(glassTitle($r('app.string.sign_in'))).hideBackButton(this.busy)
       .onBackPressed(() => {
         if (this.busy) return true;
         if (!this.failed && this.startUrl && this.controller.accessBackward()) {

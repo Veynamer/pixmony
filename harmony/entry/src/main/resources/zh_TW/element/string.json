@@ -33,10 +33,6 @@
       "value": "搜尋 Pixiv"
     },
     {
-      "name": "load_more",
-      "value": "載入更多"
-    },
-    {
       "name": "retry",
       "value": "重試"
     },
@@ -107,6 +103,70 @@
     {
       "name": "search_tab",
       "value": "搜尋"
+    },
+    {
+      "name": "loading",
+      "value": "載入中…"
+    },
+    {
+      "name": "sign_out_confirm",
+      "value": "在此裝置上登出 Pixiv 帳號？"
+    },
+    {
+      "name": "cancel",
+      "value": "取消"
+    },
+    {
+      "name": "view_profile",
+      "value": "查看個人頁面"
+    },
+    {
+      "name": "works",
+      "value": "作品"
+    },
+    {
+      "name": "following_feed",
+      "value": "關注動態"
+    },
+    {
+      "name": "my_works",
+      "value": "我的作品"
+    },
+    {
+      "name": "about_title",
+      "value": "關於"
+    },
+    {
+      "name": "close",
+      "value": "關閉"
+    },
+    {
+      "name": "zoom_help",
+      "value": "雙指縮放或點兩下放大"
+    },
+    {
+      "name": "open_viewer",
+      "value": "全螢幕檢視"
+    },
+    {
+      "name": "views",
+      "value": "瀏覽次數"
+    },
+    {
+      "name": "ugoira_preview",
+      "value": "Ugoira · 靜態預覽"
+    },
+    {
+      "name": "related_works",
+      "value": "相關作品"
+    },
+    {
+      "name": "works_count",
+      "value": "作品：%d"
+    },
+    {
+      "name": "about_desc",
+      "value": "使用 Pixiv 帳號瀏覽插畫和漫畫。"
     }
   ]
 }

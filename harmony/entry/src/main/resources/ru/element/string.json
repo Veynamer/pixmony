@@ -33,10 +33,6 @@
       "value": "Поиск в Pixiv"
     },
     {
-      "name": "load_more",
-      "value": "Загрузить ещё"
-    },
-    {
       "name": "retry",
       "value": "Повторить"
     },
@@ -107,6 +103,70 @@
     {
       "name": "search_tab",
       "value": "Поиск"
+    },
+    {
+      "name": "loading",
+      "value": "Загрузка…"
+    },
+    {
+      "name": "sign_out_confirm",
+      "value": "Выйти из аккаунта Pixiv на этом устройстве?"
+    },
+    {
+      "name": "cancel",
+      "value": "Отмена"
+    },
+    {
+      "name": "view_profile",
+      "value": "Открыть профиль"
+    },
+    {
+      "name": "works",
+      "value": "Работы"
+    },
+    {
+      "name": "following_feed",
+      "value": "Лента подписок"
+    },
+    {
+      "name": "my_works",
+      "value": "Мои работы"
+    },
+    {
+      "name": "about_title",
+      "value": "О приложении"
+    },
+    {
+      "name": "close",
+      "value": "Закрыть"
+    },
+    {
+      "name": "zoom_help",
+      "value": "Масштабируйте щипком или двойным касанием"
+    },
+    {
+      "name": "open_viewer",
+      "value": "Открыть на весь экран"
+    },
+    {
+      "name": "views",
+      "value": "Просмотры"
+    },
+    {
+      "name": "ugoira_preview",
+      "value": "Ugoira · статичное превью"
+    },
+    {
+      "name": "related_works",
+      "value": "Похожие работы"
+    },
+    {
+      "name": "works_count",
+      "value": "Работ: %d"
+    },
+    {
+      "name": "about_desc",
+      "value": "Просматривайте иллюстрации и мангу с вашим аккаунтом Pixiv."
     }
   ]
 }

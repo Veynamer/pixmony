@@ -33,10 +33,6 @@
       "value": "Rechercher sur Pixiv"
     },
     {
-      "name": "load_more",
-      "value": "Charger plus"
-    },
-    {
       "name": "retry",
       "value": "Réessayer"
     },
@@ -107,6 +103,70 @@
     {
       "name": "search_tab",
       "value": "Recherche"
+    },
+    {
+      "name": "loading",
+      "value": "Chargement…"
+    },
+    {
+      "name": "sign_out_confirm",
+      "value": "Se déconnecter du compte Pixiv sur cet appareil ?"
+    },
+    {
+      "name": "cancel",
+      "value": "Annuler"
+    },
+    {
+      "name": "view_profile",
+      "value": "Voir le profil"
+    },
+    {
+      "name": "works",
+      "value": "Œuvres"
+    },
+    {
+      "name": "following_feed",
+      "value": "Fil des abonnements"
+    },
+    {
+      "name": "my_works",
+      "value": "Mes œuvres"
+    },
+    {
+      "name": "about_title",
+      "value": "À propos"
+    },
+    {
+      "name": "close",
+      "value": "Fermer"
+    },
+    {
+      "name": "zoom_help",
+      "value": "Pincez ou touchez deux fois pour zoomer"
+    },
+    {
+      "name": "open_viewer",
+      "value": "Afficher en plein écran"
+    },
+    {
+      "name": "views",
+      "value": "Vues"
+    },
+    {
+      "name": "ugoira_preview",
+      "value": "Ugoira · aperçu fixe"
+    },
+    {
+      "name": "related_works",
+      "value": "Œuvres similaires"
+    },
+    {
+      "name": "works_count",
+      "value": "Œuvres : %d"
+    },
+    {
+      "name": "about_desc",
+      "value": "Découvrez des illustrations et des mangas avec votre compte Pixiv."
     }
   ]
 }

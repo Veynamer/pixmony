@@ -6,6 +6,8 @@ export struct ArtworkImage {
   @Prop @Watch('load') src: string = '';
   @Prop large: boolean = false;
   @State private pixels: image.PixelMap | undefined = undefined;
+  @State private loading: boolean = false;
+  @State private failed: boolean = false;
   private sequence: number = 0;
   private request?: http.HttpRequest;
 
@@ -18,7 +20,9 @@ export struct ArtworkImage {
     const seq = ++this.sequence;
     this.request?.destroy(); this.request = undefined;
     this.pixels?.release(); this.pixels = undefined;
+    this.failed = false; this.loading = false;
     if (!this.src.startsWith('https://i.pximg.net/')) return;
+    this.loading = true;
     const req = http.createHttp(); this.request = req;
     try {
       const result = await req.request(this.src, {
@@ -26,7 +30,8 @@ export struct ArtworkImage {
         expectDataType: http.HttpDataType.ARRAY_BUFFER, maxLimit: 20 * 1024 * 1024,
         connectTimeout: 15000, readTimeout: 30000, maxRedirects: 0
       });
-      if (result.responseCode !== 200 || seq !== this.sequence) return;
+      if (seq !== this.sequence) return;
+      if (result.responseCode !== 200) { this.failed = true; return; }
       const source = image.createImageSource(result.result as ArrayBuffer);
       try {
         const info = await source.getImageInfo();
@@ -40,12 +45,17 @@ export struct ArtworkImage {
         this.pixels = pixels;
       } finally { source.release(); }
     } catch (_) {
-      // 图片加载失败时保留系统占位背景。
-    } finally { if (this.request === req) { this.request = undefined; req.destroy(); } }
+      if (seq === this.sequence) this.failed = true;
+    } finally {
+      if (seq === this.sequence) this.loading = false;
+      if (this.request === req) { this.request = undefined; req.destroy(); }
+    }
   }
   build() {
-    Image(this.pixels ?? '').objectFit(this.large ? ImageFit.Contain : ImageFit.Cover)
-      .width('100%').height('100%')
-      .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
+    Stack() {
+      Image(this.pixels ?? '').objectFit(this.large ? ImageFit.Contain : ImageFit.Cover).width('100%').height('100%')
+      if (this.loading && this.large) { LoadingProgress().width(32).height(32).accessibilityText($r('app.string.loading')) }
+      if (this.failed) { Button($r('app.string.retry')).onClick(() => this.load()) }
+    }.width('100%').height('100%').backgroundColor($r('sys.color.ohos_id_color_component_normal'))
   }
 }

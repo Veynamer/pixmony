@@ -3,7 +3,7 @@ import { http } from '@kit.NetworkKit';
 import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 import { util } from '@kit.ArkTS';
 import { common } from '@kit.AbilityKit';
-import { Artwork, FeedPage, Session, RequestArgs, RequestPlan } from '../model/Models';
+import { Artwork, FeedPage, UserProfile, Session, RequestArgs, RequestPlan } from '../model/Models';
 import { Vault } from './Vault';
 
 export class Client {
@@ -20,6 +20,7 @@ export class Client {
   }
   signedIn(): boolean { return this.savedToken.length > 0; }
   name(): string { return this.session?.name ?? ''; }
+  userId(): string { return this.session?.userId ?? ''; }
   private async headers(token: string): Promise<Record<string, string>> {
     const time = new Date().toISOString().replace(/\.\d{3}Z$/, '+00:00');
     const digest = cryptoFramework.createMd('MD5');
@@ -119,5 +120,9 @@ export class Client {
   }
   async bookmark(item: Artwork): Promise<void> {
     await this.call(item.bookmarked ? 'bookmarkDelete' : 'bookmarkAdd', { id: item.id });
+  }
+  async profile(userId?: string): Promise<UserProfile> {
+    const raw = await this.call('profile', { userId: userId });
+    return JSON.parse(core.dispatch('decodeProfile', raw)) as UserProfile;
   }
 }

@@ -33,10 +33,6 @@
       "value": "البحث في Pixiv"
     },
     {
-      "name": "load_more",
-      "value": "تحميل المزيد"
-    },
-    {
       "name": "retry",
       "value": "إعادة المحاولة"
     },
@@ -107,6 +103,70 @@
     {
       "name": "search_tab",
       "value": "بحث"
+    },
+    {
+      "name": "loading",
+      "value": "جارٍ التحميل…"
+    },
+    {
+      "name": "sign_out_confirm",
+      "value": "هل تريد تسجيل الخروج من حساب Pixiv على هذا الجهاز؟"
+    },
+    {
+      "name": "cancel",
+      "value": "إلغاء"
+    },
+    {
+      "name": "view_profile",
+      "value": "عرض الملف الشخصي"
+    },
+    {
+      "name": "works",
+      "value": "الأعمال"
+    },
+    {
+      "name": "following_feed",
+      "value": "منشورات المتابَعين"
+    },
+    {
+      "name": "my_works",
+      "value": "أعمالي"
+    },
+    {
+      "name": "about_title",
+      "value": "حول التطبيق"
+    },
+    {
+      "name": "close",
+      "value": "إغلاق"
+    },
+    {
+      "name": "zoom_help",
+      "value": "باعد بين إصبعين أو انقر مرتين للتكبير"
+    },
+    {
+      "name": "open_viewer",
+      "value": "فتح بملء الشاشة"
+    },
+    {
+      "name": "views",
+      "value": "المشاهدات"
+    },
+    {
+      "name": "ugoira_preview",
+      "value": "Ugoira · معاينة ثابتة"
+    },
+    {
+      "name": "related_works",
+      "value": "أعمال مشابهة"
+    },
+    {
+      "name": "works_count",
+      "value": "الأعمال: %d"
+    },
+    {
+      "name": "about_desc",
+      "value": "تصفح الرسوم والمانغا باستخدام حسابك على Pixiv."
     }
   ]
 }

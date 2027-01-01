@@ -33,10 +33,6 @@
       "value": "Pixiv’de ara"
     },
     {
-      "name": "load_more",
-      "value": "Daha fazla yükle"
-    },
-    {
       "name": "retry",
       "value": "Yeniden dene"
     },
@@ -107,6 +103,70 @@
     {
       "name": "search_tab",
       "value": "Ara"
+    },
+    {
+      "name": "loading",
+      "value": "Yükleniyor…"
+    },
+    {
+      "name": "sign_out_confirm",
+      "value": "Bu cihazda Pixiv hesabından çıkılsın mı?"
+    },
+    {
+      "name": "cancel",
+      "value": "İptal"
+    },
+    {
+      "name": "view_profile",
+      "value": "Profili görüntüle"
+    },
+    {
+      "name": "works",
+      "value": "Eserler"
+    },
+    {
+      "name": "following_feed",
+      "value": "Takip akışı"
+    },
+    {
+      "name": "my_works",
+      "value": "Eserlerim"
+    },
+    {
+      "name": "about_title",
+      "value": "Hakkında"
+    },
+    {
+      "name": "close",
+      "value": "Kapat"
+    },
+    {
+      "name": "zoom_help",
+      "value": "Yakınlaştırmak için iki parmağınızı kullanın veya çift dokunun"
+    },
+    {
+      "name": "open_viewer",
+      "value": "Tam ekran aç"
+    },
+    {
+      "name": "views",
+      "value": "Görüntülenme"
+    },
+    {
+      "name": "ugoira_preview",
+      "value": "Ugoira · durağan önizleme"
+    },
+    {
+      "name": "related_works",
+      "value": "Benzer eserler"
+    },
+    {
+      "name": "works_count",
+      "value": "Eserler: %d"
+    },
+    {
+      "name": "about_desc",
+      "value": "Pixiv hesabınızla çizimleri ve mangaları keşfedin."
     }
   ]
 }

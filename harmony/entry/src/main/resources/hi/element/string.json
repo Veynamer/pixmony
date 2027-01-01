@@ -33,10 +33,6 @@
       "value": "Pixiv पर खोजें"
     },
     {
-      "name": "load_more",
-      "value": "और लोड करें"
-    },
-    {
       "name": "retry",
       "value": "फिर कोशिश करें"
     },
@@ -107,6 +103,70 @@
     {
       "name": "search_tab",
       "value": "खोजें"
+    },
+    {
+      "name": "loading",
+      "value": "लोड हो रहा है…"
+    },
+    {
+      "name": "sign_out_confirm",
+      "value": "क्या इस डिवाइस पर Pixiv खाते से साइन आउट करें?"
+    },
+    {
+      "name": "cancel",
+      "value": "रद्द करें"
+    },
+    {
+      "name": "view_profile",
+      "value": "प्रोफ़ाइल देखें"
+    },
+    {
+      "name": "works",
+      "value": "कृतियाँ"
+    },
+    {
+      "name": "following_feed",
+      "value": "फ़ॉलो किए गए कलाकारों की फ़ीड"
+    },
+    {
+      "name": "my_works",
+      "value": "मेरी कृतियाँ"
+    },
+    {
+      "name": "about_title",
+      "value": "ऐप के बारे में"
+    },
+    {
+      "name": "close",
+      "value": "बंद करें"
+    },
+    {
+      "name": "zoom_help",
+      "value": "ज़ूम करने के लिए दो उँगलियों से फैलाएँ या दो बार टैप करें"
+    },
+    {
+      "name": "open_viewer",
+      "value": "पूरी स्क्रीन में खोलें"
+    },
+    {
+      "name": "views",
+      "value": "दृश्य"
+    },
+    {
+      "name": "ugoira_preview",
+      "value": "Ugoira · स्थिर पूर्वावलोकन"
+    },
+    {
+      "name": "related_works",
+      "value": "संबंधित कृतियाँ"
+    },
+    {
+      "name": "works_count",
+      "value": "कृतियाँ: %d"
+    },
+    {
+      "name": "about_desc",
+      "value": "अपने Pixiv खाते से चित्र और मांगा देखें।"
     }
   ]
 }

@@ -33,10 +33,6 @@
       "value": "搜索 Pixiv"
     },
     {
-      "name": "load_more",
-      "value": "加载更多"
-    },
-    {
       "name": "retry",
       "value": "重试"
     },
@@ -107,6 +103,70 @@
     {
       "name": "search_tab",
       "value": "搜索"
+    },
+    {
+      "name": "loading",
+      "value": "加载中…"
+    },
+    {
+      "name": "sign_out_confirm",
+      "value": "在此设备上退出 Pixiv 账号？"
+    },
+    {
+      "name": "cancel",
+      "value": "取消"
+    },
+    {
+      "name": "view_profile",
+      "value": "查看主页"
+    },
+    {
+      "name": "works",
+      "value": "作品"
+    },
+    {
+      "name": "following_feed",
+      "value": "关注动态"
+    },
+    {
+      "name": "my_works",
+      "value": "我的作品"
+    },
+    {
+      "name": "about_title",
+      "value": "关于"
+    },
+    {
+      "name": "close",
+      "value": "关闭"
+    },
+    {
+      "name": "zoom_help",
+      "value": "双指缩放或双击放大"
+    },
+    {
+      "name": "open_viewer",
+      "value": "全屏查看"
+    },
+    {
+      "name": "views",
+      "value": "浏览量"
+    },
+    {
+      "name": "ugoira_preview",
+      "value": "Ugoira · 静态预览"
+    },
+    {
+      "name": "related_works",
+      "value": "相关作品"
+    },
+    {
+      "name": "works_count",
+      "value": "作品：%d"
+    },
+    {
+      "name": "about_desc",
+      "value": "使用 Pixiv 账号浏览插画和漫画。"
     }
   ]
 }

@@ -95,6 +95,8 @@ Json Plan(const std::string &op, const Json &a) {
         if (word.empty() || word.size() > 1024) throw std::invalid_argument("Invalid search term");
         path = "v1/search/illust?search_target=partial_match_for_tags&sort=date_desc&filter=for_android&word=" + Encode(word);
     } else if (op == "detail") path = "v1/illust/detail?illust_id=" + Id(a.at("id"));
+    else if (op == "related") path = "v2/illust/related?filter=for_android&illust_id=" + Id(a.at("id"));
+    else if (op == "profile") path = "v2/user/detail?filter=for_android&user_id=" + Id(a.at("userId"));
     else if (op == "user") path = "v1/user/illusts?filter=for_android&type=illust&user_id=" + Id(a.at("userId"));
     else if (op == "bookmarkAdd" || op == "bookmarkDelete") {
         path = op == "bookmarkAdd" ? "v2/illust/bookmark/add" : "v1/illust/bookmark/delete";
@@ -141,12 +143,31 @@ Json DecodeFeed(const Json &r) {
         auto large = Image(urls.value("large", Json("")));
         if (pages.empty() && !large.empty()) pages.push_back(large);
         auto user = i.value("user", Json::object());
+        Json tags = Json::array();
+        for (const auto &tag : i.value("tags", Json::array())) {
+            auto name = tag.value("name", "");
+            if (!name.empty()) tags.push_back(name);
+        }
         items.push_back({{"id", Id(i.at("id"))}, {"title", i.value("title", "")},
             {"author", user.value("name", "")}, {"userId", Id(user.at("id"))},
             {"preview", preview}, {"pages", pages}, {"bookmarked", i.value("is_bookmarked", false)},
-            {"type", i.value("type", "illust")}, {"pageCount", i.value("page_count", 1)}});
+            {"type", i.value("type", "illust")}, {"pageCount", i.value("page_count", 1)},
+            {"avatar", Image(user.value("profile_image_urls", Json::object()).value("medium", Json("")))},
+            {"caption", i.value("caption", "")}, {"tags", tags}, {"views", i.value("total_view", 0)},
+            {"bookmarks", i.value("total_bookmarks", 0)}, {"created", i.value("create_date", "")},
+            {"width", i.value("width", 0)}, {"height", i.value("height", 0)}});
     }
     return {{"items", items}, {"next", Next(r.value("next_url", Json(nullptr)))}};
+}
+Json DecodeProfile(const Json &r) {
+    if (r.contains("error")) throw std::runtime_error("Pixiv API error");
+    const auto &user = r.at("user");
+    auto profile = r.value("profile", Json::object());
+    return {{"id", Id(user.at("id"))}, {"name", user.value("name", "")},
+        {"avatar", Image(user.value("profile_image_urls", Json::object()).value("medium", Json("")))},
+        {"comment", user.value("comment", "")},
+        {"works", profile.value("total_illusts", 0) + profile.value("total_manga", 0)},
+        {"following", profile.value("total_follow_users", 0)}};
 }
 Json DecodeSession(const Json &r) {
     const auto &v = r.contains("response") ? r.at("response") : r;

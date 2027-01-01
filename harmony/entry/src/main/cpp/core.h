@@ -8,4 +8,5 @@ Json ParseCallback(const std::string &uri);
 Json Plan(const std::string &operation, const Json &args);
 Json DecodeFeed(const Json &response);
 Json DecodeSession(const Json &response);
+Json DecodeProfile(const Json &response);
 }
