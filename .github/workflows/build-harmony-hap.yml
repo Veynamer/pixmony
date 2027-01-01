@@ -48,6 +48,8 @@ jobs:
         run: |
           set -o pipefail
           hvigorw assembleHap --mode module -p module=entry@default -p product=default -p buildMode=debug --no-daemon --stacktrace 2>&1 | tee build.log
+      - name: Verify ArkUI bytecode and both native libraries
+        run: python3 scripts/check_package.py
       - name: Record hashes and revision
         run: |
           find entry/build -type f -name '*.hap' -exec sha256sum {} + > SHA256SUMS

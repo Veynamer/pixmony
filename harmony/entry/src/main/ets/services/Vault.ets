@@ -14,10 +14,10 @@ export class Vault {
     try {
       let rows = await asset.query(q);
       if (rows.length === 0) return '';
-      return util.TextDecoder.create('utf-8').decodeWithStream(rows[0].get(asset.Tag.SECRET) as Uint8Array);
+      return util.TextDecoder.create('utf-8').decodeToString(rows[0].get(asset.Tag.SECRET) as Uint8Array);
     } catch (error) {
       if ((error as BusinessError).code === 24000002) return '';
-      throw error;
+      throw new Error('VAULT_ERROR');
     }
   }
   static async save(token: string): Promise<void> {
@@ -31,6 +31,6 @@ export class Vault {
   }
   static async clear(): Promise<void> {
     try { await asset.remove(Vault.query()); }
-    catch (error) { if ((error as BusinessError).code !== 24000002) throw error; }
+    catch (error) { if ((error as BusinessError).code !== 24000002) throw new Error('VAULT_ERROR'); }
   }
 }

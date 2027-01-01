@@ -11,12 +11,12 @@ export struct ArtworkImage {
 
   aboutToAppear(): void { this.load(); }
   aboutToDisappear(): void {
-    ++this.sequence; this.request?.destroy();
+    ++this.sequence; this.request?.destroy(); this.request = undefined;
     this.pixels?.release(); this.pixels = undefined;
   }
   private async load(): Promise<void> {
     const seq = ++this.sequence;
-    this.request?.destroy();
+    this.request?.destroy(); this.request = undefined;
     this.pixels?.release(); this.pixels = undefined;
     if (!this.src.startsWith('https://i.pximg.net/')) return;
     const req = http.createHttp(); this.request = req;
@@ -41,7 +41,7 @@ export struct ArtworkImage {
       } finally { source.release(); }
     } catch (_) {
       // 图片加载失败时保留系统占位背景。
-    } finally { req.destroy(); if (this.request === req) this.request = undefined; }
+    } finally { if (this.request === req) { this.request = undefined; req.destroy(); } }
   }
   build() {
     Image(this.pixels ?? '').objectFit(this.large ? ImageFit.Contain : ImageFit.Cover)

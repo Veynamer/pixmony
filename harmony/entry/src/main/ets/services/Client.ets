@@ -52,7 +52,7 @@ export class Client {
       if (response.responseCode === 401) throw new Error('SESSION_EXPIRED');
       if (response.responseCode < 200 || response.responseCode >= 300) throw new Error('HTTP_ERROR');
       return response.result as string;
-    } finally { this.requests.delete(req); req.destroy(); }
+    } finally { if (this.requests.delete(req)) req.destroy(); }
   }
   private plan(operation: string, args: RequestArgs): RequestPlan {
     return JSON.parse(core.dispatch(operation, JSON.stringify(args))) as RequestPlan;
@@ -83,6 +83,7 @@ export class Client {
   async logout(): Promise<void> {
     ++this.generation;
     this.requests.forEach((req: http.HttpRequest) => { req.destroy(); });
+    this.requests.clear();
     if (this.authFlight) await this.authFlight.catch(() => {});
     this.session = undefined; this.savedToken = ''; this.deadline = 0;
     await Vault.clear();
@@ -97,7 +98,7 @@ export class Client {
     let raw: string;
     try { raw = await this.send(plan, this.session?.accessToken ?? ''); }
     catch (error) {
-      if ((error as Error).message !== 'SESSION_EXPIRED' || generation !== this.generation) throw error;
+      if ((error as Error).message !== 'SESSION_EXPIRED' || generation !== this.generation) throw error as Error;
       this.deadline = 0;
       await this.ensureSession();
       raw = await this.send(plan, this.session?.accessToken ?? '');

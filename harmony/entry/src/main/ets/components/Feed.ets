@@ -31,9 +31,11 @@ export struct Feed {
     this.activate();
   }
   private async load(append: boolean): Promise<void> {
-    if (this.busy || !this.active || !Client.shared.signedIn()) return;
-    if (this.operation === 'search' && this.word.trim().length === 0) return;
-    if (append && !this.next) return;
+    if (this.busy) return;
+    if (!this.active || !Client.shared.signedIn() ||
+      (this.operation === 'search' && this.word.trim().length === 0) || (append && !this.next)) {
+      this.refreshing = false; return;
+    }
     const seq = ++this.sequence;
     this.busy = true; this.error = false;
     try {
