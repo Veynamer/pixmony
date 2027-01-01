@@ -50,15 +50,15 @@ struct Index {
   }
   @Builder
   measureTitle() {
-    Blank().width('100%').height('100%').hitTestBehavior(HitTestMode.None)
+    Column() {}.width('100%').height('100%').hitTestBehavior(HitTestMode.None)
       .onAreaChange((_old: Area, area: Area) => { this.titleBottom = Number(area.globalPosition.y) + Number(area.height); })
   }
   @Builder
   sectionTabs() {
     Tabs({ index: $$this.section }) {
-      TabContent() { Blank().height(0) }
+      TabContent() { Column() {}.height(0) }
         .tabBar(SubTabBarStyle.of($r('app.string.illustrations')).padding({ left: 8, right: 8, top: 0, bottom: 0 }))
-      TabContent() { Blank().height(0) }
+      TabContent() { Column() {}.height(0) }
         .tabBar(SubTabBarStyle.of($r('app.string.manga')).padding({ left: 8, right: 8, top: 0, bottom: 0 }))
     }.barMode(BarMode.Fixed).barWidth('100%').barHeight(48)
       .barBackgroundColor(Color.Transparent).barBackgroundBlurStyle(BlurStyle.COMPONENT_THICK)
