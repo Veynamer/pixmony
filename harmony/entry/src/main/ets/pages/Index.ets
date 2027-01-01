@@ -10,6 +10,8 @@ import { About } from '../components/About';
 import { glassTabs, glassTitle } from '../components/NativeStyle';
 import { GlassIconButton } from '../components/GlassIconButton';
 
+const TAB_TRANSITION_MS: number = 260;
+
 @Entry
 @Component
 struct Index {
@@ -20,6 +22,7 @@ struct Index {
   private following: Scroller = new Scroller();
   private search: Scroller = new Scroller();
   private account: ListScroller = new ListScroller();
+  private sectionSwiper: SwiperController = new SwiperController();
   @State private selected: number = 0;
   @State private section: number = 0;
   @State private epoch: number = 0;
@@ -29,6 +32,11 @@ struct Index {
   @State private sectionsBottom: number = 0;
   @State private contentTop: number = 0;
   private open(item: Artwork): void { this.paths.pushPath({ name: 'artwork', param: item }); }
+  private switchSection(index: number): void {
+    if (index === this.section) { return; }
+    this.section = index;
+    this.sectionSwiper.changeIndex(index, true);
+  }
   private header(): HdsNavigationTitleBarOptions {
     const options = glassTitle($r('app.string.app_name'));
     options.enableComponentSafeArea = false;
@@ -62,9 +70,12 @@ struct Index {
         TabContent() { Column() {}.height(0) }
           .tabBar($r('app.string.manga'))
       }.barMode(BarMode.Fixed).barHeight(40).barOverlap(true).vertical(false).scrollable(false)
-        .barFloatingStyle(glassTabs(4))
-        .onChange((index: number) => { this.section = index; })
-        .width('100%').height(48).clip(false)
+        .barBackgroundStyle({ maskColor: Color.Transparent, maskHeight: 48 })
+        .barFloatingStyle(glassTabs(4, { maskColor: Color.Transparent, maskHeight: 48 }))
+        .animationDuration(TAB_TRANSITION_MS)
+        .onTabBarClick((index: number) => { this.switchSection(index); })
+        .onChange((index: number) => { this.switchSection(index); })
+        .width('100%').height(48).backgroundColor(Color.Transparent).clip(false)
     }.width('100%').height(48).justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Center)
       .onAreaChange((_old: Area, area: Area) => { this.sectionsBottom = Number(area.globalPosition.y) + Number(area.height); })
   }
@@ -96,12 +107,14 @@ struct Index {
       Stack({ alignContent: Alignment.BottomEnd }) {
         HdsTabs({ barPosition: BarPosition.End, index: this.selected }) {
           TabContent() {
-            Swiper() {
+            Swiper(this.sectionSwiper) {
               Feed({ operation: 'recommended', scroller: this.illustrations, topInset: this.headerGap() + 16, epoch: this.epoch, active: this.selected === 0 && this.section === 0,
                 onOpen: (item: Artwork) => this.open(item) })
               Feed({ operation: 'manga', scroller: this.manga, topInset: this.headerGap() + 16, epoch: this.epoch, active: this.selected === 0 && this.section === 1,
                 onOpen: (item: Artwork) => this.open(item) })
-            }.index(this.section).loop(false).indicator(false).cachedCount(1)
+            }.index(0).loop(false).indicator(false).cachedCount(1)
+              .duration(TAB_TRANSITION_MS).curve(Curve.EaseInOut)
+              .onAnimationStart((_index: number, targetIndex: number) => { this.section = targetIndex; })
               .onChange((index: number) => { this.section = index; })
               .width('100%').height('100%').clip(false)
           }.clip(false).tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.house')) }, $r('app.string.home_tab')))
@@ -129,7 +142,7 @@ struct Index {
               onAbout: () => this.paths.pushPath({ name: 'about' }), onWebLogin: () => this.paths.pushPath({ name: 'login' }),
               onChanged: () => { this.paths.clear(); ++this.epoch; } })
           }.clip(false).tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.person')) }, $r('app.string.account')))
-        }.barOverlap(true).vertical(false)
+        }.barOverlap(true).vertical(false).animationDuration(TAB_TRANSITION_MS)
           .barFloatingStyle(glassTabs(8))
           .onChange((index: number) => { this.selected = index; }).width('100%').height('100%').clip(false)
         if (this.selected === 0) {
