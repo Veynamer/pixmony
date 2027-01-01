@@ -1,4 +1,4 @@
-import { HdsTabs, HdsNavigation, HdsNavDestination, HdsNavigationTitleMode, HdsNavigationTitleBarOptions, hdsMaterial } from '@kit.UIDesignKit';
+import { HdsTabs, HdsNavigation, HdsNavDestination, HdsNavigationTitleMode, HdsNavigationTitleBarOptions } from '@kit.UIDesignKit';
 import { SymbolGlyphModifier } from '@kit.ArkUI';
 import { WebLogin } from '../components/WebLogin';
 import { Artwork } from '../model/Models';
@@ -7,7 +7,7 @@ import { Account } from '../components/Account';
 import { Detail } from '../components/Detail';
 import { UserPage, UserRoute } from '../components/UserPage';
 import { About } from '../components/About';
-import { glassTitle } from '../components/NativeStyle';
+import { glassTabs, glassTitle } from '../components/NativeStyle';
 import { GlassIconButton } from '../components/GlassIconButton';
 
 @Entry
@@ -28,7 +28,6 @@ struct Index {
   @State private titleBottom: number = 0;
   @State private sectionsBottom: number = 0;
   @State private contentTop: number = 0;
-  @State private pageWidth: number = 360;
   private open(item: Artwork): void { this.paths.pushPath({ name: 'artwork', param: item }); }
   private header(): HdsNavigationTitleBarOptions {
     const options = glassTitle($r('app.string.app_name'));
@@ -57,16 +56,15 @@ struct Index {
   @Builder
   sectionTabs() {
     Row() {
-      Tabs({ index: $$this.section }) {
+      HdsTabs({ barPosition: BarPosition.End, index: this.section }) {
         TabContent() { Column() {}.height(0) }
-          .tabBar(SubTabBarStyle.of($r('app.string.illustrations')).selectedMode(SelectedMode.BOARD)
-            .board({ borderRadius: 20 }).padding({ left: 12, right: 12, top: 0, bottom: 0 }))
+          .tabBar($r('app.string.illustrations'))
         TabContent() { Column() {}.height(0) }
-          .tabBar(SubTabBarStyle.of($r('app.string.manga')).selectedMode(SelectedMode.BOARD)
-            .board({ borderRadius: 20 }).padding({ left: 12, right: 12, top: 0, bottom: 0 }))
-      }.barMode(BarMode.Fixed).barWidth('100%').barHeight(40, true)
-        .barBackgroundColor(Color.Transparent).barBackgroundBlurStyle(BlurStyle.COMPONENT_THICK)
-        .width(Math.max(1, Math.min(320, this.pageWidth - 32))).height(40).borderRadius(20).clip(true)
+          .tabBar($r('app.string.manga'))
+      }.barMode(BarMode.Fixed).barHeight(40).barOverlap(true).vertical(false).scrollable(false)
+        .barFloatingStyle(glassTabs(4))
+        .onChange((index: number) => { this.section = index; })
+        .width('100%').height(48).clip(false)
     }.width('100%').height(48).justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Center)
       .onAreaChange((_old: Area, area: Area) => { this.sectionsBottom = Number(area.globalPosition.y) + Number(area.height); })
   }
@@ -132,20 +130,14 @@ struct Index {
               onChanged: () => { this.paths.clear(); ++this.epoch; } })
           }.clip(false).tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.person')) }, $r('app.string.account')))
         }.barOverlap(true).vertical(false)
-          .barFloatingStyle({
-            barWidth: { smallWidth: 300, mediumWidth: 340, largeWidth: 360 }, barBottomMargin: 8,
-            systemMaterialEffect: {
-              materialType: hdsMaterial.MaterialType.ADAPTIVE,
-              materialLevel: hdsMaterial.MaterialLevel.ADAPTIVE
-            }
-          })
+          .barFloatingStyle(glassTabs(8))
           .onChange((index: number) => { this.selected = index; }).width('100%').height('100%').clip(false)
         if (this.selected === 0) {
           GlassIconButton({ glyph: $r('sys.symbol.bookmark'), label: $r('app.string.bookmarks'), buttonSize: 56,
             onAction: () => this.paths.pushPath({ name: 'bookmarks' }) }).margin({ right: 16, bottom: 104 })
         }
       }.width('100%').height('100%')
-        .onAreaChange((_old: Area, area: Area) => { this.contentTop = Number(area.globalPosition.y); this.pageWidth = Number(area.width); })
+        .onAreaChange((_old: Area, area: Area) => { this.contentTop = Number(area.globalPosition.y); })
     }.titleBar(this.header()).titleMode(HdsNavigationTitleMode.MINI).hideBackButton(true)
       .mode(NavigationMode.Auto).navDestination(this.destination)
       .width('100%').height('100%').backgroundColor($r('sys.color.ohos_id_color_background'))

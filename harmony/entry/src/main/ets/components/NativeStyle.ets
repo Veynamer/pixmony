@@ -1,4 +1,15 @@
-import { BlurStrategy, HdsNavigationTitleBarOptions, ScrollEffectType, hdsMaterial } from '@kit.UIDesignKit';
+import { BlurStrategy, HdsNavigationTitleBarOptions, HdsTabsFloatingStyle, ScrollEffectType, hdsMaterial } from '@kit.UIDesignKit';
+
+export function glassTabs(barBottomMargin: number): HdsTabsFloatingStyle {
+  return {
+    barWidth: { smallWidth: 300, mediumWidth: 340, largeWidth: 360 },
+    barBottomMargin: barBottomMargin,
+    systemMaterialEffect: {
+      materialType: hdsMaterial.MaterialType.ADAPTIVE,
+      materialLevel: hdsMaterial.MaterialLevel.ADAPTIVE
+    }
+  };
+}
 
 export function glassTitle(title: ResourceStr): HdsNavigationTitleBarOptions {
   return {
