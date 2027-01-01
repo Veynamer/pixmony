@@ -85,8 +85,8 @@ export class Client {
     this.requests.forEach((req: http.HttpRequest) => { req.destroy(); });
     this.requests.clear();
     if (this.authFlight) await this.authFlight.catch(() => {});
-    this.session = undefined; this.savedToken = ''; this.deadline = 0;
     await Vault.clear();
+    this.session = undefined; this.savedToken = ''; this.deadline = 0;
   }
   private async call(operation: string, args: RequestArgs): Promise<string> {
     const generation = this.generation;
