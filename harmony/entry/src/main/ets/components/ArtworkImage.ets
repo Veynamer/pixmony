@@ -44,7 +44,7 @@ export struct ArtworkImage {
     } finally { req.destroy(); if (this.request === req) this.request = undefined; }
   }
   build() {
-    Image(this.pixels).objectFit(this.large ? ImageFit.Contain : ImageFit.Cover)
+    Image(this.pixels ?? '').objectFit(this.large ? ImageFit.Contain : ImageFit.Cover)
       .width('100%').height('100%')
       .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
   }

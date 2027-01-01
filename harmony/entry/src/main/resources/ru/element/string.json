@@ -107,7 +107,10 @@
     {
       "name": "unsupported",
       "value": "Эта функция ещё не перенесена."
+    },
+    {
+      "name": "search_tab",
+      "value": "Поиск"
     }
   ]
 }
-

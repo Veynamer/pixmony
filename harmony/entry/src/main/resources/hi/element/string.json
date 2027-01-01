@@ -1,0 +1,116 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "Pixmony"
+    },
+    {
+      "name": "module_desc",
+      "value": "HarmonyOS के लिए Pixiv क्लाइंट"
+    },
+    {
+      "name": "recommended",
+      "value": "आपके लिए"
+    },
+    {
+      "name": "ranking",
+      "value": "रैंकिंग"
+    },
+    {
+      "name": "following",
+      "value": "फ़ॉलो किए गए"
+    },
+    {
+      "name": "bookmarks",
+      "value": "बुकमार्क"
+    },
+    {
+      "name": "account",
+      "value": "खाता"
+    },
+    {
+      "name": "search",
+      "value": "Pixiv पर खोजें"
+    },
+    {
+      "name": "load_more",
+      "value": "और लोड करें"
+    },
+    {
+      "name": "retry",
+      "value": "फिर कोशिश करें"
+    },
+    {
+      "name": "empty",
+      "value": "कोई रचना नहीं मिली"
+    },
+    {
+      "name": "sign_in",
+      "value": "Pixiv रिफ़्रेश टोकन से साइन इन करें"
+    },
+    {
+      "name": "token_hint",
+      "value": "Pixiv रिफ़्रेश टोकन"
+    },
+    {
+      "name": "connect",
+      "value": "साइन इन करें"
+    },
+    {
+      "name": "sign_out",
+      "value": "साइन आउट करें"
+    },
+    {
+      "name": "connected",
+      "value": "Pixiv में साइन इन किया गया"
+    },
+    {
+      "name": "account_help",
+      "value": "अपने Pixiv सत्र का रिफ़्रेश टोकन दर्ज करें। यह इस डिवाइस पर एन्क्रिप्ट करके रखा जाएगा।"
+    },
+    {
+      "name": "login_required",
+      "value": "अपना Pixiv फ़ीड लोड करने के लिए साइन इन करें।"
+    },
+    {
+      "name": "request_failed",
+      "value": "अनुरोध विफल हुआ। कनेक्शन जाँचें और फिर कोशिश करें।"
+    },
+    {
+      "name": "session_expired",
+      "value": "सत्र की समय सीमा समाप्त हो गई। फिर साइन इन करें।"
+    },
+    {
+      "name": "bookmark_add",
+      "value": "बुकमार्क जोड़ें"
+    },
+    {
+      "name": "bookmark_remove",
+      "value": "बुकमार्क हटाएँ"
+    },
+    {
+      "name": "pages",
+      "value": "पृष्ठ"
+    },
+    {
+      "name": "novels",
+      "value": "उपन्यास"
+    },
+    {
+      "name": "illustrations",
+      "value": "चित्र"
+    },
+    {
+      "name": "about",
+      "value": "Pixmony · PiPixiv पोर्ट · Apache-2.0"
+    },
+    {
+      "name": "unsupported",
+      "value": "यह सुविधा अभी पोर्ट नहीं की गई है।"
+    },
+    {
+      "name": "search_tab",
+      "value": "खोजें"
+    }
+  ]
+}

@@ -9,4 +9,3 @@
     "logging": { "level": "info" },
     "nodeOptions": { "maxOldSpaceSize": 2048 }
 }
-

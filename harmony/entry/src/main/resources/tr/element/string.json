@@ -1,0 +1,116 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "Pixmony"
+    },
+    {
+      "name": "module_desc",
+      "value": "HarmonyOS için Pixiv istemcisi"
+    },
+    {
+      "name": "recommended",
+      "value": "Senin için"
+    },
+    {
+      "name": "ranking",
+      "value": "Sıralama"
+    },
+    {
+      "name": "following",
+      "value": "Takip edilenler"
+    },
+    {
+      "name": "bookmarks",
+      "value": "Yer imleri"
+    },
+    {
+      "name": "account",
+      "value": "Hesap"
+    },
+    {
+      "name": "search",
+      "value": "Pixiv’de ara"
+    },
+    {
+      "name": "load_more",
+      "value": "Daha fazla yükle"
+    },
+    {
+      "name": "retry",
+      "value": "Yeniden dene"
+    },
+    {
+      "name": "empty",
+      "value": "Eser bulunamadı"
+    },
+    {
+      "name": "sign_in",
+      "value": "Pixiv yenileme belirteciyle giriş yap"
+    },
+    {
+      "name": "token_hint",
+      "value": "Pixiv yenileme belirteci"
+    },
+    {
+      "name": "connect",
+      "value": "Giriş yap"
+    },
+    {
+      "name": "sign_out",
+      "value": "Çıkış yap"
+    },
+    {
+      "name": "connected",
+      "value": "Pixiv’e giriş yapıldı"
+    },
+    {
+      "name": "account_help",
+      "value": "Kendi Pixiv oturumunuzun yenileme belirtecini girin. Bu cihazda şifrelenerek saklanır."
+    },
+    {
+      "name": "login_required",
+      "value": "Pixiv akışınızı yüklemek için giriş yapın."
+    },
+    {
+      "name": "request_failed",
+      "value": "İstek başarısız oldu. Bağlantınızı kontrol edip yeniden deneyin."
+    },
+    {
+      "name": "session_expired",
+      "value": "Oturumunuzun süresi doldu. Yeniden giriş yapın."
+    },
+    {
+      "name": "bookmark_add",
+      "value": "Yer imi ekle"
+    },
+    {
+      "name": "bookmark_remove",
+      "value": "Yer imini kaldır"
+    },
+    {
+      "name": "pages",
+      "value": "Sayfalar"
+    },
+    {
+      "name": "novels",
+      "value": "Romanlar"
+    },
+    {
+      "name": "illustrations",
+      "value": "İllüstrasyonlar"
+    },
+    {
+      "name": "about",
+      "value": "Pixmony · PiPixiv uyarlaması · Apache-2.0"
+    },
+    {
+      "name": "unsupported",
+      "value": "Bu özellik henüz uyarlanmadı."
+    },
+    {
+      "name": "search_tab",
+      "value": "Ara"
+    }
+  ]
+}

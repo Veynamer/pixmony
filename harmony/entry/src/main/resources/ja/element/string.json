@@ -1,0 +1,116 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "Pixmony"
+    },
+    {
+      "name": "module_desc",
+      "value": "HarmonyOS 用 Pixiv クライアント"
+    },
+    {
+      "name": "recommended",
+      "value": "おすすめ"
+    },
+    {
+      "name": "ranking",
+      "value": "ランキング"
+    },
+    {
+      "name": "following",
+      "value": "フォロー"
+    },
+    {
+      "name": "bookmarks",
+      "value": "ブックマーク"
+    },
+    {
+      "name": "account",
+      "value": "アカウント"
+    },
+    {
+      "name": "search",
+      "value": "Pixiv を検索"
+    },
+    {
+      "name": "load_more",
+      "value": "さらに読み込む"
+    },
+    {
+      "name": "retry",
+      "value": "再試行"
+    },
+    {
+      "name": "empty",
+      "value": "作品が見つかりません"
+    },
+    {
+      "name": "sign_in",
+      "value": "Pixiv のリフレッシュトークンでログイン"
+    },
+    {
+      "name": "token_hint",
+      "value": "Pixiv リフレッシュトークン"
+    },
+    {
+      "name": "connect",
+      "value": "ログイン"
+    },
+    {
+      "name": "sign_out",
+      "value": "ログアウト"
+    },
+    {
+      "name": "connected",
+      "value": "Pixiv にログイン済み"
+    },
+    {
+      "name": "account_help",
+      "value": "ご自身の Pixiv セッションのリフレッシュトークンを入力してください。この端末に暗号化して保存されます。"
+    },
+    {
+      "name": "login_required",
+      "value": "Pixiv のフィードを読み込むにはログインしてください。"
+    },
+    {
+      "name": "request_failed",
+      "value": "リクエストに失敗しました。接続を確認して再試行してください。"
+    },
+    {
+      "name": "session_expired",
+      "value": "セッションの有効期限が切れました。再度ログインしてください。"
+    },
+    {
+      "name": "bookmark_add",
+      "value": "ブックマークに追加"
+    },
+    {
+      "name": "bookmark_remove",
+      "value": "ブックマークを解除"
+    },
+    {
+      "name": "pages",
+      "value": "ページ"
+    },
+    {
+      "name": "novels",
+      "value": "小説"
+    },
+    {
+      "name": "illustrations",
+      "value": "イラスト"
+    },
+    {
+      "name": "about",
+      "value": "Pixmony · PiPixiv 移植版 · Apache-2.0"
+    },
+    {
+      "name": "unsupported",
+      "value": "この機能はまだ移植されていません。"
+    },
+    {
+      "name": "search_tab",
+      "value": "検索"
+    }
+  ]
+}

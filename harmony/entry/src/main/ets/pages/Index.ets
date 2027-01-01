@@ -44,7 +44,7 @@ struct Index {
             Feed({ operation: 'search', word: this.query, epoch: this.epoch, active: this.selected === 1,
               onOpen: (item: Artwork) => this.open(item) }).layoutWeight(1)
           }.width('100%').height('100%')
-        }.tabBar($r('app.string.search'))
+        }.tabBar($r('app.string.search_tab'))
         TabContent() {
           Feed({ operation: 'bookmarks', epoch: this.epoch, active: this.selected === 2,
             onOpen: (item: Artwork) => this.open(item) })

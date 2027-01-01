@@ -1,0 +1,116 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "Pixmony"
+    },
+    {
+      "name": "module_desc",
+      "value": "適用於 HarmonyOS 的 Pixiv 用戶端"
+    },
+    {
+      "name": "recommended",
+      "value": "推薦"
+    },
+    {
+      "name": "ranking",
+      "value": "排行榜"
+    },
+    {
+      "name": "following",
+      "value": "關注"
+    },
+    {
+      "name": "bookmarks",
+      "value": "收藏"
+    },
+    {
+      "name": "account",
+      "value": "帳號"
+    },
+    {
+      "name": "search",
+      "value": "搜尋 Pixiv"
+    },
+    {
+      "name": "load_more",
+      "value": "載入更多"
+    },
+    {
+      "name": "retry",
+      "value": "重試"
+    },
+    {
+      "name": "empty",
+      "value": "找不到作品"
+    },
+    {
+      "name": "sign_in",
+      "value": "使用 Pixiv 重新整理權杖登入"
+    },
+    {
+      "name": "token_hint",
+      "value": "Pixiv 重新整理權杖"
+    },
+    {
+      "name": "connect",
+      "value": "登入"
+    },
+    {
+      "name": "sign_out",
+      "value": "登出"
+    },
+    {
+      "name": "connected",
+      "value": "已登入 Pixiv"
+    },
+    {
+      "name": "account_help",
+      "value": "輸入您自己的 Pixiv 工作階段重新整理權杖。權杖將加密儲存在此裝置上。"
+    },
+    {
+      "name": "login_required",
+      "value": "請登入以載入 Pixiv 動態。"
+    },
+    {
+      "name": "request_failed",
+      "value": "請求失敗。請檢查網路連線後重試。"
+    },
+    {
+      "name": "session_expired",
+      "value": "工作階段已過期，請重新登入。"
+    },
+    {
+      "name": "bookmark_add",
+      "value": "加入收藏"
+    },
+    {
+      "name": "bookmark_remove",
+      "value": "取消收藏"
+    },
+    {
+      "name": "pages",
+      "value": "頁數"
+    },
+    {
+      "name": "novels",
+      "value": "小說"
+    },
+    {
+      "name": "illustrations",
+      "value": "插畫"
+    },
+    {
+      "name": "about",
+      "value": "Pixmony · PiPixiv 移植版 · Apache-2.0"
+    },
+    {
+      "name": "unsupported",
+      "value": "此功能尚未移植。"
+    },
+    {
+      "name": "search_tab",
+      "value": "搜尋"
+    }
+  ]
+}

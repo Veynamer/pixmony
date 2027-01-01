@@ -1,0 +1,116 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "Pixmony"
+    },
+    {
+      "name": "module_desc",
+      "value": "Cliente de Pixiv para HarmonyOS"
+    },
+    {
+      "name": "recommended",
+      "value": "Para ti"
+    },
+    {
+      "name": "ranking",
+      "value": "Clasificación"
+    },
+    {
+      "name": "following",
+      "value": "Siguiendo"
+    },
+    {
+      "name": "bookmarks",
+      "value": "Favoritos"
+    },
+    {
+      "name": "account",
+      "value": "Cuenta"
+    },
+    {
+      "name": "search",
+      "value": "Buscar en Pixiv"
+    },
+    {
+      "name": "load_more",
+      "value": "Cargar más"
+    },
+    {
+      "name": "retry",
+      "value": "Reintentar"
+    },
+    {
+      "name": "empty",
+      "value": "No se encontraron obras"
+    },
+    {
+      "name": "sign_in",
+      "value": "Acceder con un token de actualización de Pixiv"
+    },
+    {
+      "name": "token_hint",
+      "value": "Token de actualización de Pixiv"
+    },
+    {
+      "name": "connect",
+      "value": "Iniciar sesión"
+    },
+    {
+      "name": "sign_out",
+      "value": "Cerrar sesión"
+    },
+    {
+      "name": "connected",
+      "value": "Sesión iniciada en Pixiv"
+    },
+    {
+      "name": "account_help",
+      "value": "Introduce el token de actualización de tu propia sesión de Pixiv. Se guardará cifrado en este dispositivo."
+    },
+    {
+      "name": "login_required",
+      "value": "Inicia sesión para cargar tu contenido de Pixiv."
+    },
+    {
+      "name": "request_failed",
+      "value": "La solicitud falló. Comprueba la conexión e inténtalo de nuevo."
+    },
+    {
+      "name": "session_expired",
+      "value": "Tu sesión ha caducado. Inicia sesión de nuevo."
+    },
+    {
+      "name": "bookmark_add",
+      "value": "Añadir a favoritos"
+    },
+    {
+      "name": "bookmark_remove",
+      "value": "Quitar de favoritos"
+    },
+    {
+      "name": "pages",
+      "value": "Páginas"
+    },
+    {
+      "name": "novels",
+      "value": "Novelas"
+    },
+    {
+      "name": "illustrations",
+      "value": "Ilustraciones"
+    },
+    {
+      "name": "about",
+      "value": "Pixmony · Adaptación de PiPixiv · Apache-2.0"
+    },
+    {
+      "name": "unsupported",
+      "value": "Esta función aún no se ha adaptado."
+    },
+    {
+      "name": "search_tab",
+      "value": "Buscar"
+    }
+  ]
+}

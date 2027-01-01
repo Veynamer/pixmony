@@ -1,0 +1,116 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "Pixmony"
+    },
+    {
+      "name": "module_desc",
+      "value": "Client Pixiv pour HarmonyOS"
+    },
+    {
+      "name": "recommended",
+      "value": "Pour vous"
+    },
+    {
+      "name": "ranking",
+      "value": "Classement"
+    },
+    {
+      "name": "following",
+      "value": "Abonnements"
+    },
+    {
+      "name": "bookmarks",
+      "value": "Favoris"
+    },
+    {
+      "name": "account",
+      "value": "Compte"
+    },
+    {
+      "name": "search",
+      "value": "Rechercher sur Pixiv"
+    },
+    {
+      "name": "load_more",
+      "value": "Charger plus"
+    },
+    {
+      "name": "retry",
+      "value": "Réessayer"
+    },
+    {
+      "name": "empty",
+      "value": "Aucune œuvre trouvée"
+    },
+    {
+      "name": "sign_in",
+      "value": "Connexion avec un jeton de renouvellement Pixiv"
+    },
+    {
+      "name": "token_hint",
+      "value": "Jeton de renouvellement Pixiv"
+    },
+    {
+      "name": "connect",
+      "value": "Se connecter"
+    },
+    {
+      "name": "sign_out",
+      "value": "Se déconnecter"
+    },
+    {
+      "name": "connected",
+      "value": "Connecté à Pixiv"
+    },
+    {
+      "name": "account_help",
+      "value": "Saisissez le jeton de renouvellement de votre propre session Pixiv. Il sera chiffré et stocké sur cet appareil."
+    },
+    {
+      "name": "login_required",
+      "value": "Connectez-vous pour charger votre fil Pixiv."
+    },
+    {
+      "name": "request_failed",
+      "value": "La requête a échoué. Vérifiez votre connexion et réessayez."
+    },
+    {
+      "name": "session_expired",
+      "value": "Votre session a expiré. Reconnectez-vous."
+    },
+    {
+      "name": "bookmark_add",
+      "value": "Ajouter aux favoris"
+    },
+    {
+      "name": "bookmark_remove",
+      "value": "Retirer des favoris"
+    },
+    {
+      "name": "pages",
+      "value": "Pages"
+    },
+    {
+      "name": "novels",
+      "value": "Romans"
+    },
+    {
+      "name": "illustrations",
+      "value": "Illustrations"
+    },
+    {
+      "name": "about",
+      "value": "Pixmony · Portage de PiPixiv · Apache-2.0"
+    },
+    {
+      "name": "unsupported",
+      "value": "Cette fonctionnalité n’a pas encore été portée."
+    },
+    {
+      "name": "search_tab",
+      "value": "Recherche"
+    }
+  ]
+}

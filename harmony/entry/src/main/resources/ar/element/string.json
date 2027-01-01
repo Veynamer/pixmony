@@ -1,0 +1,116 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "Pixmony"
+    },
+    {
+      "name": "module_desc",
+      "value": "عميل Pixiv لنظام HarmonyOS"
+    },
+    {
+      "name": "recommended",
+      "value": "لك"
+    },
+    {
+      "name": "ranking",
+      "value": "الترتيب"
+    },
+    {
+      "name": "following",
+      "value": "المتابَعون"
+    },
+    {
+      "name": "bookmarks",
+      "value": "المحفوظات"
+    },
+    {
+      "name": "account",
+      "value": "الحساب"
+    },
+    {
+      "name": "search",
+      "value": "البحث في Pixiv"
+    },
+    {
+      "name": "load_more",
+      "value": "تحميل المزيد"
+    },
+    {
+      "name": "retry",
+      "value": "إعادة المحاولة"
+    },
+    {
+      "name": "empty",
+      "value": "لم يتم العثور على أعمال"
+    },
+    {
+      "name": "sign_in",
+      "value": "تسجيل الدخول برمز تحديث Pixiv"
+    },
+    {
+      "name": "token_hint",
+      "value": "رمز تحديث Pixiv"
+    },
+    {
+      "name": "connect",
+      "value": "تسجيل الدخول"
+    },
+    {
+      "name": "sign_out",
+      "value": "تسجيل الخروج"
+    },
+    {
+      "name": "connected",
+      "value": "تم تسجيل الدخول إلى Pixiv"
+    },
+    {
+      "name": "account_help",
+      "value": "أدخل رمز التحديث لجلسة Pixiv الخاصة بك. سيُخزن مشفرًا على هذا الجهاز."
+    },
+    {
+      "name": "login_required",
+      "value": "سجّل الدخول لتحميل موجز Pixiv."
+    },
+    {
+      "name": "request_failed",
+      "value": "فشل الطلب. تحقق من اتصالك وحاول مجددًا."
+    },
+    {
+      "name": "session_expired",
+      "value": "انتهت صلاحية الجلسة. سجّل الدخول مجددًا."
+    },
+    {
+      "name": "bookmark_add",
+      "value": "إضافة إلى المحفوظات"
+    },
+    {
+      "name": "bookmark_remove",
+      "value": "إزالة من المحفوظات"
+    },
+    {
+      "name": "pages",
+      "value": "الصفحات"
+    },
+    {
+      "name": "novels",
+      "value": "الروايات"
+    },
+    {
+      "name": "illustrations",
+      "value": "الرسوم"
+    },
+    {
+      "name": "about",
+      "value": "Pixmony · نسخة منقولة من PiPixiv · Apache-2.0"
+    },
+    {
+      "name": "unsupported",
+      "value": "لم تُنقل هذه الميزة بعد."
+    },
+    {
+      "name": "search_tab",
+      "value": "بحث"
+    }
+  ]
+}

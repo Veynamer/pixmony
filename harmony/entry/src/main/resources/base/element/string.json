@@ -107,7 +107,10 @@
     {
       "name": "unsupported",
       "value": "This feature has not been ported yet."
+    },
+    {
+      "name": "search_tab",
+      "value": "Search"
     }
   ]
 }
-
