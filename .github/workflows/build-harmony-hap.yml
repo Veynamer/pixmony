@@ -20,6 +20,11 @@ jobs:
         working-directory: harmony
     steps:
       - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - name: Test web sign-in attempt lifecycle
+        run: node --test tests/web_auth.test.mjs
       - name: Validate project without SDK
         run: python3 scripts/check_project.py && python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Test C++ core on CI
@@ -48,10 +53,11 @@ jobs:
           import os
           from pathlib import Path
           sdk = Path(os.environ['RUNNER_TEMP']) / 'command-line-tools/sdk/default'
-          for path in sdk.rglob('*.d.ts'):
-              if 'hdstabs' in path.name.lower() or 'hds-tabs' in path.name.lower():
-                  print(path.name)
-                  print(path.read_text())
+          for path in (sdk / 'hms/ets').rglob('*.d.*'):
+              content = path.read_text()
+              if 'HdsTabs' in content or 'hdsmaterial' in path.name.lower():
+                  print(path.relative_to(sdk))
+                  print(content)
           PYTHON
       - name: Install dependencies
         run: ohpm install --all
@@ -61,20 +67,20 @@ jobs:
           hvigorw assembleHap --mode module -p module=entry@default -p product=default -p buildMode=debug --no-daemon --stacktrace 2>&1 | tee build.log
       - name: Verify ArkUI bytecode and both native libraries
         run: python3 scripts/check_package.py
-      - name: Record hashes and revision
-        run: |
-          find entry/build -type f -name '*.hap' -exec sha256sum {} + > SHA256SUMS
-          test -s SHA256SUMS
-          echo "Source: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA" > BUILD-INFO.txt
-          echo 'HarmonyOS SDK 6.1.1(24); Command Line Tools 6.1.1.280; Hvigor 6.24.2' >> BUILD-INFO.txt
-          echo 'Unsigned debug HAP; sign before installing. HarmonyOS 7 device testing pending.' >> BUILD-INFO.txt
-      - uses: actions/upload-artifact@v7.0.2
+      - name: Prepare named package and build information
+        run: python3 scripts/prepare_artifacts.py
+      - name: Publish HAP directly without ZIP
+        uses: actions/upload-artifact@v7.0.2
         with:
-          name: Pixmony-Harmony-debug-${{ github.run_number }}
-          path: |
-            harmony/entry/build/**/outputs/**/*.hap
-            harmony/SHA256SUMS
-            harmony/BUILD-INFO.txt
+          path: harmony/dist/*.hap
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
+      - name: Publish build information directly without ZIP
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          path: harmony/dist/BUILD-INFO.txt
+          archive: false
           if-no-files-found: error
           retention-days: 14
       - name: Upload build diagnostics

@@ -53,3 +53,5 @@ harmony/build.log
 harmony/SHA256SUMS
 harmony/BUILD-INFO.txt
 __pycache__/
+
+harmony/dist/

@@ -62,7 +62,7 @@ export struct WebLogin {
                 this.failed = true;
               }
             })
-            .onSslErrorEventReceive((event) => { event?.handler.cancel(); this.failed = true; })
+            .onSslErrorEventReceive((event) => { event?.handler.handleCancel(); this.failed = true; })
             .layoutWeight(1).width('100%')
         }
       }.width('100%').height('100%')
