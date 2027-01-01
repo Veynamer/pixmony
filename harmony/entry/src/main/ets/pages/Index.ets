@@ -13,7 +13,7 @@ import { GlassIconButton } from '../components/GlassIconButton';
 @Entry
 @Component
 struct Index {
-  private paths: NavPathStack = new NavPathStack();
+  @State private paths: NavPathStack = new NavPathStack();
   private illustrations: Scroller = new Scroller();
   private manga: Scroller = new Scroller();
   private ranking: Scroller = new Scroller();
@@ -25,16 +25,45 @@ struct Index {
   @State private epoch: number = 0;
   @State private input: string = '';
   @State private query: string = '';
+  @State private titleBottom: number = 0;
+  @State private sectionsBottom: number = 0;
+  @State private contentTop: number = 0;
   private open(item: Artwork): void { this.paths.pushPath({ name: 'artwork', param: item }); }
   private header(): HdsNavigationTitleBarOptions {
     const options = glassTitle($r('app.string.app_name'));
+    options.enableComponentSafeArea = false;
     options.content = {
       title: { mainTitle: $r('app.string.app_name') },
+      stackBuilder: () => { this.measureTitle(); },
       menu: { value: [{ content: { icon: new SymbolGlyphModifier($r('sys.symbol.magnifyingglass'))
         .fontColor([$r('sys.color.ohos_id_color_text_primary')]),
         label: $r('app.string.search_tab'), action: () => { this.selected = 3; } } }] }
     };
+    if (this.selected === 0) {
+      options.content.bottomBuilder = { builder: () => { this.sectionTabs(); }, height: 48 };
+    }
     return options;
+  }
+  private headerGap(): number {
+    const bottom = this.selected === 0 ? Math.max(this.titleBottom, this.sectionsBottom) : this.titleBottom;
+    return Math.max(0, bottom - this.contentTop);
+  }
+  @Builder
+  measureTitle() {
+    Blank().width('100%').height('100%').hitTestBehavior(HitTestMode.None)
+      .onAreaChange((_old: Area, area: Area) => { this.titleBottom = Number(area.globalPosition.y) + Number(area.height); })
+  }
+  @Builder
+  sectionTabs() {
+    Tabs({ index: $$this.section }) {
+      TabContent() { Blank().height(0) }
+        .tabBar(SubTabBarStyle.of($r('app.string.illustrations')).padding({ left: 8, right: 8, top: 0, bottom: 0 }))
+      TabContent() { Blank().height(0) }
+        .tabBar(SubTabBarStyle.of($r('app.string.manga')).padding({ left: 8, right: 8, top: 0, bottom: 0 }))
+    }.barMode(BarMode.Fixed).barWidth('100%').barHeight(48)
+      .barBackgroundColor(Color.Transparent).barBackgroundBlurStyle(BlurStyle.COMPONENT_THICK)
+      .width('100%').height(48)
+      .onAreaChange((_old: Area, area: Area) => { this.sectionsBottom = Number(area.globalPosition.y) + Number(area.height); })
   }
   private currentScroller(): Scroller {
     if (this.selected === 0) return this.section === 0 ? this.illustrations : this.manga;
@@ -44,57 +73,50 @@ struct Index {
     return this.account;
   }
   @Builder
-  destination(name: string, param: Object) {
+  destination(name: string, param?: Object) {
     if (name === 'login') {
       WebLogin({ onComplete: () => { this.paths.pop(); ++this.epoch; } })
-    }
-    if (name === 'artwork') {
+    } else if (name === 'artwork') {
       Detail({ item: param as Artwork, onBookmarkChanged: () => { ++this.epoch; },
         onBack: () => this.paths.pop(), onHome: () => { this.paths.clear(); this.selected = 0; },
         onAuthor: (id: string, author: string) => this.paths.pushPath({ name: 'user', param: { id: id, name: author } as UserRoute }),
         onTag: (tag: string) => { this.paths.clear(); this.input = tag; this.query = tag; this.selected = 3; },
         onRelated: (id: string) => this.paths.pushPath({ name: 'related', param: id }) })
-    }
-    if (name === 'user') { UserPage({ route: param as UserRoute, epoch: this.epoch, onOpen: (item: Artwork) => this.open(item) }) }
-    if (name === 'bookmarks') {
+    } else if (name === 'user') {
+      UserPage({ route: param as UserRoute, epoch: this.epoch, onOpen: (item: Artwork) => this.open(item) })
+    } else if (name === 'bookmarks') {
       HdsNavDestination() {
         Feed({ operation: 'bookmarks', epoch: this.epoch, bottomInset: 16, onOpen: (item: Artwork) => this.open(item) })
       }.titleBar(glassTitle($r('app.string.bookmarks')))
-    }
-    if (name === 'related') {
+    } else if (name === 'related') {
       HdsNavDestination() {
         Feed({ operation: 'related', artworkId: param as string, epoch: this.epoch, bottomInset: 16,
           onOpen: (item: Artwork) => this.open(item) })
       }.titleBar(glassTitle($r('app.string.related_works')))
-    }
-    if (name === 'about') { About() }
+    } else if (name === 'about') { About() }
   }
   build() {
     HdsNavigation(this.paths) {
       Stack({ alignContent: Alignment.BottomEnd }) {
         HdsTabs({ barPosition: BarPosition.End, index: this.selected }) {
           TabContent() {
-            Tabs({ index: $$this.section }) {
-              TabContent() {
-                Feed({ operation: 'recommended', scroller: this.illustrations, topInset: 64, epoch: this.epoch, active: this.selected === 0 && this.section === 0,
-                  onOpen: (item: Artwork) => this.open(item) })
-              }.tabBar(SubTabBarStyle.of($r('app.string.illustrations')).padding({ left: 8, right: 8, top: 0, bottom: 0 }))
-              TabContent() {
-                Feed({ operation: 'manga', scroller: this.manga, topInset: 64, epoch: this.epoch, active: this.selected === 0 && this.section === 1,
-                  onOpen: (item: Artwork) => this.open(item) })
-              }.tabBar(SubTabBarStyle.of($r('app.string.manga')).padding({ left: 8, right: 8, top: 0, bottom: 0 }))
-            }.barMode(BarMode.Fixed).barWidth('100%').barHeight(48).barOverlap(true)
-              .barBackgroundColor(Color.Transparent).barBackgroundBlurStyle(BlurStyle.COMPONENT_THICK)
+            Swiper() {
+              Feed({ operation: 'recommended', scroller: this.illustrations, topInset: this.headerGap() + 16, epoch: this.epoch, active: this.selected === 0 && this.section === 0,
+                onOpen: (item: Artwork) => this.open(item) })
+              Feed({ operation: 'manga', scroller: this.manga, topInset: this.headerGap() + 16, epoch: this.epoch, active: this.selected === 0 && this.section === 1,
+                onOpen: (item: Artwork) => this.open(item) })
+            }.index(this.section).loop(false).indicator(false).cachedCount(1)
+              .onChange((index: number) => { this.section = index; })
               .width('100%').height('100%').clip(false)
-          }.tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.house')) }, $r('app.string.home_tab')))
+          }.clip(false).tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.house')) }, $r('app.string.home_tab')))
           TabContent() {
-            Feed({ operation: 'ranking', scroller: this.ranking, epoch: this.epoch, active: this.selected === 1,
+            Feed({ operation: 'ranking', scroller: this.ranking, topInset: this.headerGap() + 16, epoch: this.epoch, active: this.selected === 1,
               onOpen: (item: Artwork) => this.open(item) })
-          }.tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.ranking')) }, $r('app.string.ranking')))
+          }.clip(false).tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.ranking')) }, $r('app.string.ranking')))
           TabContent() {
-            Feed({ operation: 'following', scroller: this.following, epoch: this.epoch, active: this.selected === 2,
+            Feed({ operation: 'following', scroller: this.following, topInset: this.headerGap() + 16, epoch: this.epoch, active: this.selected === 2,
               onOpen: (item: Artwork) => this.open(item) })
-          }.tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.heart')) }, $r('app.string.new_tab')))
+          }.clip(false).tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.heart')) }, $r('app.string.new_tab')))
           TabContent() {
             Column() {
               Search({ value: this.input, placeholder: $r('app.string.search') })
@@ -102,15 +124,15 @@ struct Index {
                 .onSubmit((value: string) => { this.query = value; }).margin(16)
               Feed({ operation: 'search', scroller: this.search, word: this.query, epoch: this.epoch, active: this.selected === 3,
                 onOpen: (item: Artwork) => this.open(item) }).layoutWeight(1)
-            }.width('100%').height('100%')
+            }.width('100%').height('100%').padding({ top: this.headerGap() })
           }.tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.magnifyingglass')) }, $r('app.string.search_tab')))
           TabContent() {
-            Account({ scroller: this.account, epoch: this.epoch, active: this.selected === 4,
+            Account({ scroller: this.account, topInset: this.headerGap() + 16, epoch: this.epoch, active: this.selected === 4,
               onProfile: (id: string, name: string) => this.paths.pushPath({ name: 'user', param: { id: id, name: name } as UserRoute }),
               onBookmarks: () => this.paths.pushPath({ name: 'bookmarks' }), onFollowing: () => { this.selected = 2; },
               onAbout: () => this.paths.pushPath({ name: 'about' }), onWebLogin: () => this.paths.pushPath({ name: 'login' }),
               onChanged: () => { this.paths.clear(); ++this.epoch; } })
-          }.tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.person')) }, $r('app.string.account')))
+          }.clip(false).tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.person')) }, $r('app.string.account')))
         }.barOverlap(true).vertical(false)
           .barFloatingStyle({
             barWidth: { smallWidth: 300, mediumWidth: 340, largeWidth: 360 }, barBottomMargin: 8,
@@ -125,6 +147,7 @@ struct Index {
             onAction: () => this.paths.pushPath({ name: 'bookmarks' }) }).margin({ right: 16, bottom: 104 })
         }
       }.width('100%').height('100%')
+        .onAreaChange((_old: Area, area: Area) => { this.contentTop = Number(area.globalPosition.y); })
     }.titleBar(this.header()).titleMode(HdsNavigationTitleMode.MINI).hideBackButton(true)
       .bindToScrollable([this.currentScroller()])
       .mode(NavigationMode.Auto).navDestination(this.destination)

@@ -5,6 +5,7 @@ import { ArtworkImage } from './ArtworkImage';
 @Component
 export struct Account {
   scroller: ListScroller = new ListScroller();
+  @Prop topInset: number = 16;
   onChanged: () => void = () => {};
   onWebLogin: () => void = () => {};
   onProfile: (id: string, name: string) => void = () => {};
@@ -127,6 +128,6 @@ export struct Account {
           }.width('100%')
         }
       }
-    }.width('100%').height('100%').contentStartOffset(16).contentEndOffset(96).padding({ left: 16, right: 16 }).clip(false)
+    }.width('100%').height('100%').contentStartOffset(this.topInset).contentEndOffset(96).padding({ left: 16, right: 16 }).clip(false)
   }
 }
