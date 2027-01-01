@@ -46,11 +46,7 @@
     },
     {
       "name": "sign_in",
-      "value": "Mit Pixiv-Aktualisierungstoken anmelden"
-    },
-    {
-      "name": "token_hint",
-      "value": "Pixiv-Aktualisierungstoken"
+      "value": "Bei Pixiv anmelden"
     },
     {
       "name": "connect",
@@ -66,7 +62,7 @@
     },
     {
       "name": "account_help",
-      "value": "Gib das Aktualisierungstoken deiner eigenen Pixiv-Sitzung ein. Es wird verschlüsselt auf diesem Gerät gespeichert."
+      "value": "Die offizielle Pixiv-Anmeldeseite wird in der App geöffnet. Dein Passwort wird von Pixiv verarbeitet."
     },
     {
       "name": "login_required",

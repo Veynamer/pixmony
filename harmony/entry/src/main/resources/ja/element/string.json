@@ -46,11 +46,7 @@
     },
     {
       "name": "sign_in",
-      "value": "Pixiv のリフレッシュトークンでログイン"
-    },
-    {
-      "name": "token_hint",
-      "value": "Pixiv リフレッシュトークン"
+      "value": "Pixiv にログイン"
     },
     {
       "name": "connect",
@@ -66,7 +62,7 @@
     },
     {
       "name": "account_help",
-      "value": "ご自身の Pixiv セッションのリフレッシュトークンを入力してください。この端末に暗号化して保存されます。"
+      "value": "アプリ内で Pixiv の公式ログインページを開きます。パスワードは Pixiv が処理します。"
     },
     {
       "name": "login_required",

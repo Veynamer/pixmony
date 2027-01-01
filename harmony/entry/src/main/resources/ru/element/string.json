@@ -46,11 +46,7 @@
     },
     {
       "name": "sign_in",
-      "value": "Вход с refresh-токеном Pixiv"
-    },
-    {
-      "name": "token_hint",
-      "value": "Refresh-токен Pixiv"
+      "value": "Войти в Pixiv"
     },
     {
       "name": "connect",
@@ -66,7 +62,7 @@
     },
     {
       "name": "account_help",
-      "value": "Введите refresh-токен собственной сессии Pixiv. Он хранится на устройстве в зашифрованном виде."
+      "value": "В приложении откроется официальная страница входа Pixiv. Пароль обрабатывает Pixiv."
     },
     {
       "name": "login_required",

@@ -46,11 +46,7 @@
     },
     {
       "name": "sign_in",
-      "value": "Pixiv 갱신 토큰으로 로그인"
-    },
-    {
-      "name": "token_hint",
-      "value": "Pixiv 갱신 토큰"
+      "value": "Pixiv에 로그인"
     },
     {
       "name": "connect",
@@ -66,7 +62,7 @@
     },
     {
       "name": "account_help",
-      "value": "본인 Pixiv 세션의 갱신 토큰을 입력하세요. 이 기기에 암호화되어 저장됩니다."
+      "value": "앱에서 Pixiv 공식 로그인 페이지가 열립니다. 비밀번호는 Pixiv에서 처리합니다."
     },
     {
       "name": "login_required",

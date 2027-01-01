@@ -46,11 +46,7 @@
     },
     {
       "name": "sign_in",
-      "value": "Sign in with a Pixiv refresh token"
-    },
-    {
-      "name": "token_hint",
-      "value": "Pixiv refresh token"
+      "value": "Sign in to Pixiv"
     },
     {
       "name": "connect",
@@ -66,7 +62,7 @@
     },
     {
       "name": "account_help",
-      "value": "Enter a refresh token from your own Pixiv session. It is stored encrypted on this device."
+      "value": "The official Pixiv sign-in page opens inside the app. Your password is handled by Pixiv."
     },
     {
       "name": "login_required",

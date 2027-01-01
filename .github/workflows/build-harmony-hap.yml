@@ -42,6 +42,17 @@ jobs:
           java-version: '17'
       - name: Install HarmonyOS tools 6.1.1.280 (same as HeliBoard)
         uses: libsdl-org/SDL/.github/actions/setup-harmonyos-toolchain@f4d12869063359f7180d72f5b4a63a93e50b9d8f
+      - name: Record official HDS Tabs API
+        run: |
+          python3 - <<'PYTHON'
+          import os
+          from pathlib import Path
+          sdk = Path(os.environ['RUNNER_TEMP']) / 'command-line-tools/sdk/default'
+          for path in sdk.rglob('*.d.ts'):
+              if 'hdstabs' in path.name.lower() or 'hds-tabs' in path.name.lower():
+                  print(path.name)
+                  print(path.read_text())
+          PYTHON
       - name: Install dependencies
         run: ohpm install --all
       - name: Build unsigned debug HAP

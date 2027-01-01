@@ -46,11 +46,7 @@
     },
     {
       "name": "sign_in",
-      "value": "Pixiv yenileme belirteciyle giriş yap"
-    },
-    {
-      "name": "token_hint",
-      "value": "Pixiv yenileme belirteci"
+      "value": "Pixiv’e giriş yap"
     },
     {
       "name": "connect",
@@ -66,7 +62,7 @@
     },
     {
       "name": "account_help",
-      "value": "Kendi Pixiv oturumunuzun yenileme belirtecini girin. Bu cihazda şifrelenerek saklanır."
+      "value": "Uygulamada Pixiv’in resmî giriş sayfası açılır. Şifreniz Pixiv tarafından işlenir."
     },
     {
       "name": "login_required",

@@ -46,11 +46,7 @@
     },
     {
       "name": "sign_in",
-      "value": "使用 Pixiv 重新整理權杖登入"
-    },
-    {
-      "name": "token_hint",
-      "value": "Pixiv 重新整理權杖"
+      "value": "登入 Pixiv"
     },
     {
       "name": "connect",
@@ -66,7 +62,7 @@
     },
     {
       "name": "account_help",
-      "value": "輸入您自己的 Pixiv 工作階段重新整理權杖。權杖將加密儲存在此裝置上。"
+      "value": "在應用程式內開啟 Pixiv 官方登入頁面。您的密碼由 Pixiv 處理。"
     },
     {
       "name": "login_required",

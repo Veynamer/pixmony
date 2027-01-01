@@ -36,6 +36,53 @@ std::string Encode(const std::string &value) {
     }
     return out;
 }
+Json ParseCallback(const std::string &uri) {
+    const std::string prefix = "pixiv://account";
+    if (uri.size() > 8192 || uri.rfind(prefix, 0) != 0 || uri.find_first_of("\r\n\\#") != std::string::npos)
+        throw std::invalid_argument("Invalid callback");
+    auto suffix = uri.substr(prefix.size());
+    if (suffix.rfind("/login?", 0) == 0) suffix.erase(0, 6);
+    else if (suffix.rfind("/?", 0) == 0) suffix.erase(0, 1);
+    if (suffix.empty() || suffix.front() != '?') throw std::invalid_argument("Invalid callback");
+    std::string code;
+    bool found = false;
+    auto decode = [](const std::string &raw) {
+        std::string value;
+        auto hex = [](char c) -> int {
+            if (c >= '0' && c <= '9') return c - '0';
+            if (c >= 'a' && c <= 'f') return c - 'a' + 10;
+            if (c >= 'A' && c <= 'F') return c - 'A' + 10;
+            return -1;
+        };
+        for (size_t i = 0; i < raw.size(); ++i) {
+            unsigned char c = raw[i];
+            if (c == '%') {
+                if (i + 2 >= raw.size() || hex(raw[i+1]) < 0 || hex(raw[i+2]) < 0)
+                    throw std::invalid_argument("Invalid encoding");
+                c = (hex(raw[i+1]) << 4) | hex(raw[i+2]); i += 2;
+            } else if (c == '+') c = ' ';
+            if (c <= 32 || c >= 127) throw std::invalid_argument("Invalid code");
+            value += static_cast<char>(c);
+        }
+        return value;
+    };
+    size_t pos = 1;
+    while (pos < suffix.size()) {
+        auto end = suffix.find('&', pos);
+        if (end == std::string::npos) end = suffix.size();
+        auto pair = suffix.substr(pos, end - pos);
+        auto eq = pair.find('=');
+        auto key = decode(pair.substr(0, eq));
+        if (key == "error") throw std::invalid_argument("Authorization denied");
+        if (key == "code") {
+            if (found || eq == std::string::npos) throw std::invalid_argument("Duplicate code");
+            code = decode(pair.substr(eq + 1)); found = true;
+        }
+        pos = end + 1;
+    }
+    if (!found || code.empty() || code.size() > 4096) throw std::invalid_argument("Missing code");
+    return {{"code", code}};
+}
 Json Plan(const std::string &op, const Json &a) {
     std::string path, body, method = "GET";
     bool auth = true;
@@ -57,6 +104,18 @@ Json Plan(const std::string &op, const Json &a) {
         auto url = Next(a.at("next"));
         if (url.empty()) throw std::invalid_argument("No next page");
         path = url.substr(origin.size());
+    } else if (op == "authorize") {
+        const auto code = a.at("code").get<std::string>();
+        const auto verifier = a.at("verifier").get<std::string>();
+        if (code.empty() || code.size() > 4096 || verifier.size() < 43 || verifier.size() > 128)
+            throw std::invalid_argument("Invalid authorization parameters");
+        for (unsigned char c : verifier)
+            if (!std::isalnum(c) && c != '-' && c != '.' && c != '_' && c != '~')
+                throw std::invalid_argument("Invalid verifier");
+        auth = false; method = "POST"; path = "auth/token";
+        body = "client_id=MOBrBDS8blbauoSck0ZfDbtuzpyT&client_secret=lsACyCD94FhDUtGTXi3QzcFE2uU1hqtDaKeqrdwj&grant_type=authorization_code&get_secure_url=1&include_policy=true&redirect_uri=" +
+            Encode("https://app-api.pixiv.net/web/v1/users/auth/pixiv/callback") +
+            "&code=" + Encode(code) + "&code_verifier=" + Encode(verifier);
     } else if (op == "refresh") {
         auto token = a.at("refreshToken").get<std::string>();
         if (token.empty() || token.size() > 4096) throw std::invalid_argument("Invalid token");

@@ -13,6 +13,27 @@ int main() {
     assert(search["url"].get<std::string>().find("cat%26sort%3Dpopular") != std::string::npos);
     assert(Plan("bookmarkAdd", {{"id", "42"}})["body"] == "illust_id=42&restrict=public");
     assert(Plan("refresh", {{"refreshToken", "a+b"}})["body"].get<std::string>().find("refresh_token=a%2Bb") != std::string::npos);
+    const std::string verifier(43, 'A');
+    auto authorization = Plan("authorize", {{"code", "a+b/&"}, {"verifier", verifier}});
+    assert(authorization["url"] == "https://oauth.secure.pixiv.net/auth/token");
+    assert(authorization["authenticated"] == false);
+    assert(authorization["method"] == "POST");
+    auto body = authorization["body"].get<std::string>();
+    assert(body.find("grant_type=authorization_code") != std::string::npos);
+    assert(body.find("code=a%2Bb%2F%26") != std::string::npos);
+    assert(body.find("code_verifier=" + verifier) != std::string::npos);
+    assert(body.find("redirect_uri=" + Encode("https://app-api.pixiv.net/web/v1/users/auth/pixiv/callback")) != std::string::npos);
+    Reject([] { Plan("authorize", {{"code", "code"}, {"verifier", "short"}}); });
+    Reject([] { Plan("authorize", {{"code", ""}, {"verifier", std::string(43, 'A')}}); });
+    Reject([] { Plan("authorize", {{"code", "code"}, {"verifier", std::string(43, '&')}}); });
+    assert(ParseCallback("pixiv://account/login?code=a%2Bb%2F%26")["code"] == "a+b/\u0026");
+    assert(ParseCallback("pixiv://account/?code=abc&via=login")["code"] == "abc");
+    for (const auto &uri : {"pixiv://account.evil?code=a", "pixiv://account@evil?code=a",
+         "https://account?code=a", "pixiv://account?code=a&code=b", "pixiv://account?code=",
+         "pixiv://account?code=%0a", "pixiv://account?code=%ZZ", "pixiv://account?error=denied&code=a",
+         "pixiv://account?code=a#fragment", "pixiv://account?other=a"}) {
+        Reject([&] { ParseCallback(uri); });
+    }
     Reject([] { Plan("detail", {{"id", "42&x=1"}}); });
     Reject([] { Plan("next", {{"next", "https://app-api.pixiv.net.evil/v1/illust"}}); });
     Reject([] { Plan("next", {{"next", "https://app-api.pixiv.net@evil/v1/illust"}}); });

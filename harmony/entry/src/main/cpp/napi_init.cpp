@@ -20,7 +20,8 @@ napi_value Dispatch(napi_env env, napi_callback_info info) {
         if (count != 2) throw std::invalid_argument("Expected operation and JSON");
         const auto op = Read(env, args[0]);
         const auto input = pixmony::Json::parse(Read(env, args[1]));
-        auto result = op == "decodeFeed" ? pixmony::DecodeFeed(input) :
+        auto result = op == "parseCallback" ? pixmony::ParseCallback(input.at("uri").get<std::string>()) :
+            op == "decodeFeed" ? pixmony::DecodeFeed(input) :
             op == "decodeSession" ? pixmony::DecodeSession(input) : pixmony::Plan(op, input);
         auto output = result.dump();
         napi_value value;

@@ -1,3 +1,6 @@
+import { HdsTabs } from '@kit.UIDesignKit';
+import { SymbolGlyphModifier } from '@kit.ArkUI';
+import { WebLogin } from '../components/WebLogin';
 import { Artwork } from '../model/Models';
 import { Feed } from '../components/Feed';
 import { Account } from '../components/Account';
@@ -15,11 +18,14 @@ struct Index {
   private open(item: Artwork): void { this.paths.pushPath({ name: 'artwork', param: item }); }
   @Builder
   destination(name: string, param: Object) {
+    if (name === 'login') {
+      WebLogin({ onComplete: () => { this.paths.pop(); ++this.epoch; } })
+    }
     if (name === 'artwork') { Detail({ item: param as Artwork, onBookmarkChanged: () => { ++this.epoch; } }) }
   }
   build() {
     Navigation(this.paths) {
-      Tabs({ barPosition: BarPosition.End, index: $$this.selected }) {
+      HdsTabs({ barPosition: BarPosition.End, index: this.selected }) {
         TabContent() {
           Tabs({ index: $$this.section }) {
             TabContent() {
@@ -35,7 +41,7 @@ struct Index {
                 onOpen: (item: Artwork) => this.open(item) })
             }.tabBar($r('app.string.following'))
           }.barMode(BarMode.Scrollable).width('100%').height('100%')
-        }.tabBar($r('app.string.illustrations'))
+        }.tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.house')) }, $r('app.string.illustrations')))
         TabContent() {
           Column() {
             Search({ value: this.input, placeholder: $r('app.string.search') })
@@ -44,15 +50,17 @@ struct Index {
             Feed({ operation: 'search', word: this.query, epoch: this.epoch, active: this.selected === 1,
               onOpen: (item: Artwork) => this.open(item) }).layoutWeight(1)
           }.width('100%').height('100%')
-        }.tabBar($r('app.string.search_tab'))
+        }.tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.magnifyingglass')) }, $r('app.string.search_tab')))
         TabContent() {
           Feed({ operation: 'bookmarks', epoch: this.epoch, active: this.selected === 2,
             onOpen: (item: Artwork) => this.open(item) })
-        }.tabBar($r('app.string.bookmarks'))
+        }.tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.bookmark')) }, $r('app.string.bookmarks')))
         TabContent() {
-          Account({ onChanged: () => { this.paths.clear(); ++this.epoch; } })
-        }.tabBar($r('app.string.account'))
-      }.barMode(BarMode.Fixed).width('100%').height('100%')
+          Account({ epoch: this.epoch, onWebLogin: () => this.paths.pushPath({ name: 'login' }), onChanged: () => { this.paths.clear(); ++this.epoch; } })
+        }.tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.person')) }, $r('app.string.account')))
+      }.barOverlap(true).vertical(false)
+        .barFloatingStyle({ barWidth: { smallWidth: 300, mediumWidth: 340, largeWidth: 360 }, barBottomMargin: 8 })
+        .onChange((index: number) => { this.selected = index; }).width('100%').height('100%')
     }.title($r('app.string.app_name')).titleMode(NavigationTitleMode.Mini)
       .mode(NavigationMode.Auto).navDestination(this.destination)
       .width('100%').height('100%').backgroundColor($r('sys.color.ohos_id_color_background'))

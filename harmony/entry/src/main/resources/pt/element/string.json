@@ -46,11 +46,7 @@
     },
     {
       "name": "sign_in",
-      "value": "Entrar com um token de atualização do Pixiv"
-    },
-    {
-      "name": "token_hint",
-      "value": "Token de atualização do Pixiv"
+      "value": "Entrar no Pixiv"
     },
     {
       "name": "connect",
@@ -66,7 +62,7 @@
     },
     {
       "name": "account_help",
-      "value": "Introduza o token de atualização da sua própria sessão do Pixiv. Será guardado de forma cifrada neste dispositivo."
+      "value": "A página oficial de início de sessão do Pixiv abre na aplicação. A sua palavra-passe é processada pelo Pixiv."
     },
     {
       "name": "login_required",

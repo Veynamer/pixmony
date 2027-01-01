@@ -59,6 +59,9 @@ export class Client {
   }
   private async refresh(token: string, generation: number): Promise<void> {
     const raw = await this.send(this.plan('refresh', { refreshToken: token }), '');
+    await this.acceptSession(raw, generation);
+  }
+  private async acceptSession(raw: string, generation: number): Promise<void> {
     const session = JSON.parse(core.dispatch('decodeSession', raw)) as Session;
     if (generation !== this.generation) throw new Error('STALE');
     await Vault.save(session.refreshToken);
@@ -67,11 +70,15 @@ export class Client {
     this.savedToken = session.refreshToken;
     this.deadline = Date.now() + Math.max(0, session.expiresIn - 60) * 1000;
   }
-  async login(token: string): Promise<void> {
-    if (this.authFlight) await this.authFlight.catch(() => {});
+  async loginWithCode(code: string, verifier: string): Promise<void> {
+    if (this.authFlight) throw new Error('AUTH_BUSY');
     const generation = ++this.generation;
-    this.authFlight = this.refresh(token.trim(), generation);
+    this.authFlight = this.authorize(code, verifier, generation);
     try { await this.authFlight; } finally { this.authFlight = undefined; }
+  }
+  private async authorize(code: string, verifier: string, generation: number): Promise<void> {
+    const raw = await this.send(this.plan('authorize', { code: code, verifier: verifier }), '');
+    await this.acceptSession(raw, generation);
   }
   private async ensureSession(): Promise<void> {
     if (this.authFlight) { await this.authFlight; return; }

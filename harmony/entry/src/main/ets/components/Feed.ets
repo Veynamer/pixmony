@@ -92,6 +92,6 @@ export struct Feed {
       if (this.count > 0 && this.next && !this.error) {
         Button($r('app.string.load_more')).enabled(!this.busy).onClick(() => this.load(true))
       }
-    }.width('100%').height('100%').padding(16)
+    }.width('100%').height('100%').padding({ top: 16, left: 16, right: 16, bottom: 96 })
   }
 }

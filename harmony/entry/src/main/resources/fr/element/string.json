@@ -46,11 +46,7 @@
     },
     {
       "name": "sign_in",
-      "value": "Connexion avec un jeton de renouvellement Pixiv"
-    },
-    {
-      "name": "token_hint",
-      "value": "Jeton de renouvellement Pixiv"
+      "value": "Se connecter à Pixiv"
     },
     {
       "name": "connect",
@@ -66,7 +62,7 @@
     },
     {
       "name": "account_help",
-      "value": "Saisissez le jeton de renouvellement de votre propre session Pixiv. Il sera chiffré et stocké sur cet appareil."
+      "value": "La page officielle de connexion à Pixiv s’ouvre dans l’application. Votre mot de passe est traité par Pixiv."
     },
     {
       "name": "login_required",

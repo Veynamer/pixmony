@@ -46,11 +46,7 @@
     },
     {
       "name": "sign_in",
-      "value": "使用 Pixiv 刷新令牌登录"
-    },
-    {
-      "name": "token_hint",
-      "value": "Pixiv 刷新令牌"
+      "value": "登录 Pixiv"
     },
     {
       "name": "connect",
@@ -66,7 +62,7 @@
     },
     {
       "name": "account_help",
-      "value": "输入您自己的 Pixiv 会话刷新令牌。令牌将加密保存在此设备上。"
+      "value": "在应用内打开 Pixiv 官方登录页面。您的密码由 Pixiv 处理。"
     },
     {
       "name": "login_required",

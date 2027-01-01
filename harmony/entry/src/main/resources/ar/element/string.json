@@ -46,11 +46,7 @@
     },
     {
       "name": "sign_in",
-      "value": "تسجيل الدخول برمز تحديث Pixiv"
-    },
-    {
-      "name": "token_hint",
-      "value": "رمز تحديث Pixiv"
+      "value": "تسجيل الدخول إلى Pixiv"
     },
     {
       "name": "connect",
@@ -66,7 +62,7 @@
     },
     {
       "name": "account_help",
-      "value": "أدخل رمز التحديث لجلسة Pixiv الخاصة بك. سيُخزن مشفرًا على هذا الجهاز."
+      "value": "تُفتح صفحة تسجيل الدخول الرسمية إلى Pixiv داخل التطبيق. يعالج Pixiv كلمة مرورك."
     },
     {
       "name": "login_required",

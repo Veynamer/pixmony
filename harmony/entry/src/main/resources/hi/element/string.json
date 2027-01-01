@@ -46,11 +46,7 @@
     },
     {
       "name": "sign_in",
-      "value": "Pixiv रिफ़्रेश टोकन से साइन इन करें"
-    },
-    {
-      "name": "token_hint",
-      "value": "Pixiv रिफ़्रेश टोकन"
+      "value": "Pixiv में साइन इन करें"
     },
     {
       "name": "connect",
@@ -66,7 +62,7 @@
     },
     {
       "name": "account_help",
-      "value": "अपने Pixiv सत्र का रिफ़्रेश टोकन दर्ज करें। यह इस डिवाइस पर एन्क्रिप्ट करके रखा जाएगा।"
+      "value": "ऐप में Pixiv का आधिकारिक साइन-इन पृष्ठ खुलेगा। आपका पासवर्ड Pixiv संभालता है।"
     },
     {
       "name": "login_required",
