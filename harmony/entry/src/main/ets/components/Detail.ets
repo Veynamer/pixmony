@@ -1,6 +1,7 @@
 import { HdsNavDestination } from '@kit.UIDesignKit';
 import { common } from '@kit.AbilityKit';
 import { fileIo, picker } from '@kit.CoreFileKit';
+import { LengthMetrics } from '@kit.ArkUI';
 import { Artwork } from '../model/Models';
 import { Client } from '../services/Client';
 import { ArtworkImage } from './ArtworkImage';
@@ -114,17 +115,20 @@ export struct Detail {
         .fontWeight(FontWeight.Medium).padding({ left: 14, right: 14, top: 10, bottom: 10 })
         .borderRadius(24).backgroundBlurStyle(BlurStyle.COMPONENT_THICK).accessibilityDescription($r('app.string.pages'))
     }.width('100%').padding(12).layoutGravity(LocalizedAlignment.TOP)
+      .transition(TransitionEffect.OPACITY.animation({ duration: 220, curve: Curve.EaseInOut }))
   }
   @Builder
   actionBar() {
-    Row({ space: 12 }) {
+    Row({ space: 4 }) {
       GlassIconButton({ glyph: $r('sys.symbol.arrow_down_to_line'), label: $r('app.string.download_current'),
-        working: this.saving, available: !this.loading && this.original().length > 0, onAction: () => this.save() })
+        glass: false, working: this.saving, available: !this.loading && this.original().length > 0, onAction: () => this.save() })
       GlassIconButton({ glyph: this.artwork?.bookmarked ? $r('sys.symbol.heart_fill') : $r('sys.symbol.heart'),
         label: this.artwork?.bookmarked ? $r('app.string.bookmark_remove') : $r('app.string.bookmark_add'),
-        marked: this.artwork?.bookmarked ?? false, working: this.busy, available: !this.loading, buttonSize: 56,
+        glass: false, marked: this.artwork?.bookmarked ?? false, working: this.busy, available: !this.loading,
         onAction: () => this.bookmark() })
-    }.padding(8).margin({ bottom: 16 }).layoutGravity(LocalizedAlignment.BOTTOM)
+    }.padding(4).borderRadius(28).backgroundColor(Color.Transparent)
+      .backgroundBlurStyle(BlurStyle.COMPONENT_THICK).clip(true)
+      .margin({ bottom: 16 }).layoutGravity(LocalizedAlignment.BOTTOM)
   }
   @Builder
   stat(icon: Resource, value: string, label: Resource) {
@@ -161,9 +165,14 @@ export struct Detail {
                 Text((this.artwork?.created ?? '').slice(0, 10)).fontSize($r('sys.float.ohos_id_text_size_body2'))
                   .fontColor($r('sys.color.ohos_id_color_text_secondary'))
               }.width('100%')
-              Flex({ wrap: FlexWrap.Wrap }) {
+              Flex({ direction: FlexDirection.Row, wrap: FlexWrap.Wrap, justifyContent: FlexAlign.Start,
+                alignItems: ItemAlign.Center, alignContent: FlexAlign.Start,
+                space: { main: LengthMetrics.vp(6), cross: LengthMetrics.vp(6) } }) {
                 ForEach(this.artwork?.tags ?? [], (tag: string) => {
-                  Button('#' + tag).type(ButtonType.Capsule).fontSize(14).margin({ right: 8, bottom: 8 })
+                  Button('#' + tag, { type: ButtonType.Capsule, controlSize: ControlSize.SMALL }).fontSize(14)
+                    .labelStyle({ maxLines: 2, overflow: TextOverflow.Ellipsis })
+                    .padding({ left: 10, right: 10, top: 6, bottom: 6 })
+                    .constraintSize({ minHeight: 32, maxWidth: '100%' }).flexShrink(0)
                     .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
                     .fontColor($r('sys.color.ohos_id_color_text_primary')).onClick(() => this.onTag(tag))
                 }, (tag: string) => tag)
