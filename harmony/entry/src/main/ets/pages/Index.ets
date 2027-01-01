@@ -28,6 +28,7 @@ struct Index {
   @State private titleBottom: number = 0;
   @State private sectionsBottom: number = 0;
   @State private contentTop: number = 0;
+  @State private pageWidth: number = 360;
   private open(item: Artwork): void { this.paths.pushPath({ name: 'artwork', param: item }); }
   private header(): HdsNavigationTitleBarOptions {
     const options = glassTitle($r('app.string.app_name'));
@@ -55,22 +56,19 @@ struct Index {
   }
   @Builder
   sectionTabs() {
-    Tabs({ index: $$this.section }) {
-      TabContent() { Column() {}.height(0) }
-        .tabBar(SubTabBarStyle.of($r('app.string.illustrations')).padding({ left: 8, right: 8, top: 0, bottom: 0 }))
-      TabContent() { Column() {}.height(0) }
-        .tabBar(SubTabBarStyle.of($r('app.string.manga')).padding({ left: 8, right: 8, top: 0, bottom: 0 }))
-    }.barMode(BarMode.Fixed).barWidth('100%').barHeight(48)
-      .barBackgroundColor(Color.Transparent).barBackgroundBlurStyle(BlurStyle.COMPONENT_THICK)
-      .width('100%').height(48)
+    Row() {
+      Tabs({ index: $$this.section }) {
+        TabContent() { Column() {}.height(0) }
+          .tabBar(SubTabBarStyle.of($r('app.string.illustrations')).selectedMode(SelectedMode.BOARD)
+            .board({ borderRadius: 20 }).padding({ left: 12, right: 12, top: 0, bottom: 0 }))
+        TabContent() { Column() {}.height(0) }
+          .tabBar(SubTabBarStyle.of($r('app.string.manga')).selectedMode(SelectedMode.BOARD)
+            .board({ borderRadius: 20 }).padding({ left: 12, right: 12, top: 0, bottom: 0 }))
+      }.barMode(BarMode.Fixed).barWidth('100%').barHeight(40, true)
+        .barBackgroundColor(Color.Transparent).barBackgroundBlurStyle(BlurStyle.COMPONENT_THICK)
+        .width(Math.max(1, Math.min(320, this.pageWidth - 32))).height(40).borderRadius(20).clip(true)
+    }.width('100%').height(48).justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Center)
       .onAreaChange((_old: Area, area: Area) => { this.sectionsBottom = Number(area.globalPosition.y) + Number(area.height); })
-  }
-  private currentScroller(): Scroller {
-    if (this.selected === 0) return this.section === 0 ? this.illustrations : this.manga;
-    if (this.selected === 1) return this.ranking;
-    if (this.selected === 2) return this.following;
-    if (this.selected === 3) return this.search;
-    return this.account;
   }
   @Builder
   destination(name: string, param?: Object) {
@@ -147,9 +145,8 @@ struct Index {
             onAction: () => this.paths.pushPath({ name: 'bookmarks' }) }).margin({ right: 16, bottom: 104 })
         }
       }.width('100%').height('100%')
-        .onAreaChange((_old: Area, area: Area) => { this.contentTop = Number(area.globalPosition.y); })
+        .onAreaChange((_old: Area, area: Area) => { this.contentTop = Number(area.globalPosition.y); this.pageWidth = Number(area.width); })
     }.titleBar(this.header()).titleMode(HdsNavigationTitleMode.MINI).hideBackButton(true)
-      .bindToScrollable([this.currentScroller()])
       .mode(NavigationMode.Auto).navDestination(this.destination)
       .width('100%').height('100%').backgroundColor($r('sys.color.ohos_id_color_background'))
   }
