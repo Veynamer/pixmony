@@ -48,15 +48,18 @@ struct Index {
             TabContent() {
               Feed({ operation: 'recommended', topInset: 64, epoch: this.epoch, active: this.selected === 0 && this.section === 0,
                 onOpen: (item: Artwork) => this.open(item) })
-            }.tabBar(SubTabBarStyle.of($r('app.string.recommended')).selectedMode(SelectedMode.BOARD).board({ borderRadius: 20 }))
+            }.tabBar(SubTabBarStyle.of($r('app.string.recommended')).padding({ left: 8, right: 8, top: 0, bottom: 0 })
+              .selectedMode(SelectedMode.BOARD).board({ borderRadius: 20 }))
             TabContent() {
               Feed({ operation: 'ranking', topInset: 64, epoch: this.epoch, active: this.selected === 0 && this.section === 1,
                 onOpen: (item: Artwork) => this.open(item) })
-            }.tabBar(SubTabBarStyle.of($r('app.string.ranking')).selectedMode(SelectedMode.BOARD).board({ borderRadius: 20 }))
+            }.tabBar(SubTabBarStyle.of($r('app.string.ranking')).padding({ left: 8, right: 8, top: 0, bottom: 0 })
+              .selectedMode(SelectedMode.BOARD).board({ borderRadius: 20 }))
             TabContent() {
               Feed({ operation: 'following', topInset: 64, epoch: this.epoch, active: this.selected === 0 && this.section === 2,
                 onOpen: (item: Artwork) => this.open(item) })
-            }.tabBar(SubTabBarStyle.of($r('app.string.following')).selectedMode(SelectedMode.BOARD).board({ borderRadius: 20 }))
+            }.tabBar(SubTabBarStyle.of($r('app.string.following')).padding({ left: 8, right: 8, top: 0, bottom: 0 })
+              .selectedMode(SelectedMode.BOARD).board({ borderRadius: 20 }))
           }.barMode(BarMode.Fixed).barWidth('92%').barHeight(44).barOverlap(true)
             .barBackgroundColor(Color.Transparent).barBackgroundBlurStyle(BlurStyle.COMPONENT_THICK)
             .width('100%').height('100%')

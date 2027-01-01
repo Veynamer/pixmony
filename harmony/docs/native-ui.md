@@ -26,4 +26,6 @@ Huawei отдаёт руководства через JavaScript-приложе�
 
 Системные цвета ohos_id_color_background/text_secondary/component_normal и размеры ohos_id_text_size_body1/body2/headline6 обеспечивают выбор оформления платформой. Стандартные панели навигации, поля, кнопки и вкладки сохраняют поведение ArkUI. Отступы сетки относятся к компоновке содержимого и не выдаются за обязательную спецификацию Huawei.
 
+标题栏统一设置 `enableComponentSafeArea: true`，启用 HDS 标题栏的组件级安全区，处理账号卡片和顶部页签与标题重叠的问题，不使用固定标题高度补偿。依据：所选官方 SDK 的 `HdsNavigationTitleBarOptions` 声明；该属性默认 `false`。44 vp 页签栏将 `SubTabBarStyle.padding` 的上下内边距设为 0，保留左右 8 vp，避免默认上下 17/18 vp 内边距裁切文字；依据：[官方 SubTabBarStyle.padding 文档](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-container-tabcontent.md#padding10)。
+
 Вход открывается внутри ArkWeb, как WebView в PiPixiv. Обрабатывается только верхнеуровневый возврат pixiv://account, код однократный, PKCE-проверяющая строка живёт в памяти до 10 минут. Отмена и повторный вход сбрасывают попытку. Ошибки сертификата отменяют загрузку через SslErrorHandler.handleCancel(). Приложение не читает пароль и не внедряет JavaScript для извлечения сессии.
