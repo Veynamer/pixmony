@@ -10,6 +10,8 @@
 
 ## Сборка
 
+Сборка HAP подтверждена успешным прогоном GitHub Actions №5; [результаты и контрольная сумма](docs/BUILD-VALIDATION.md).
+
 GitHub Actions: **Build Pixmony HarmonyOS HAP**. При push в harmonyos сначала выполняются общие проверки и C++-тесты на CI, затем сборка HAP. Артефакт Pixmony-Harmony-debug содержит unsigned HAP, SHA256SUMS и данные о ревизии/SDK. Перед установкой нужна персональная подпись, как для HeliBoard. Ключи и профили подписи в проект не включены.
 
 Локально только проверки без SDK и компиляции:
