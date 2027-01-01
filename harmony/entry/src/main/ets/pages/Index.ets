@@ -1,4 +1,4 @@
-import { HdsTabs } from '@kit.UIDesignKit';
+import { HdsTabs, hdsMaterial } from '@kit.UIDesignKit';
 import { SymbolGlyphModifier } from '@kit.ArkUI';
 import { WebLogin } from '../components/WebLogin';
 import { Artwork } from '../model/Models';
@@ -59,7 +59,13 @@ struct Index {
           Account({ epoch: this.epoch, onWebLogin: () => this.paths.pushPath({ name: 'login' }), onChanged: () => { this.paths.clear(); ++this.epoch; } })
         }.tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.person')) }, $r('app.string.account')))
       }.barOverlap(true).vertical(false)
-        .barFloatingStyle({ barWidth: { smallWidth: 300, mediumWidth: 340, largeWidth: 360 }, barBottomMargin: 8 })
+        .barFloatingStyle({
+          barWidth: { smallWidth: 300, mediumWidth: 340, largeWidth: 360 }, barBottomMargin: 8,
+          systemMaterialEffect: {
+            materialType: hdsMaterial.MaterialType.ADAPTIVE,
+            materialLevel: hdsMaterial.MaterialLevel.ADAPTIVE
+          }
+        })
         .onChange((index: number) => { this.selected = index; }).width('100%').height('100%')
     }.title($r('app.string.app_name')).titleMode(NavigationTitleMode.Mini)
       .mode(NavigationMode.Auto).navDestination(this.destination)

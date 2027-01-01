@@ -7,7 +7,7 @@
 | Задача | Компонент и официальная документация |
 | --- | --- |
 | Стек экранов и адаптация к планшету | [Huawei Navigation](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/arkts-navigation-navigation), [OpenHarmony Navigation overview](https://github.com/openharmony/docs/blob/master/en/application-dev/ui/arkts-navigation-introduction.md), NavigationMode.Auto и NavDestination |
-| Плавающая нижняя панель | HdsTabs из @kit.UIDesignKit; barOverlap(true), barFloatingStyle, BottomTabBarStyle и системные SymbolGlyphModifier. Декларации выбранного официального SDK записываются в шаге CI Record official HDS Tabs API |
+| Плавающая нижняя панель | HdsTabs из @kit.UIDesignKit; barOverlap(true), barFloatingStyle, BottomTabBarStyle и системные SymbolGlyphModifier. systemMaterialEffect явно включает hdsMaterial.MaterialType.ADAPTIVE и MaterialLevel.ADAPTIVE: тип и интенсивность материала выбирает система. Декларации выбранного официального SDK записываются в шаге CI Record official HDS Tabs API |
 | Внутренние разделы ленты | [Huawei Tabs](https://developer.huawei.com/consumer/en/doc/harmonyos-guides/arkts-navigation-tabs), [официальный исходник руководства Tabs](https://github.com/openharmony/docs/blob/master/en/application-dev/ui/arkts-navigation-tabs.md) |
 | Сетка работ | [Grid](https://github.com/openharmony/docs/blob/master/en/application-dev/ui/arkts-layout-development-grid-layout.md), LazyForEach и стандартный Refresh |
 | Поиск | [Search](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-search.md) |
