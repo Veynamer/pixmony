@@ -1,28 +1,45 @@
 import { http } from '@kit.NetworkKit';
 import { image } from '@kit.ImageKit';
+import { OriginalFile } from '../services/OriginalFile';
 
 @Component
 export struct ArtworkImage {
   @Prop @Watch('load') src: string = '';
   @Prop large: boolean = false;
+  @Prop @Watch('load') original: boolean = false;
+  @State private localImage: string = '';
   @State private pixels: image.PixelMap | undefined = undefined;
   @State private loading: boolean = false;
   @State private failed: boolean = false;
   private sequence: number = 0;
   private request?: http.HttpRequest;
+  private originalFile: OriginalFile = new OriginalFile();
 
   aboutToAppear(): void { this.load(); }
   aboutToDisappear(): void {
     ++this.sequence; this.request?.destroy(); this.request = undefined;
+    this.originalFile.cancel(); OriginalFile.remove(this.localImage); this.localImage = '';
     this.pixels?.release(); this.pixels = undefined;
   }
   private async load(): Promise<void> {
     const seq = ++this.sequence;
     this.request?.destroy(); this.request = undefined;
+    this.originalFile.cancel(); OriginalFile.remove(this.localImage); this.localImage = '';
     this.pixels?.release(); this.pixels = undefined;
     this.failed = false; this.loading = false;
     if (!this.src.startsWith('https://i.pximg.net/')) return;
     this.loading = true;
+    if (this.original) {
+      try {
+        const context = this.getUIContext().getHostContext();
+        if (!context) throw new Error('NO_CONTEXT');
+        const path = await this.originalFile.fetch(context.cacheDir, this.src);
+        if (seq !== this.sequence) { OriginalFile.remove(path); return; }
+        this.localImage = path;
+      } catch (_) { if (seq === this.sequence) this.failed = true; }
+      finally { if (seq === this.sequence) this.loading = false; }
+      return;
+    }
     const req = http.createHttp(); this.request = req;
     try {
       const result = await req.request(this.src, {
@@ -53,7 +70,13 @@ export struct ArtworkImage {
   }
   build() {
     Stack() {
-      Image(this.pixels ?? '').objectFit(this.large ? ImageFit.Contain : ImageFit.Cover).width('100%').height('100%')
+      if (this.original) {
+        Image(this.localImage ? 'file://' + this.localImage : '').objectFit(ImageFit.Contain).autoResize(false)
+          .interpolation(ImageInterpolation.High)
+          .width('100%').height('100%').onError(() => { if (this.localImage) this.failed = true; })
+      } else {
+        Image(this.pixels ?? '').objectFit(this.large ? ImageFit.Contain : ImageFit.Cover).width('100%').height('100%')
+      }
       if (this.loading && this.large) { LoadingProgress().width(32).height(32).accessibilityText($r('app.string.loading')) }
       if (this.failed) { Button($r('app.string.retry')).onClick(() => this.load()) }
     }.width('100%').height('100%').backgroundColor($r('sys.color.ohos_id_color_component_normal'))

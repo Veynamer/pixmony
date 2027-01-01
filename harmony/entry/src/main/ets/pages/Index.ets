@@ -27,6 +27,7 @@ struct Index {
     }
     if (name === 'artwork') {
       Detail({ item: param as Artwork, onBookmarkChanged: () => { ++this.epoch; },
+        onBack: () => this.paths.pop(), onHome: () => this.paths.clear(),
         onAuthor: (id: string, author: string) => this.paths.pushPath({ name: 'user', param: { id: id, name: author } as UserRoute }),
         onTag: (tag: string) => { this.paths.clear(); this.input = tag; this.query = tag; this.selected = 1; },
         onRelated: (id: string) => this.paths.pushPath({ name: 'related', param: id }) })

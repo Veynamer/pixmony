@@ -167,6 +167,30 @@
     {
       "name": "about_desc",
       "value": "Browse illustrations and manga with your Pixiv account."
+    },
+    {
+      "name": "download_current",
+      "value": "Download current page (original)"
+    },
+    {
+      "name": "image_saved",
+      "value": "Image saved"
+    },
+    {
+      "name": "save_failed",
+      "value": "Could not save the image. Try again."
+    },
+    {
+      "name": "go_back",
+      "value": "Back"
+    },
+    {
+      "name": "go_home",
+      "value": "Home"
+    },
+    {
+      "name": "more_actions",
+      "value": "More actions"
     }
   ]
 }

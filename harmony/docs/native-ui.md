@@ -29,3 +29,9 @@ Huawei отдаёт руководства через JavaScript-приложе�
 标题栏统一设置 `enableComponentSafeArea: true`，启用 HDS 标题栏的组件级安全区，处理账号卡片和顶部页签与标题重叠的问题，不使用固定标题高度补偿。依据：所选官方 SDK 的 `HdsNavigationTitleBarOptions` 声明；该属性默认 `false`。44 vp 页签栏将 `SubTabBarStyle.padding` 的上下内边距设为 0，保留左右 8 vp，避免默认上下 17/18 vp 内边距裁切文字；依据：[官方 SubTabBarStyle.padding 文档](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-container-tabcontent.md#padding10)。
 
 Вход открывается внутри ArkWeb, как WebView в PiPixiv. Обрабатывается только верхнеуровневый возврат pixiv://account, код однократный, PKCE-проверяющая строка живёт в памяти до 10 минут. Отмена и повторный вход сбрасывают попытку. Ошибки сертификата отменяют загрузку через SslErrorHandler.handleCancel(). Приложение не читает пароль и не внедряет JavaScript для извлечения сессии.
+
+作品详情按用户提供的 PiPixiv 截图调整：等比例通栏图片、标题/统计、标签、作者卡片；顶部返回/主页、居中页码和菜单，底部保存/收藏悬浮按钮。按钮由 ArkUI Button、SymbolGlyph 和 backgroundBlurStyle(COMPONENT_THICK) 实现，不自行绘制玻璃材质。顶部控件在交互后 3.5 秒隐藏；全屏查看器也采用覆盖式控件，保留完整图片区域。
+
+原图地址来自 C++ 解析的 meta_single_page.original_image_url 或 meta_pages[].image_urls.original，保留分页索引，不推测缺失地址。仅激活的全屏页加载原图；Image.autoResize(false) 保留原始解码分辨率，不经过 2048 像素预览解码。依据：[Image.autoResize](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-image.md#autoresize)。切页释放原图组件，取消旧请求并清理临时文件。
+
+保存当前原图使用 [HTTP requestInStream/dataReceive/dataEnd](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-network-kit/js-apis-http.md) 按分片落盘，等待 HTTP 200 与 dataEnd 均完成，再通过 [DocumentViewPicker.save](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-core-file-kit/js-apis-file-picker.md) 和 [fileIo.copyFile](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-core-file-kit/js-apis-file-fs.md) 导出。用户取消不创建副本，不申请广泛存储权限；无原图地址时禁用保存按钮。收藏按钮复用 Pixiv 公开书签接口，未增加独立的“赞”接口。

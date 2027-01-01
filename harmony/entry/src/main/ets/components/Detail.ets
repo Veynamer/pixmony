@@ -1,10 +1,14 @@
 import { HdsNavDestination } from '@kit.UIDesignKit';
+import { common } from '@kit.AbilityKit';
+import { fileIo, picker } from '@kit.CoreFileKit';
 import { Artwork } from '../model/Models';
 import { Client } from '../services/Client';
 import { ArtworkImage } from './ArtworkImage';
 import { ArtworkViewer } from './ArtworkViewer';
 import { Caption } from './Caption';
 import { glassTitle } from './NativeStyle';
+import { GlassIconButton } from './GlassIconButton';
+import { OriginalFile } from '../services/OriginalFile';
 
 @Component
 export struct Detail {
@@ -13,17 +17,57 @@ export struct Detail {
   onAuthor: (id: string, name: string) => void = () => {};
   onTag: (tag: string) => void = () => {};
   onRelated: (id: string) => void = () => {};
+  onBack: () => void = () => {};
+  onHome: () => void = () => {};
   @State private artwork: Artwork | undefined = undefined;
   @State private busy: boolean = false;
   @State private loading: boolean = false;
   @State private failed: boolean = false;
   @State private selected: number = 0;
   @State private fullscreen: boolean = false;
-  @State private previewHeight: number = 400;
+  @State private saving: boolean = false;
+  @State private controlsVisible: boolean = true;
+  private controlsTimer: number = -1;
+  private download: OriginalFile = new OriginalFile();
   private sequence: number = 0;
+  private lifetime: number = 0;
 
-  aboutToAppear(): void { this.artwork = this.item; this.load(); }
-  aboutToDisappear(): void { ++this.sequence; }
+  aboutToAppear(): void { ++this.lifetime; this.saving = false; this.artwork = this.item; this.load(); this.showControls(); }
+  aboutToDisappear(): void { ++this.lifetime; ++this.sequence; this.download.cancel(); this.clearTimer(); }
+  private clearTimer(): void {
+    if (this.controlsTimer !== -1) { clearTimeout(this.controlsTimer); this.controlsTimer = -1; }
+  }
+  private showControls(): void {
+    this.clearTimer(); this.controlsVisible = true;
+    this.controlsTimer = setTimeout(() => { this.controlsVisible = false; this.controlsTimer = -1; }, 3500);
+  }
+  private original(): string { return this.artwork?.originalPages[this.selected] ?? ''; }
+  private async save(): Promise<void> {
+    if (this.saving || this.loading || !this.original()) return;
+    const seq = this.lifetime;
+    const url = this.original();
+    const page = this.selected;
+    let path = '';
+    this.saving = true;
+    try {
+      const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+      path = await this.download.fetch(context.cacheDir, url);
+      if (seq !== this.lifetime) return;
+      const suffix = url.split('?')[0].match(/\.(jpe?g|png|gif|webp)$/i)?.[1] ?? 'jpg';
+      const options = new picker.DocumentSaveOptions();
+      options.newFileNames = ['Pixmony-' + this.item.id + '-p' + page.toString() + '.' + suffix];
+      const targets = await new picker.DocumentViewPicker(context).save(options);
+      if (seq !== this.lifetime || targets.length === 0) return;
+      const target = await fileIo.open(targets[0], fileIo.OpenMode.READ_WRITE);
+      try { await fileIo.copyFile(path, target.fd); } finally { await fileIo.close(target); }
+      if (seq === this.lifetime) this.getUIContext().getPromptAction().showToast({ message: $r('app.string.image_saved') });
+    } catch (_) {
+      if (seq === this.lifetime) this.getUIContext().getPromptAction().showToast({ message: $r('app.string.save_failed') });
+    } finally {
+      OriginalFile.remove(path);
+      if (seq === this.lifetime) this.saving = false;
+    }
+  }
   private async load(): Promise<void> {
     const seq = ++this.sequence;
     this.loading = true; this.failed = false;
@@ -50,8 +94,37 @@ export struct Detail {
   }
   @Builder
   viewer() {
-    ArtworkViewer({ pages: this.artwork?.pages ?? [], initialPage: this.selected,
+    ArtworkViewer({ pages: this.artwork?.pages ?? [], originalPages: this.artwork?.originalPages ?? [], initialPage: this.selected,
       onPageChanged: (index: number) => { this.selected = index; }, onClose: () => { this.fullscreen = false; } })
+  }
+  @Builder
+  topControls() {
+    Stack() {
+      Row({ space: 8 }) {
+        GlassIconButton({ glyph: $r('sys.symbol.arrow_left'), label: $r('app.string.go_back'), onAction: this.onBack })
+        GlassIconButton({ glyph: $r('sys.symbol.house'), label: $r('app.string.go_home'), onAction: this.onHome })
+        Blank()
+        GlassIconButton({ glyph: $r('sys.symbol.ellipsis'), label: $r('app.string.more_actions') })
+          .bindMenu([
+            { value: $r('app.string.open_viewer'), action: () => { this.fullscreen = true; } },
+            { value: $r('app.string.download_current'), action: () => this.save() }
+          ])
+      }.width('100%')
+      Text((this.selected + 1).toString() + ' / ' + (this.artwork?.pages.length ?? 1).toString())
+        .fontWeight(FontWeight.Medium).padding({ left: 14, right: 14, top: 10, bottom: 10 })
+        .borderRadius(24).backgroundBlurStyle(BlurStyle.COMPONENT_THICK).accessibilityDescription($r('app.string.pages'))
+    }.width('100%').padding(12).align(Alignment.Top)
+  }
+  @Builder
+  actionBar() {
+    Row({ space: 12 }) {
+      GlassIconButton({ glyph: $r('sys.symbol.arrow_down_to_line'), label: $r('app.string.download_current'),
+        working: this.saving, available: !this.loading && this.original().length > 0, onAction: () => this.save() })
+      GlassIconButton({ glyph: this.artwork?.bookmarked ? $r('sys.symbol.heart_fill') : $r('sys.symbol.heart'),
+        label: this.artwork?.bookmarked ? $r('app.string.bookmark_remove') : $r('app.string.bookmark_add'),
+        marked: this.artwork?.bookmarked ?? false, working: this.busy, available: !this.loading, buttonSize: 56,
+        onAction: () => this.bookmark() })
+    }.padding(8).margin({ bottom: 16 }).align(Alignment.Bottom)
   }
   @Builder
   stat(icon: Resource, value: string, label: Resource) {
@@ -62,7 +135,7 @@ export struct Detail {
   }
   build() {
     HdsNavDestination() {
-      Column() {
+      Stack({ alignContent: Alignment.Bottom }) {
         Scroll() {
           Column({ space: 20 }) {
             if (this.artwork && this.artwork.pages.length > 0) {
@@ -76,11 +149,7 @@ export struct Detail {
                   }, (src: string, index: number) => index.toString() + src)
                 }.index(this.selected).loop(false).indicator(false).cachedCount(1)
                   .onChange((index: number) => { this.selected = index; })
-                  .height(this.previewHeight).width('100%')
-                if (this.artwork.pages.length > 1) {
-                  Text((this.selected + 1).toString() + ' / ' + this.artwork.pages.length.toString())
-                    .padding(8).margin(12).borderRadius(16).backgroundBlurStyle(BlurStyle.COMPONENT_THICK)
-                }
+                  .width('100%').aspectRatio(this.artwork.width > 0 && this.artwork.height > 0 ? this.artwork.width / this.artwork.height : 1)
               }.width('100%')
             }
             Column({ space: 16 }) {
@@ -92,19 +161,6 @@ export struct Detail {
                 Text((this.artwork?.created ?? '').slice(0, 10)).fontSize($r('sys.float.ohos_id_text_size_body2'))
                   .fontColor($r('sys.color.ohos_id_color_text_secondary'))
               }.width('100%')
-              Row({ space: 12 }) {
-                if (this.artwork?.avatar) {
-                  ArtworkImage({ src: this.artwork?.avatar ?? '' }).width(48).height(48).borderRadius(24).clip(true)
-                } else { SymbolGlyph($r('sys.symbol.person')).fontSize(48) }
-                Column({ space: 4 }) {
-                  Text(this.artwork?.author ?? this.item.author).fontWeight(FontWeight.Medium).maxLines(2)
-                  Text($r('app.string.view_profile')).fontSize($r('sys.float.ohos_id_text_size_body2'))
-                    .fontColor($r('sys.color.ohos_id_color_text_secondary'))
-                }.layoutWeight(1).alignItems(HorizontalAlign.Start)
-                SymbolGlyph($r('sys.symbol.chevron_right')).fontSize(16)
-              }.padding(16).width('100%').borderRadius(16).backgroundColor($r('sys.color.ohos_id_color_component_normal'))
-                .onClick(() => this.onAuthor(this.item.userId, this.item.author)).focusable(true).accessibilityGroup(true)
-              if (this.artwork?.caption) { Caption({ html: this.artwork?.caption ?? '' }) }
               Flex({ wrap: FlexWrap.Wrap }) {
                 ForEach(this.artwork?.tags ?? [], (tag: string) => {
                   Button('#' + tag).type(ButtonType.Capsule).fontSize(14).margin({ right: 8, bottom: 8 })
@@ -112,6 +168,20 @@ export struct Detail {
                     .fontColor($r('sys.color.ohos_id_color_text_primary')).onClick(() => this.onTag(tag))
                 }, (tag: string) => tag)
               }.width('100%')
+              Row({ space: 12 }) {
+                if (this.artwork?.avatar) {
+                  ArtworkImage({ src: this.artwork?.avatar ?? '' }).width(48).height(48).borderRadius(24).clip(true)
+                } else { SymbolGlyph($r('sys.symbol.person')).fontSize(48) }
+                Column({ space: 4 }) {
+                  Text(this.artwork?.author ?? this.item.author).fontWeight(FontWeight.Medium).maxLines(2)
+                  Text('ID: ' + (this.artwork?.userId ?? this.item.userId)).fontSize($r('sys.float.ohos_id_text_size_body2'))
+                    .fontColor($r('sys.color.ohos_id_color_text_secondary'))
+                }.layoutWeight(1).alignItems(HorizontalAlign.Start)
+                SymbolGlyph($r('sys.symbol.chevron_right')).fontSize(16)
+              }.padding(16).width('100%').borderRadius(16).backgroundColor($r('sys.color.ohos_id_color_component_normal'))
+                .onClick(() => this.onAuthor(this.item.userId, this.item.author)).focusable(true).accessibilityGroup(true)
+              if (this.artwork?.caption) { Caption({ html: this.artwork?.caption ?? '' }) }
+              Text('ID: ' + this.item.id).fontSize(12).fontColor($r('sys.color.ohos_id_color_text_secondary')).copyOption(CopyOptions.InApp)
               if (this.artwork?.type === 'ugoira') { Text($r('app.string.ugoira_preview')) }
               if (this.loading) { LoadingProgress().width(24).height(24) }
               if (this.failed) {
@@ -119,19 +189,14 @@ export struct Detail {
                 Button($r('app.string.retry')).enabled(!this.busy).onClick(() => this.load())
               }
               Button($r('app.string.related_works')).onClick(() => this.onRelated(this.item.id)).width('100%')
-            }.width('100%').padding({ left: 16, right: 16, bottom: 24 }).alignItems(HorizontalAlign.Start)
+            }.width('100%').padding({ left: 16, right: 16, bottom: 112 }).alignItems(HorizontalAlign.Start)
           }.width('100%')
-        }.layoutWeight(1).width('100%')
-        Row({ space: 12 }) {
-          Text('ID: ' + this.item.id).fontSize(12).fontColor($r('sys.color.ohos_id_color_text_secondary')).layoutWeight(1)
-            .copyOption(CopyOptions.InApp)
-          if (this.busy) { LoadingProgress().width(24).height(24) }
-          Button(this.artwork?.bookmarked ? $r('app.string.bookmark_remove') : $r('app.string.bookmark_add'))
-            .enabled(!this.busy && !this.loading).onClick(() => this.bookmark())
-        }.padding(12).width('100%').backgroundBlurStyle(BlurStyle.COMPONENT_THICK)
+        }.width('100%').height('100%')
+        if (this.controlsVisible) { this.topControls() }
+        this.actionBar()
       }.width('100%').height('100%')
-        .onAreaChange((_old: Area, area: Area) => { this.previewHeight = Math.min(640, Math.max(240, Number(area.height) * 0.65)); })
+        .onTouch((event: TouchEvent) => { if (event.type === TouchType.Down) this.showControls(); })
         .bindContentCover($$this.fullscreen, this.viewer)
-    }.titleBar(glassTitle(this.item.title))
+    }.titleBar(glassTitle(this.item.title)).hideTitleBar(true)
   }
 }

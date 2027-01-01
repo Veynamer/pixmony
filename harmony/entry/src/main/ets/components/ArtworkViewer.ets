@@ -1,8 +1,10 @@
 import { ArtworkImage } from './ArtworkImage';
+import { GlassIconButton } from './GlassIconButton';
 
 @Component
 struct ZoomableArtwork {
   @Prop src: string = '';
+  @Prop original: string = '';
   @Prop @Watch('reset') active: boolean = true;
   onZoom: (zoomed: boolean) => void = () => {};
   @State private zoomScale: number = 1;
@@ -20,7 +22,11 @@ struct ZoomableArtwork {
   }
   build() {
     Stack() {
-      ArtworkImage({ src: this.src, large: true })
+      Stack() {
+        if (this.active && this.original) {
+          ArtworkImage({ src: this.original, large: true, original: true })
+        } else { ArtworkImage({ src: this.src, large: true }) }
+      }.width('100%').height('100%')
         .scale({ x: this.zoomScale, y: this.zoomScale }).translate({ x: this.x, y: this.y })
     }.width('100%').height('100%').clip(true)
       .onAreaChange((_old: Area, area: Area) => { this.viewportWidth = Number(area.width); this.viewportHeight = Number(area.height); })
@@ -56,29 +62,45 @@ struct ZoomableArtwork {
 @Component
 export struct ArtworkViewer {
   pages: string[] = [];
+  originalPages: string[] = [];
   initialPage: number = 0;
   onClose: () => void = () => {};
   onPageChanged: (index: number) => void = () => {};
   @State private selected: number = 0;
   @State private zoomed: boolean = false;
-  aboutToAppear(): void { this.selected = this.initialPage; }
+  @State private controlsVisible: boolean = true;
+  private controlsTimer: number = -1;
+  aboutToAppear(): void { this.selected = this.initialPage; this.showControls(); }
+  aboutToDisappear(): void { if (this.controlsTimer !== -1) clearTimeout(this.controlsTimer); }
+  private showControls(): void {
+    if (this.controlsTimer !== -1) clearTimeout(this.controlsTimer);
+    this.controlsVisible = true;
+    this.controlsTimer = setTimeout(() => { this.controlsVisible = false; this.controlsTimer = -1; }, 3500);
+  }
   build() {
-    Column() {
-      Row() {
-        Text((this.selected + 1).toString() + ' / ' + this.pages.length.toString())
-          .fontColor(Color.White).layoutWeight(1).accessibilityText($r('app.string.pages'))
-        Button($r('app.string.close')).onClick(this.onClose)
-      }.padding(16).width('100%')
+    Stack() {
       Swiper() {
         ForEach(this.pages, (src: string, index: number) => {
           if (Math.abs(index - this.selected) <= 1) {
-            ZoomableArtwork({ src: src, active: index === this.selected, onZoom: (value: boolean) => { this.zoomed = value; } })
+            ZoomableArtwork({ src: src, original: this.originalPages[index] ?? '', active: index === this.selected,
+              onZoom: (value: boolean) => { if (index === this.selected) this.zoomed = value; } })
           } else { Blank().width('100%').height('100%') }
         }, (src: string, index: number) => index.toString() + src)
       }.index(this.selected).loop(false).indicator(false).cachedCount(1).disableSwipe(this.zoomed)
         .onChange((index: number) => { this.selected = index; this.zoomed = false; this.onPageChanged(index); })
-        .layoutWeight(1).width('100%')
-      Text($r('app.string.zoom_help')).fontColor(Color.White).fontSize(12).padding(12)
+        .width('100%').height('100%')
+      if (this.controlsVisible) {
+        Row() {
+          GlassIconButton({ glyph: $r('sys.symbol.arrow_left'), label: $r('app.string.close'), onAction: this.onClose })
+          Blank()
+          Text((this.selected + 1).toString() + ' / ' + this.pages.length.toString())
+            .padding(12).borderRadius(24).backgroundBlurStyle(BlurStyle.COMPONENT_THICK)
+            .accessibilityDescription($r('app.string.pages'))
+        }.padding(12).width('100%').align(Alignment.Top)
+        Text($r('app.string.zoom_help')).fontSize(12).padding(12).borderRadius(20)
+          .backgroundBlurStyle(BlurStyle.COMPONENT_THICK).margin({ bottom: 16 }).align(Alignment.Bottom)
+      }
     }.width('100%').height('100%').backgroundColor(Color.Black)
+      .onTouch((event: TouchEvent) => { if (event.type === TouchType.Down) this.showControls(); })
   }
 }

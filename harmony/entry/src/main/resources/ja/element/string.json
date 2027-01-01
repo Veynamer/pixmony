@@ -167,6 +167,30 @@
     {
       "name": "about_desc",
       "value": "Pixivアカウントでイラストや漫画を楽しめます。"
+    },
+    {
+      "name": "download_current",
+      "value": "現在のページの原寸画像を保存"
+    },
+    {
+      "name": "image_saved",
+      "value": "画像を保存しました"
+    },
+    {
+      "name": "save_failed",
+      "value": "画像を保存できませんでした。もう一度お試しください。"
+    },
+    {
+      "name": "go_back",
+      "value": "戻る"
+    },
+    {
+      "name": "go_home",
+      "value": "ホーム"
+    },
+    {
+      "name": "more_actions",
+      "value": "その他の操作"
     }
   ]
 }

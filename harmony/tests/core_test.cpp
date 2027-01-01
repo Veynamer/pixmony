@@ -48,6 +48,7 @@ int main() {
     auto page = DecodeFeed({{"illusts", Json::array({artwork})}, {"next_url", nullptr}});
     assert(page["items"][0]["id"] == "42");
     assert(page["items"][0]["pages"][0] == "https://i.pximg.net/large.jpg");
+    assert(page["items"][0]["originalPages"][0] == "");
     assert(page["items"][0]["bookmarked"] == true);
     assert(page["next"] == "");
     artwork["caption"] = "<p>Caption<br>line</p>";
@@ -60,6 +61,17 @@ int main() {
     assert(detail["caption"] == "<p>Caption<br>line</p>");
     assert(detail["views"] == 123 && detail["bookmarks"] == 45);
     assert(detail["avatar"] == "https://i.pximg.net/avatar.jpg");
+    artwork["meta_single_page"] = {{"original_image_url", "https://i.pximg.net/original.png"}};
+    assert(DecodeFeed({{"illust", artwork}})["items"][0]["originalPages"][0] == "https://i.pximg.net/original.png");
+    artwork["meta_pages"] = Json::array({
+        {{"image_urls", {{"large", "https://i.pximg.net/p0.jpg"}, {"original", "https://i.pximg.net/p0.png"}}}},
+        {{"image_urls", {{"large", "https://evil/p1.jpg"}, {"original", "https://evil/p1.png"}}}},
+        {{"image_urls", {{"large", "https://i.pximg.net/p2.jpg"}, {"original", "https://i.pximg.net/p2.png"}}}}
+    });
+    auto manga = DecodeFeed({{"illust", artwork}})["items"][0];
+    assert(manga["pages"].size() == 3 && manga["originalPages"].size() == 3);
+    assert(manga["pages"][1] == "" && manga["originalPages"][1] == "");
+    assert(manga["originalPages"][2] == "https://i.pximg.net/p2.png");
     Json user = {{"user", artwork["user"]}, {"profile", {{"total_illusts", 8}, {"total_manga", 2}, {"total_follow_users", 12}}}};
     auto profile = DecodeProfile(user);
     assert(profile["id"] == "7" && profile["name"] == "Author");

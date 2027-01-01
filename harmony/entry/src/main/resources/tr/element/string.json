@@ -167,6 +167,30 @@
     {
       "name": "about_desc",
       "value": "Pixiv hesabınızla çizimleri ve mangaları keşfedin."
+    },
+    {
+      "name": "download_current",
+      "value": "Geçerli sayfayı özgün kalitede indir"
+    },
+    {
+      "name": "image_saved",
+      "value": "Görsel kaydedildi"
+    },
+    {
+      "name": "save_failed",
+      "value": "Görsel kaydedilemedi. Tekrar deneyin."
+    },
+    {
+      "name": "go_back",
+      "value": "Geri"
+    },
+    {
+      "name": "go_home",
+      "value": "Ana sayfa"
+    },
+    {
+      "name": "more_actions",
+      "value": "Diğer işlemler"
     }
   ]
 }

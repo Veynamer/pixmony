@@ -5,6 +5,7 @@ export interface Artwork {
   userId: string;
   preview: string;
   pages: string[];
+  originalPages: string[];
   bookmarked: boolean;
   type: string;
   pageCount: number;

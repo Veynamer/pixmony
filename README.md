@@ -17,11 +17,12 @@ An open-source Pixiv client for HarmonyOS, forked from [PiPixiv](https://github.
 ## Features
 
 - **Browse:** recommendations, daily rankings, following feed, illustration search and multi-page artwork.
+- **Artwork:** full-resolution viewing, zoom and original-page saving through the system file picker.
 - **Bookmarks:** view public bookmarks and add or remove artwork.
 - **Sign in:** Pixiv web login with PKCE, automatic session renewal and secure token storage.
 - **Native UI:** ArkUI navigation, HDS floating bottom tabs, system styling and 13 languages.
 
-Early port: novels, downloads, animated ugoira, comments and multiple accounts are still pending. See [port status](harmony/docs/port-status.md).
+Early port: novels, batch downloads, animated ugoira, comments and multiple accounts are still pending. See [port status](harmony/docs/port-status.md).
 
 ## Download
 
@@ -41,7 +42,7 @@ Builds run in GitHub Actions using the same toolchain as HeliBoard: SDK 6.1.1 (A
     cd harmony
     python3 scripts/check_project.py
     python3 -m unittest discover -s tests -p 'test_*.py'
-    node --test tests/web_auth.test.mjs
+    node --test tests/*.test.mjs
 
 [Native UI references](harmony/docs/native-ui.md) · [Build validation](docs/BUILD-VALIDATION.md)
 

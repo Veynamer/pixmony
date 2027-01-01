@@ -167,6 +167,30 @@
     {
       "name": "about_desc",
       "value": "使用 Pixiv 账号浏览插画和漫画。"
+    },
+    {
+      "name": "download_current",
+      "value": "下载当前页原图"
+    },
+    {
+      "name": "image_saved",
+      "value": "图片已保存"
+    },
+    {
+      "name": "save_failed",
+      "value": "无法保存图片，请重试。"
+    },
+    {
+      "name": "go_back",
+      "value": "返回"
+    },
+    {
+      "name": "go_home",
+      "value": "首页"
+    },
+    {
+      "name": "more_actions",
+      "value": "更多操作"
     }
   ]
 }

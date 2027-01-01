@@ -167,6 +167,30 @@
     {
       "name": "about_desc",
       "value": "تصفح الرسوم والمانغا باستخدام حسابك على Pixiv."
+    },
+    {
+      "name": "download_current",
+      "value": "تنزيل الصفحة الحالية بالجودة الأصلية"
+    },
+    {
+      "name": "image_saved",
+      "value": "تم حفظ الصورة"
+    },
+    {
+      "name": "save_failed",
+      "value": "تعذّر حفظ الصورة. حاول مرة أخرى."
+    },
+    {
+      "name": "go_back",
+      "value": "رجوع"
+    },
+    {
+      "name": "go_home",
+      "value": "الرئيسية"
+    },
+    {
+      "name": "more_actions",
+      "value": "إجراءات أخرى"
     }
   ]
 }

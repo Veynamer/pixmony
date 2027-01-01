@@ -167,6 +167,30 @@
     {
       "name": "about_desc",
       "value": "अपने Pixiv खाते से चित्र और मांगा देखें।"
+    },
+    {
+      "name": "download_current",
+      "value": "मौजूदा पेज की मूल छवि डाउनलोड करें"
+    },
+    {
+      "name": "image_saved",
+      "value": "छवि सेव हो गई"
+    },
+    {
+      "name": "save_failed",
+      "value": "छवि सेव नहीं हो सकी। फिर से कोशिश करें।"
+    },
+    {
+      "name": "go_back",
+      "value": "वापस"
+    },
+    {
+      "name": "go_home",
+      "value": "होम"
+    },
+    {
+      "name": "more_actions",
+      "value": "अन्य कार्रवाइयाँ"
     }
   ]
 }

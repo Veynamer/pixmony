@@ -133,15 +133,23 @@ Json DecodeFeed(const Json &r) {
     Json items = Json::array();
     Json list = r.contains("illust") ? Json::array({r.at("illust")}) : r.at("illusts");
     for (const auto &i : list) {
-        Json pages = Json::array();
+        Json pages = Json::array(), originals = Json::array();
         if (i.contains("meta_pages")) for (const auto &p : i.at("meta_pages")) {
             auto url = Image(p.at("image_urls").value("large", Json("")));
-            if (!url.empty()) pages.push_back(url);
+            auto original = Image(p.at("image_urls").value("original", Json("")));
+            pages.push_back(url.empty() ? original : url);
+            originals.push_back(original);
         }
         auto urls = i.value("image_urls", Json::object());
         auto preview = Image(urls.value("medium", Json("")));
         auto large = Image(urls.value("large", Json("")));
-        if (pages.empty() && !large.empty()) pages.push_back(large);
+        if (pages.empty()) {
+            auto original = Image(i.value("meta_single_page", Json::object()).value("original_image_url", Json("")));
+            if (!large.empty() || !original.empty()) {
+                pages.push_back(large.empty() ? original : large);
+                originals.push_back(original);
+            }
+        }
         auto user = i.value("user", Json::object());
         Json tags = Json::array();
         for (const auto &tag : i.value("tags", Json::array())) {
@@ -150,7 +158,7 @@ Json DecodeFeed(const Json &r) {
         }
         items.push_back({{"id", Id(i.at("id"))}, {"title", i.value("title", "")},
             {"author", user.value("name", "")}, {"userId", Id(user.at("id"))},
-            {"preview", preview}, {"pages", pages}, {"bookmarked", i.value("is_bookmarked", false)},
+            {"preview", preview}, {"pages", pages}, {"originalPages", originals}, {"bookmarked", i.value("is_bookmarked", false)},
             {"type", i.value("type", "illust")}, {"pageCount", i.value("page_count", 1)},
             {"avatar", Image(user.value("profile_image_urls", Json::object()).value("medium", Json("")))},
             {"caption", i.value("caption", "")}, {"tags", tags}, {"views", i.value("total_view", 0)},

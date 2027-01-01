@@ -167,6 +167,30 @@
     {
       "name": "about_desc",
       "value": "Découvrez des illustrations et des mangas avec votre compte Pixiv."
+    },
+    {
+      "name": "download_current",
+      "value": "Télécharger la page actuelle en qualité originale"
+    },
+    {
+      "name": "image_saved",
+      "value": "Image enregistrée"
+    },
+    {
+      "name": "save_failed",
+      "value": "Impossible d’enregistrer l’image. Réessayez."
+    },
+    {
+      "name": "go_back",
+      "value": "Retour"
+    },
+    {
+      "name": "go_home",
+      "value": "Accueil"
+    },
+    {
+      "name": "more_actions",
+      "value": "Autres actions"
     }
   ]
 }

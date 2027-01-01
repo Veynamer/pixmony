@@ -167,6 +167,30 @@
     {
       "name": "about_desc",
       "value": "Pixiv 계정으로 일러스트와 만화를 감상하세요."
+    },
+    {
+      "name": "download_current",
+      "value": "현재 페이지 원본 다운로드"
+    },
+    {
+      "name": "image_saved",
+      "value": "이미지를 저장했습니다"
+    },
+    {
+      "name": "save_failed",
+      "value": "이미지를 저장하지 못했습니다. 다시 시도해 주세요."
+    },
+    {
+      "name": "go_back",
+      "value": "뒤로"
+    },
+    {
+      "name": "go_home",
+      "value": "홈"
+    },
+    {
+      "name": "more_actions",
+      "value": "추가 작업"
     }
   ]
 }
