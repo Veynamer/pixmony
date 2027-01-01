@@ -1,4 +1,5 @@
 #pragma once
+static_assert(__cplusplus > 202002L, "Pixmony requires C++23 mode");
 #include <string>
 #include "vendor/json.hpp"
 namespace pixmony {

@@ -10,7 +10,7 @@ An open-source Pixiv client for HarmonyOS, forked from [PiPixiv](https://github.
 
 [![Build](https://github.com/Veynamer/pixmony/actions/workflows/build-harmony-hap.yml/badge.svg?branch=harmonyos)](https://github.com/Veynamer/pixmony/actions/workflows/build-harmony-hap.yml)
 ![ArkUI](https://img.shields.io/badge/UI-ArkUI-0A59F7)
-![C++17](https://img.shields.io/badge/Core-C%2B%2B17-00599C)
+![C++23](https://img.shields.io/badge/Core-C%2B%2B23-00599C)
 
 </div>
 
@@ -35,7 +35,7 @@ Sign the HAP before installing. Target: HarmonyOS 7; device compatibility and li
 
 ## Development
 
-Source: [harmony/](harmony/). ArkUI/ArkTS handles the interface and platform services; C++17 handles request planning and data models through Node-API.
+Source: [harmony/](harmony/). ArkUI/ArkTS handles the interface and platform services; C++23 handles request planning and data models through Node-API.
 
 Builds run in GitHub Actions using the same toolchain as HeliBoard: SDK 6.1.1 (API 24), Command Line Tools 6.1.1.280 and Hvigor 6.24.2. Local checks require Python 3 and Node.js 24+; no local compilation:
 

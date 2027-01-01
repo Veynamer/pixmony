@@ -33,6 +33,7 @@ def prepare(root=ROOT, env=os.environ):
         f'Build: {run}',
         f'Source: {source}/tree/{env.get("GITHUB_SHA", "local")}',
         'Toolchain: HarmonyOS SDK 6.1.1(24); Command Line Tools 6.1.1.280; Hvigor 6.24.2',
+        'Language: C++23; standard required; compiler extensions disabled',
         'Architectures: arm64-v8a, x86_64',
         'Signing: unsigned debug HAP; sign before installation',
         'HarmonyOS 7: device validation pending',
