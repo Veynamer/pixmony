@@ -1095,6 +1095,118 @@
     {
       "name": "clear_cache_action",
       "value": "Önbelleği temizle"
+    },
+    {
+      "name": "add_comment",
+      "value": "Yorum Ekle"
+    },
+    {
+      "name": "block_comment",
+      "value": "Yorumu Engelle"
+    },
+    {
+      "name": "comment_emoji",
+      "value": "Emoji"
+    },
+    {
+      "name": "comment_stamp",
+      "value": "Çıkartma"
+    },
+    {
+      "name": "confirm_to_delete_comment",
+      "value": "Bu yorumu silmek istediğinden emin misin?"
+    },
+    {
+      "name": "copy_link",
+      "value": "Bağlantıyı Kopyala"
+    },
+    {
+      "name": "date",
+      "value": "Tarih"
+    },
+    {
+      "name": "edit_bookmark",
+      "value": "Yer işaretini düzenle"
+    },
+    {
+      "name": "hide_illust",
+      "value": "Bu eseri gizle"
+    },
+    {
+      "name": "illust_hidden",
+      "value": "Bu eser gizlendi"
+    },
+    {
+      "name": "no_comments",
+      "value": "Henüz yorum yok"
+    },
+    {
+      "name": "pause",
+      "value": "Duraklat"
+    },
+    {
+      "name": "play",
+      "value": "Oynat"
+    },
+    {
+      "name": "reading_manga_next",
+      "value": "Sonraki bölüm"
+    },
+    {
+      "name": "reading_manga_previous",
+      "value": "Önceki bölüm"
+    },
+    {
+      "name": "reading_manga_view_directory",
+      "value": "Serinin bölüm listesini görüntüle"
+    },
+    {
+      "name": "related_artworks",
+      "value": "İlgili eserler"
+    },
+    {
+      "name": "reply",
+      "value": "Yanıtla"
+    },
+    {
+      "name": "report_comment",
+      "value": "Yorumu raporla"
+    },
+    {
+      "name": "save_as",
+      "value": "Farklı kaydet"
+    },
+    {
+      "name": "share",
+      "value": "Paylaş"
+    },
+    {
+      "name": "show_illust",
+      "value": "Bu eseri göster"
+    },
+    {
+      "name": "unblock_comment",
+      "value": "Yorumun engelini kaldır"
+    },
+    {
+      "name": "unfollow",
+      "value": "Takibi bırak"
+    },
+    {
+      "name": "view_comments",
+      "value": "Yorumları görüntüle"
+    },
+    {
+      "name": "view_replies",
+      "value": "Yanıtları görüntüle"
+    },
+    {
+      "name": "word_private",
+      "value": "Gizli"
+    },
+    {
+      "name": "fullscreen_switch_image_quality",
+      "value": "Kaliteyi değiştir"
     }
   ]
 }

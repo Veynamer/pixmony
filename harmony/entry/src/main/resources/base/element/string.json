@@ -1095,6 +1095,118 @@
     {
       "name": "clear_cache_action",
       "value": "Clear cache"
+    },
+    {
+      "name": "add_comment",
+      "value": "Add comment"
+    },
+    {
+      "name": "block_comment",
+      "value": "Block comment"
+    },
+    {
+      "name": "comment_emoji",
+      "value": "Emoji"
+    },
+    {
+      "name": "comment_stamp",
+      "value": "Sticker"
+    },
+    {
+      "name": "confirm_to_delete_comment",
+      "value": "Are you sure you want to delete this comment?"
+    },
+    {
+      "name": "copy_link",
+      "value": "Copy Link"
+    },
+    {
+      "name": "date",
+      "value": "Date"
+    },
+    {
+      "name": "edit_bookmark",
+      "value": "Edit bookmark"
+    },
+    {
+      "name": "hide_illust",
+      "value": "Hide this artwork"
+    },
+    {
+      "name": "illust_hidden",
+      "value": "This artwork is hidden"
+    },
+    {
+      "name": "no_comments",
+      "value": "No comments yet"
+    },
+    {
+      "name": "pause",
+      "value": "Pause"
+    },
+    {
+      "name": "play",
+      "value": "Play"
+    },
+    {
+      "name": "reading_manga_next",
+      "value": "Next episode"
+    },
+    {
+      "name": "reading_manga_previous",
+      "value": "Previous episode"
+    },
+    {
+      "name": "reading_manga_view_directory",
+      "value": "View series episodes"
+    },
+    {
+      "name": "related_artworks",
+      "value": "Related artworks"
+    },
+    {
+      "name": "reply",
+      "value": "Reply"
+    },
+    {
+      "name": "report_comment",
+      "value": "Report comment"
+    },
+    {
+      "name": "save_as",
+      "value": "Save As"
+    },
+    {
+      "name": "share",
+      "value": "Share"
+    },
+    {
+      "name": "show_illust",
+      "value": "Show this artwork"
+    },
+    {
+      "name": "unblock_comment",
+      "value": "Unblock comment"
+    },
+    {
+      "name": "unfollow",
+      "value": "Unfollow"
+    },
+    {
+      "name": "view_comments",
+      "value": "View comments"
+    },
+    {
+      "name": "view_replies",
+      "value": "View replies"
+    },
+    {
+      "name": "word_private",
+      "value": "Private"
+    },
+    {
+      "name": "fullscreen_switch_image_quality",
+      "value": "Switch image quality"
     }
   ]
 }

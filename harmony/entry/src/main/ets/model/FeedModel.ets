@@ -20,6 +20,8 @@ export class FeedModel<T extends Identified = Artwork> {
   private lastVisible: number = -1;
   private cursors: Set<string> = new Set();
   private manual: boolean = false;
+  private additions: Map<string, T> = new Map();
+  private removed: Set<string> = new Set();
   private pages: FeedState<T>[] = [];
   private pageIndex: number = -1;
   setManualPaging(manual: boolean): void { this.manual = manual; }
@@ -40,6 +42,7 @@ export class FeedModel<T extends Identified = Artwork> {
   reset(operation: string, args: RequestArgs): void {
     ++this.generation;
     this.operation = operation; this.args = args;
+    this.additions.clear(); this.removed.clear();
     this.lastVisible = -1; this.cursors.clear(); this.pages = []; this.pageIndex = -1;
     this.state = { items: [], next: '', busy: false, failed: false };
     this.changed(this.state);
@@ -60,6 +63,15 @@ export class FeedModel<T extends Identified = Artwork> {
     this.lastVisible = Math.min(this.lastVisible, items.length - 1);
     this.changed(this.state);
   }
+  remove(id: string): void {
+    this.removed.add(id); this.additions.delete(id); this.retain((item: T) => item.id !== id);
+  }
+  prepend(item: T): void {
+    this.removed.delete(item.id); this.additions.set(item.id, item);
+    const items = [item, ...this.state.items.filter((value: T) => value.id !== item.id)];
+    this.state = { items: items, next: this.state.next, busy: this.state.busy, failed: this.state.failed, singlePage: this.state.singlePage };
+    this.changed(this.state);
+  }
   retry(): void { this.load(this.state.items.length > 0); }
   refresh(): void { this.load(false); }
   private appendIfVisible(): void {
@@ -74,10 +86,10 @@ export class FeedModel<T extends Identified = Artwork> {
     try {
       const page = await this.fetch(append ? 'next' : this.operation, append ? { next: cursor } : this.args);
       if (generation !== this.generation) return;
-      const items: T[] = append && !this.manual ? this.state.items.slice() : [];
+      const items: T[] = append && !this.manual ? this.state.items.slice() : Array.from(this.additions.values()).reverse();
       const ids: Set<string> = new Set();
       items.forEach((item: T) => ids.add(item.id));
-      page.items.forEach((item: T) => { if (!ids.has(item.id)) { ids.add(item.id); items.push(item); } });
+      page.items.forEach((item: T) => { if (!ids.has(item.id) && !this.removed.has(item.id)) { ids.add(item.id); items.push(item); } });
       if (!append) { this.cursors.clear(); this.lastVisible = -1; }
       else this.cursors.add(cursor);
       // 服务端重复游标时停止，避免自动滚动触发无限请求。

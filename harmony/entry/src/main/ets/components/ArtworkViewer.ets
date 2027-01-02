@@ -71,12 +71,13 @@ export struct ArtworkViewer {
   onClose: () => void = () => {};
   onPageChanged: (index: number) => void = () => {};
   @State private selected: number = 0;
+  @State private quality: string = 'original';
   @State private zoomed: boolean = false;
   @State private controlsVisible: boolean = true;
   private controlsTimer: number = -1;
   private viewportWidth: number = 1;
   private swiper: SwiperController = new SwiperController();
-  aboutToAppear(): void { this.selected = this.initialPage; this.showControls(); }
+  aboutToAppear(): void { this.selected = this.initialPage; this.quality = SettingsStore.shared.text('fullscreenImageQuality', 'original'); this.showControls(); }
   aboutToDisappear(): void { if (this.controlsTimer !== -1) clearTimeout(this.controlsTimer); }
   private showControls(): void {
     if (this.controlsTimer !== -1) clearTimeout(this.controlsTimer);
@@ -85,12 +86,13 @@ export struct ArtworkViewer {
     this.controlsTimer = setTimeout(() => { this.controlsVisible = false; this.controlsTimer = -1; }, 3500);
   }
   build() {
+    WithTheme({ colorMode: ThemeColorMode.DARK }) {
     Stack() {
       Swiper(this.swiper) {
         ForEach(this.pages, (src: string, index: number) => {
           if (Math.abs(index - this.selected) <= 1) {
             ZoomableArtwork({ src: src, original: this.originalPages[index] ?? '', medium: this.mediumPages[index] ?? '',
-              quality: SettingsStore.shared.text('fullscreenImageQuality', 'original'), active: index === this.selected,
+              quality: this.quality, active: index === this.selected,
               onZoom: (value: boolean) => { if (index === this.selected) this.zoomed = value; } })
           } else { Blank().width('100%').height('100%') }
         }, (src: string, index: number) => index.toString() + src)
@@ -113,11 +115,17 @@ export struct ArtworkViewer {
           Text((this.selected + 1).toString() + ' / ' + this.pages.length.toString())
             .padding(12).borderRadius(24).backgroundBlurStyle(BlurStyle.COMPONENT_THICK)
             .accessibilityDescription($r('app.string.pages'))
+          Blank()
+          Button($r('app.string.preview_image_quality')).backgroundColor(Color.Transparent).backgroundBlurStyle(BlurStyle.COMPONENT_THICK)
+            .accessibilityText($r('app.string.fullscreen_switch_image_quality'))
+            .bindMenu([
+              { value: $r('app.string.preview_image_quality_original'), action: () => { this.quality = 'original'; this.showControls(); } },
+              { value: $r('app.string.preview_image_quality_high'), action: () => { this.quality = 'high'; this.showControls(); } },
+              { value: $r('app.string.preview_image_quality_medium'), action: () => { this.quality = 'medium'; this.showControls(); } }
+            ], { onAppear: () => { if (this.controlsTimer !== -1) clearTimeout(this.controlsTimer); }, onDisappear: () => this.showControls() })
         }.padding(12).width('100%').layoutGravity(LocalizedAlignment.TOP)
           .transition(TransitionEffect.OPACITY.animation({ duration: 220, curve: Curve.EaseInOut }))
-        Text($r('app.string.zoom_help')).fontSize(12).padding(12).borderRadius(20)
-          .backgroundBlurStyle(BlurStyle.COMPONENT_THICK).margin({ bottom: 16 }).layoutGravity(LocalizedAlignment.BOTTOM)
-          .transition(TransitionEffect.OPACITY.animation({ duration: 220, curve: Curve.EaseInOut }))
+
       }
     }.width('100%').height('100%').backgroundColor(Color.Black)
       .onAreaChange((_old: Area, area: Area) => { this.viewportWidth = Number(area.width); })
@@ -128,5 +136,6 @@ export struct ArtworkViewer {
         }
       })
       .onTouch((event: TouchEvent) => { if (event.type === TouchType.Down) this.showControls(); })
+    }
   }
 }

@@ -6,6 +6,7 @@ import { glassTitle } from './NativeStyle';
 @Component
 export struct UserReportPage {
   userId: string = '';
+  commentId: string = '';
   onComplete: () => void = () => {};
   @State private topics: ReportTopic[] = [];
   @State private topic: number = -1;
@@ -18,7 +19,7 @@ export struct UserReportPage {
   aboutToDisappear(): void { ++this.sequence; }
   private async load(): Promise<void> {
     const sequence = ++this.sequence; this.loading = true; this.failed = false;
-    try { const topics = await Client.shared.reportTopics(); if (sequence === this.sequence) this.topics = topics; }
+    try { const topics = await (this.commentId ? Client.shared.commentReportTopics() : Client.shared.reportTopics()); if (sequence === this.sequence) this.topics = topics; }
     catch (_) { if (sequence === this.sequence) this.failed = true; }
     finally { if (sequence === this.sequence) this.loading = false; }
   }
@@ -26,7 +27,8 @@ export struct UserReportPage {
     if (this.busy || this.topic < 0 || !this.description.trim()) return;
     const sequence = this.sequence; this.busy = true; this.failed = false;
     try {
-      await Client.shared.reportUser(this.userId, this.topic, this.description.trim());
+      if (this.commentId) await Client.shared.reportComment(this.commentId, this.topic, this.description.trim());
+      else await Client.shared.reportUser(this.userId, this.topic, this.description.trim());
       if (sequence === this.sequence) {
         this.getUIContext().getPromptAction().showToast({ message: $r('app.string.report_success') }); this.onComplete();
       }
@@ -53,6 +55,6 @@ export struct UserReportPage {
           if (this.topics.length === 0) { Button($r('app.string.retry')).onClick(() => this.load()) }
         }
       }.width('100%').height('100%').padding(20).alignItems(HorizontalAlign.Start)
-    }.titleBar(glassTitle($r('app.string.report_user')))
+    }.titleBar(glassTitle(this.commentId ? $r('app.string.report_comment') : $r('app.string.report_user')))
   }
 }

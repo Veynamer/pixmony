@@ -4,7 +4,10 @@ import { WebLogin } from '../components/WebLogin';
 import { Artwork, Novel, SearchRoute, CollectionRoute, WorkSeries } from '../model/Models';
 import { Feed } from '../components/Feed';
 import { Account } from '../components/Account';
-import { Detail } from '../components/Detail';
+import { ArtworkPager } from '../components/ArtworkPager';
+import { ArtworkNavigation, ArtworkRoute } from '../model/ArtworkNavigation';
+import { ArtworkComments } from '../components/ArtworkComments';
+import { CommentRoute } from '../model/Models';
 import { UserPage, UserRoute } from '../components/UserPage';
 import { SettingsPage } from '../components/SettingsPage';
 import { SettingsDataPage } from '../components/SettingsDataPage';
@@ -61,7 +64,7 @@ struct Index {
     this.paths.pushPath({ name: 'settingsData', param: 'downloads' });
   }
   aboutToDisappear(): void { SettingsStore.shared.offChange(this.settingsChanged); }
-  private open(item: Artwork): void { this.paths.pushPath({ name: 'artwork', param: item }); }
+  private open(item: Artwork): void { this.paths.pushPath({ name: 'artwork', param: ArtworkNavigation.route(item) }); }
   private search(word: string): void {
     this.paths.pushPath({ name: 'searchResults', param: { word: word, kind: 'illust', byId: false } as SearchRoute });
   }
@@ -189,11 +192,19 @@ struct Index {
         onNovel: (novel: Novel) => this.paths.pushPath({ name: 'novel', param: novel }),
         onLogin: () => this.paths.pushPath({ name: 'login' }), onChanged: () => { ++this.epoch; } })
     } else if (name === 'artwork') {
-      Detail({ item: param as Artwork, onBookmarkChanged: () => { ++this.epoch; },
+      ArtworkPager({ route: param as ArtworkRoute, onBookmarkChanged: () => { AppStorage.setOrCreate('artworkRevision', Date.now()); },
         onBack: () => this.paths.pop(), onHome: () => { this.paths.clear(); this.selected = 0; },
         onAuthor: (id: string, author: string) => this.paths.pushPath({ name: 'user', param: { id: id, name: author } as UserRoute }),
         onTag: (tag: string) => this.search(tag),
-        onRelated: (id: string) => this.paths.pushPath({ name: 'related', param: id }) })
+        onOpen: (item: Artwork) => this.open(item), onSeries: (series: WorkSeries) => this.series(series),
+        onComments: (id: string) => this.paths.pushPath({ name: 'comments', param: { artworkId: id } as CommentRoute }),
+        onLink: (url: string) => this.link(url) })
+    } else if (name === 'comments') {
+      ArtworkComments({ route: param as CommentRoute, onAuthor: (id: string, name: string) => this.user(id, name),
+        onReplies: (route: CommentRoute) => this.paths.pushPath({ name: 'comments', param: route }),
+        onReport: (id: string) => this.paths.pushPath({ name: 'commentReport', param: id }) })
+    } else if (name === 'commentReport') {
+      UserReportPage({ commentId: param as string, onComplete: () => this.paths.pop() })
     } else if (name === 'user') {
       UserPage({ route: param as UserRoute, epoch: this.epoch, onOpen: (item: Artwork) => this.open(item),
         onBack: () => this.paths.pop(), onNovel: (novel: Novel) => this.paths.pushPath({ name: 'novel', param: novel }),

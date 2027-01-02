@@ -10,6 +10,7 @@ export function profileLink(value: string): string {
 export struct ProfileText {
   @Prop @Watch('convert') value: string = '';
   @Prop preview: boolean = false;
+  @Prop full: boolean = false;
   onLink: (url: string) => void = () => {};
   onDetails: () => void = () => {};
   @State private parts: ProfileTextPart[] = [];
@@ -58,10 +59,10 @@ export struct ProfileText {
           Span(part.text).fontColor(part.url ? $r('sys.color.ohos_id_color_text_primary_activated') : $r('sys.color.ohos_id_color_text_secondary'))
             .onClick(() => { if (this.preview) this.onDetails(); else if (part.url) this.onLink(part.url); })
         })
-      }.width('100%').maxLines(this.preview ? 3 : this.expanded ? 2147483647 : 8)
+      }.width('100%').maxLines(this.full ? 2147483647 : this.preview ? 3 : this.expanded ? 2147483647 : 8)
         .textOverflow({ overflow: TextOverflow.Ellipsis }).copyOption(this.preview ? CopyOptions.None : CopyOptions.InApp)
         .onClick(() => { if (this.preview) this.onDetails(); })
-      if (!this.preview && this.value.length > 160) {
+      if (!this.full && !this.preview && this.value.length > 160) {
         Button(this.expanded ? $r('app.string.profile_collapse') : $r('app.string.profile_expand'))
           .buttonStyle(ButtonStyleMode.TEXTUAL).align(Alignment.End)
           .onClick(() => this.getUIContext().animateTo({ duration: 220, curve: Curve.EaseInOut }, () => { this.expanded = !this.expanded; }))

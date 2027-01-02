@@ -1095,6 +1095,118 @@
     {
       "name": "clear_cache_action",
       "value": "कैश साफ़ करें"
+    },
+    {
+      "name": "add_comment",
+      "value": "टिप्पणी जोड़ें"
+    },
+    {
+      "name": "block_comment",
+      "value": "टिप्पणी ब्लॉक करें"
+    },
+    {
+      "name": "comment_emoji",
+      "value": "इमोजी"
+    },
+    {
+      "name": "comment_stamp",
+      "value": "स्टिकर"
+    },
+    {
+      "name": "confirm_to_delete_comment",
+      "value": "क्या आप वाकई इस टिप्पणी को हटाना चाहते हैं?"
+    },
+    {
+      "name": "copy_link",
+      "value": "लिंक कॉपी करें"
+    },
+    {
+      "name": "date",
+      "value": "तारीख"
+    },
+    {
+      "name": "edit_bookmark",
+      "value": "बुकमार्क संपादित करें"
+    },
+    {
+      "name": "hide_illust",
+      "value": "इस चित्र को छिपाएँ"
+    },
+    {
+      "name": "illust_hidden",
+      "value": "यह चित्र छिपा हुआ है"
+    },
+    {
+      "name": "no_comments",
+      "value": "अभी तक कोई टिप्पणी नहीं"
+    },
+    {
+      "name": "pause",
+      "value": "रोकें"
+    },
+    {
+      "name": "play",
+      "value": "चलाएँ"
+    },
+    {
+      "name": "reading_manga_next",
+      "value": "अगला अध्याय"
+    },
+    {
+      "name": "reading_manga_previous",
+      "value": "पिछला अध्याय"
+    },
+    {
+      "name": "reading_manga_view_directory",
+      "value": "शृंखला के अध्याय देखें"
+    },
+    {
+      "name": "related_artworks",
+      "value": "संबंधित कलाकृतियाँ"
+    },
+    {
+      "name": "reply",
+      "value": "जवाब दें"
+    },
+    {
+      "name": "report_comment",
+      "value": "टिप्पणी की रिपोर्ट करें"
+    },
+    {
+      "name": "save_as",
+      "value": "इस रूप में सहेजें"
+    },
+    {
+      "name": "share",
+      "value": "शेयर करें"
+    },
+    {
+      "name": "show_illust",
+      "value": "इस चित्र को दिखाएँ"
+    },
+    {
+      "name": "unblock_comment",
+      "value": "अनब्लॉक करें"
+    },
+    {
+      "name": "unfollow",
+      "value": "फ़ॉलो करना बंद करें"
+    },
+    {
+      "name": "view_comments",
+      "value": "टिप्पणियाँ देखें"
+    },
+    {
+      "name": "view_replies",
+      "value": "जवाब देखें"
+    },
+    {
+      "name": "word_private",
+      "value": "निजी"
+    },
+    {
+      "name": "fullscreen_switch_image_quality",
+      "value": "गुणवत्ता बदलें"
     }
   ]
 }

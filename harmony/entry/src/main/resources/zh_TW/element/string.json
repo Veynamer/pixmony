@@ -1095,6 +1095,118 @@
     {
       "name": "clear_cache_action",
       "value": "清除快取"
+    },
+    {
+      "name": "add_comment",
+      "value": "發表評論"
+    },
+    {
+      "name": "block_comment",
+      "value": "封鎖評論"
+    },
+    {
+      "name": "comment_emoji",
+      "value": "繪文字"
+    },
+    {
+      "name": "comment_stamp",
+      "value": "貼圖"
+    },
+    {
+      "name": "confirm_to_delete_comment",
+      "value": "確認刪除該評論？"
+    },
+    {
+      "name": "copy_link",
+      "value": "複製連結"
+    },
+    {
+      "name": "date",
+      "value": "日期"
+    },
+    {
+      "name": "edit_bookmark",
+      "value": "編輯收藏"
+    },
+    {
+      "name": "hide_illust",
+      "value": "隱藏此作品"
+    },
+    {
+      "name": "illust_hidden",
+      "value": "此作品已隱藏"
+    },
+    {
+      "name": "no_comments",
+      "value": "暫無評論"
+    },
+    {
+      "name": "pause",
+      "value": "暫停"
+    },
+    {
+      "name": "play",
+      "value": "播放"
+    },
+    {
+      "name": "reading_manga_next",
+      "value": "下一話"
+    },
+    {
+      "name": "reading_manga_previous",
+      "value": "上一話"
+    },
+    {
+      "name": "reading_manga_view_directory",
+      "value": "查看系列目錄"
+    },
+    {
+      "name": "related_artworks",
+      "value": "相關作品"
+    },
+    {
+      "name": "reply",
+      "value": "回覆"
+    },
+    {
+      "name": "report_comment",
+      "value": "檢舉評論"
+    },
+    {
+      "name": "save_as",
+      "value": "另存為"
+    },
+    {
+      "name": "share",
+      "value": "分享"
+    },
+    {
+      "name": "show_illust",
+      "value": "顯示此作品"
+    },
+    {
+      "name": "unblock_comment",
+      "value": "解除封鎖"
+    },
+    {
+      "name": "unfollow",
+      "value": "取消關注"
+    },
+    {
+      "name": "view_comments",
+      "value": "查看評論"
+    },
+    {
+      "name": "view_replies",
+      "value": "查看回覆"
+    },
+    {
+      "name": "word_private",
+      "value": "私人"
+    },
+    {
+      "name": "fullscreen_switch_image_quality",
+      "value": "切換畫質"
     }
   ]
 }

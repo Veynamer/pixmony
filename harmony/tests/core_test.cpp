@@ -180,5 +180,41 @@ int main() {
     session["expires_in"] = 0;
     Reject([&] { DecodeSession(session); });
     Reject([] { DecodeFeed({{"error", {{"message", "unavailable"}}}}); });
+    // 详情接口保持上游参数、分页版本及表单编码，评论图片仅接受 Pixiv CDN。
+    assert(Plan("detail", {{"id", "42"}})["url"] == "https://app-api.pixiv.net/v1/illust/detail?filter=for_android&illust_id=42");
+    assert(Plan("mangaContext", {{"id", "42"}})["url"] == "https://app-api.pixiv.net/v1/illust-series/illust?filter=for_android&illust_id=42");
+    assert(Plan("bookmarkAdd", {{"id", "42"}, {"restrict", "private"}, {"tags", Json::array({"猫 & dog"})}})["body"] ==
+        "illust_id=42&restrict=private&tags%5B%5D=" + Encode("猫 & dog"));
+    Reject([] { Plan("bookmarkAdd", {{"id", "42"}, {"tags", std::vector<std::string>(11, "tag")}}); });
+    assert(Plan("commentAdd", {{"id", "42"}, {"comment", "猫&test"}, {"parentCommentId", "3"}})["body"] ==
+        "illust_id=42&comment=" + Encode("猫&test") + "&parent_comment_id=3");
+    assert(Plan("commentAdd", {{"id", "42"}, {"stampId", 1}})["body"] == "illust_id=42&comment=&stamp_id=1");
+    Reject([] { Plan("commentAdd", {{"id", "42"}, {"comment", std::string(141, 'a')}}); });
+    Reject([] { Plan("commentAdd", {{"id", "42"}, {"comment", ""}}); });
+    assert(Plan("reportComment", {{"commentId", "3"}, {"topicId", 1}, {"description", "a&b"}})["body"] == "comment_id=3&topic_id=1&description=a%26b");
+    const auto bookmarkData = DecodeDetailData({{"kind", "bookmarkDetail"}, {"response", {{"bookmark_detail", {
+        {"is_bookmarked", true}, {"restrict", "private"}, {"tags", Json::array({{{"name", "猫"}, {"is_registered", true}}, {{"name", "art"}, {"is_registered", false}}})}
+    }}}}});
+    assert(bookmarkData["tags"] == Json::array({"猫"}) && bookmarkData["suggestions"].size() == 2 && bookmarkData["restrict"] == "private");
+    const std::string commentNext = "https://app-api.pixiv.net/v3/illust/comments?illust_id=42&offset=30";
+    Json comment = {{"id", 3}, {"comment", "hello"}, {"user", {{"id", 7}, {"name", "author"}}}, {"has_replies", true},
+        {"stamp", {{"stamp_url", "https://s.pximg.net/stamp.png"}}}};
+    auto commentData = DecodeDetailData({{"kind", "comments"}, {"response", {{"comments", Json::array({comment})}, {"next_url", commentNext}}}});
+    assert(commentData["next"] == commentNext && commentData["items"][0]["hasReplies"] == true);
+    assert(commentData["items"][0]["stamp"] == "https://s.pximg.net/stamp.png");
+    assert(Plan("next", {{"next", commentNext}})["url"] == commentNext);
+    Reject([] { Plan("next", {{"next", "https://app-api.pixiv.net.evil/v3/comments"}}); });
+    comment["stamp"]["stamp_url"] = "https://evil/stamp.png";
+    assert(DecodeDetailData({{"kind", "commentAdd"}, {"response", {{"comment", comment}}}})["stamp"] == "");
+    Reject([] { DecodeDetailData({{"kind", "comments"}, {"response", {{"error", {{"message", "failed"}}}}}}); });
+    const auto emojiData = DecodeDetailData({{"kind", "emojis"}, {"response", {{"emoji_definitions", Json::array({
+        {{"id", 1}, {"slug", "smile"}, {"image_url_medium", "https://s.pximg.net/emoji.png"}}
+    })}}}});
+    assert(emojiData[0]["slug"] == "smile" && emojiData[0]["id"] == 1);
+    artwork["tags"] = Json::array({{{"name", "猫"}, {"translated_name", nullptr}}});
+    artwork["series"] = {{"id", 8}, {"title", "Series"}}; artwork["user"]["is_followed"] = true; artwork["total_comments"] = 5;
+    const auto detailData = DecodeFeed({{"illust", artwork}})["items"][0];
+    assert(detailData["translatedTags"][0]["translation"] == "" && detailData["series"]["id"] == "8");
+    assert(detailData["followed"] == true && detailData["comments"] == 5);
     std::cout << "Pixmony core tests passed\n";
 }

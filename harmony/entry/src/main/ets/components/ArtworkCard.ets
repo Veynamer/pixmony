@@ -8,6 +8,7 @@ export struct ArtworkCard {
   @Prop cardWidth: number = 160;
   @Prop compact: boolean = false;
   @Prop @Watch('sync') epoch: number = 0;
+  @StorageLink('artworkRevision') @Watch('sync') private artworkRevision: number = 0;
   onOpen: (item: Artwork) => void = () => {};
   @State private bookmarked: boolean = false;
   @State private busy: boolean = false;

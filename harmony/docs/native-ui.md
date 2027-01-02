@@ -130,3 +130,11 @@ Huawei отдаёт руководства через JavaScript-приложе�
 手机截图 Screenshot_20270102-184936、184939 显示设置与账号页使用白色页面背景，原生 CARD 分组因此与页面融合；184927 的系统设置参考则为浅灰底上的白色卡片。本次页面改用系统 ohos_id_color_sub_background，保留 ListItemGroupStyle.CARD/ListItemStyle.CARD 的原生卡片颜色。账号根导航同步该背景，覆盖标题及系统区域；设置二级页使用同一背景，下载任务卡片采用 ohos_id_color_background。
 
 颜色依据官方 OpenHarmony [基础资源](https://github.com/openharmony/global_system_resources/blob/master/systemres/main/resources/base/element/color.json)与[深色资源](https://github.com/openharmony/global_system_resources/blob/master/systemres/main/resources/dark/element/color.json)：sub_background 的浅色为 #F1F3F5，深色为黑色，background 及 CARD 表面由系统适配。没有增加自定义固定灰色，也不替换现有 HDS 玻璃材质。参考图位于工作区 pixmony-artifacts/screenshots/light-theme-20270102；修改后设备视觉仍待确认。
+
+### 作品详情与原生交互（本次修订）
+
+以 PiPixiv 的 PictureScreen、ArtworkDetailSections、ArtworkTopBar、ArtworkActionToolbar、BottomBookmarkSheet、CommentScreen 和 ImagePreviewScreen 为行为依据，并对照工作区 phone-artwork-reference.png、phone-artwork-controls-reference.png。纵向连续展示作品页面，其后为标题、统计、本地日期时间、完整说明、译名标签、漫画系列、作者与作品预览、评论入口和自动分页相关推荐；保留用户指定的玻璃按钮与统一下载/分享/收藏胶囊。横向 Swiper 使用打开时的来源列表，仅激活页请求详情及触发提示，相邻预组合页不发起详情请求。
+
+控件采用官方 [List](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-container-list.md)、[Swiper](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-container-swiper.md)、[ImageAnimator](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-imageanimator.md)、bindSheet、Menu、Toggle、TextInput、TextArea 与 Share Kit；类型以实际 API 26 SDK 声明为准。ImageAnimator 使用 fixedSize(true)，各帧 duration 来自 Pixiv 元数据；文件流式下载至缓存，解压后仅引用文件，离开组件清理。普通预览按解码后的图片尺寸计算独立比例；全屏原图不缩放解码尺寸，并可临时切换原图/高/中画质。
+
+顶部控件在图片区三秒后淡出；隐藏后的首次点击只显示控件，信息区或操作面板打开时暂停隐藏。标签、系列、作者、相关推荐保留内部路由；长按图片打开当前页原图保存、图片分享、另存为与链接操作。收藏长按编辑公开/私密及最多十个标签。评论支持分页、回复、表情选择、贴图、本人删除、本地屏蔽与举报。宽屏使用双列布局；本次未实现上游可调整三窗格及漫画 OCR 翻译叠层。这里的业务顺序来自 PiPixiv，非 Huawei 强制布局；尚待最终 HAP 的设备交互与视觉复核。

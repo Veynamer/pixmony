@@ -4,9 +4,12 @@ import { FeedModel, FeedState } from '../model/FeedModel';
 import { SettingsStore } from '../services/SettingsStore';
 import { Client } from '../services/Client';
 import { ArtworkCard } from './ArtworkCard';
+import { ArtworkNavigation } from '../model/ArtworkNavigation';
 
 @Component
 export struct Feed {
+  @StorageLink('artworkRevision') @Watch('visibilityChanged') private artworkRevision: number = 0;
+  private visibilityChanged(): void { this.model.retain((item: Artwork) => Client.shared.visibleArtwork(item)); }
   scroller: Scroller = new Scroller();
   @Prop @Watch('layoutGrid') gridRevision: number = 0;
   private viewportWidth: number = 0;
@@ -73,7 +76,7 @@ export struct Feed {
         WaterFlow({ scroller: this.scroller }) {
           LazyForEach(this.source, (item: Artwork) => {
             FlowItem() {
-              ArtworkCard({ item: item, cardWidth: this.cardWidth, onOpen: this.onOpen })
+              ArtworkCard({ item: item, cardWidth: this.cardWidth, onOpen: (item: Artwork) => { ArtworkNavigation.stage(this.rows); this.onOpen(item); } })
             }.width(this.cardWidth)
           }, (item: Artwork) => item.id)
         }.columnsTemplate(this.columns).columnsGap(8).rowsGap(16).cachedCount(2, true).clip(false)

@@ -1095,6 +1095,118 @@
     {
       "name": "clear_cache_action",
       "value": "Limpar cache"
+    },
+    {
+      "name": "add_comment",
+      "value": "Adicionar comentário"
+    },
+    {
+      "name": "block_comment",
+      "value": "Bloquear comentário"
+    },
+    {
+      "name": "comment_emoji",
+      "value": "Emoji"
+    },
+    {
+      "name": "comment_stamp",
+      "value": "Adesivo"
+    },
+    {
+      "name": "confirm_to_delete_comment",
+      "value": "Tem certeza de que deseja excluir este comentário?"
+    },
+    {
+      "name": "copy_link",
+      "value": "Copiar link"
+    },
+    {
+      "name": "date",
+      "value": "Data"
+    },
+    {
+      "name": "edit_bookmark",
+      "value": "Editar marcador"
+    },
+    {
+      "name": "hide_illust",
+      "value": "Ocultar esta obra"
+    },
+    {
+      "name": "illust_hidden",
+      "value": "Esta obra está oculta"
+    },
+    {
+      "name": "no_comments",
+      "value": "Ainda não há comentários"
+    },
+    {
+      "name": "pause",
+      "value": "Pausar"
+    },
+    {
+      "name": "play",
+      "value": "Reproduzir"
+    },
+    {
+      "name": "reading_manga_next",
+      "value": "Próximo capítulo"
+    },
+    {
+      "name": "reading_manga_previous",
+      "value": "Capítulo anterior"
+    },
+    {
+      "name": "reading_manga_view_directory",
+      "value": "Ver capítulos da série"
+    },
+    {
+      "name": "related_artworks",
+      "value": "Obras relacionadas"
+    },
+    {
+      "name": "reply",
+      "value": "Responder"
+    },
+    {
+      "name": "report_comment",
+      "value": "Denunciar comentário"
+    },
+    {
+      "name": "save_as",
+      "value": "Salvar como"
+    },
+    {
+      "name": "share",
+      "value": "Compartilhar"
+    },
+    {
+      "name": "show_illust",
+      "value": "Mostrar esta obra"
+    },
+    {
+      "name": "unblock_comment",
+      "value": "Desbloquear comentário"
+    },
+    {
+      "name": "unfollow",
+      "value": "Deixar de seguir"
+    },
+    {
+      "name": "view_comments",
+      "value": "Ver comentários"
+    },
+    {
+      "name": "view_replies",
+      "value": "Ver respostas"
+    },
+    {
+      "name": "word_private",
+      "value": "Privado"
+    },
+    {
+      "name": "fullscreen_switch_image_quality",
+      "value": "Alternar qualidade"
     }
   ]
 }

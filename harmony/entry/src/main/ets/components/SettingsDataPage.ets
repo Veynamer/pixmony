@@ -1,3 +1,4 @@
+import { ArtworkNavigation } from '../model/ArtworkNavigation';
 import { HdsNavDestination } from '@kit.UIDesignKit';
 import { common } from '@kit.AbilityKit';
 import { fileIo } from '@kit.CoreFileKit';
@@ -166,7 +167,7 @@ export struct SettingsDataPage {
                   Text(entry.artwork?.title ?? entry.novel?.title ?? entry.id).maxLines(2)
                   Text(entry.artwork?.author ?? entry.novel?.author ?? '').fontSize(12).fontColor($r('sys.color.ohos_id_color_text_secondary'))
                 }.layoutWeight(1).alignItems(HorizontalAlign.Start)
-              }.width('100%').padding(12).onClick(() => { if (entry.artwork) this.onOpen(entry.artwork); else if (entry.novel) this.onNovel(entry.novel); })
+              }.width('100%').padding(12).onClick(() => { if (entry.artwork) { ArtworkNavigation.stage(this.history.filter((value: HistoryEntry) => !!value.artwork).map((value: HistoryEntry) => value.artwork as Artwork)); this.onOpen(entry.artwork); } else if (entry.novel) this.onNovel(entry.novel); })
             }
           }, (entry: HistoryEntry) => entry.kind + entry.id)
           if (!this.history.length) { ListItem() { Text($r('app.string.empty')).padding(24) } }

@@ -23,7 +23,7 @@ std::string Next(const Json &v) {
     if (v.is_null()) return "";
     const auto s = v.get<std::string>();
     if (s.empty()) return "";
-    if (s.rfind(origin + "v1/", 0) != 0 && s.rfind(origin + "v2/", 0) != 0)
+    if (s.rfind(origin + "v1/", 0) != 0 && s.rfind(origin + "v2/", 0) != 0 && s.rfind(origin + "v3/", 0) != 0)
         throw std::invalid_argument("Invalid pagination destination");
     if (s.find_first_of("\r\n\\#") != std::string::npos)
         throw std::invalid_argument("Invalid pagination URL");
@@ -169,7 +169,29 @@ Json Plan(const std::string &op, const Json &a) {
                 throw std::invalid_argument("Invalid bookmark range");
         }
     } else if (op == "novelText") path = "webview/v2/novel?id=" + Id(a.at("id"));
-    else if (op == "detail") path = "v1/illust/detail?illust_id=" + Id(a.at("id"));
+    else if (op == "detail") path = "v1/illust/detail?filter=for_android&illust_id=" + Id(a.at("id"));
+    else if (op == "bookmarkDetail") path = "v2/illust/bookmark/detail?illust_id=" + Id(a.at("id"));
+    else if (op == "comments") path = "v3/illust/comments?illust_id=" + Id(a.at("id"));
+    else if (op == "commentReplies") path = "v2/illust/comment/replies?comment_id=" + Id(a.at("commentId"));
+    else if (op == "stamps") path = "v1/stamps";
+    else if (op == "emojis") path = "v1/emoji";
+    else if (op == "mangaContext") path = "v1/illust-series/illust?filter=for_android&illust_id=" + Id(a.at("id"));
+    else if (op == "commentAdd") {
+        path = "v1/illust/comment/add"; method = "POST";
+        const auto text = a.value("comment", std::string());
+        size_t characters = 0;
+        for (unsigned char c : text) if ((c & 0xc0) != 0x80) ++characters;
+        if ((text.empty() && !a.contains("stampId")) || characters > 140) throw std::invalid_argument("Invalid comment");
+        body = "illust_id=" + Id(a.at("id")) + "&comment=" + Encode(text);
+        if (a.contains("parentCommentId")) body += "&parent_comment_id=" + Id(a.at("parentCommentId"));
+        if (a.contains("stampId")) {
+            const auto stamp = a.at("stampId").get<int>();
+            if (stamp <= 0) throw std::invalid_argument("Invalid stamp");
+            body += "&stamp_id=" + std::to_string(stamp);
+        }
+    } else if (op == "commentDelete") {
+        path = "v1/illust/comment/delete"; method = "POST"; body = "comment_id=" + Id(a.at("commentId"));
+    }
     else if (op == "related") path = "v2/illust/related?filter=for_android&illust_id=" + Id(a.at("id"));
     else if (op == "profile") path = "v2/user/detail?filter=for_android&user_id=" + Id(a.at("userId"));
     else if (op == "user") path = "v1/user/illusts?filter=for_android&type=" +
@@ -194,17 +216,27 @@ Json Plan(const std::string &op, const Json &a) {
         method = "POST"; body = "novel_id=" + Id(a.at("id"));
         if (op == "novelBookmarkAdd") body += "&restrict=" + Choice(a, "restrict", "public", {"public", "private"});
     } else if (op == "reportTopics") path = "v1/user/report/topic-list";
-    else if (op == "reportUser") {
+    else if (op == "commentReportTopics") path = "v1/illust/comment/report/topic-list";
+    else if (op == "reportUser" || op == "reportComment") {
         const auto topic = a.at("topicId").get<int>();
         const auto description = a.at("description").get<std::string>();
         if (topic < 0 || description.empty() || description.size() > 16000) throw std::invalid_argument("Invalid report");
-        path = "v2/user/report"; method = "POST";
-        body = "user_id=" + Id(a.at("userId")) + "&topic_id=" + std::to_string(topic) + "&description=" + Encode(description);
+        path = op == "reportUser" ? "v2/user/report" : "v1/illust/comment/report"; method = "POST";
+        body = std::string(op == "reportUser" ? "user_id=" : "comment_id=") + Id(a.at(op == "reportUser" ? "userId" : "commentId")) + "&topic_id=" + std::to_string(topic) + "&description=" + Encode(description);
     }
     else if (op == "bookmarkAdd" || op == "bookmarkDelete") {
         path = op == "bookmarkAdd" ? "v2/illust/bookmark/add" : "v1/illust/bookmark/delete";
         method = "POST"; body = "illust_id=" + Id(a.at("id"));
-        if (op == "bookmarkAdd") body += "&restrict=" + Choice(a, "restrict", "public", {"public", "private"});
+        if (op == "bookmarkAdd") {
+            body += "&restrict=" + Choice(a, "restrict", "public", {"public", "private"});
+            const auto tags = a.value("tags", Json::array());
+            if (!tags.is_array() || tags.size() > 10) throw std::invalid_argument("Invalid bookmark tags");
+            for (const auto &tag : tags) {
+                const auto value = tag.get<std::string>();
+                if (value.empty() || value.size() > 1024) throw std::invalid_argument("Invalid bookmark tag");
+                body += "&tags%5B%5D=" + Encode(value);
+            }
+        }
     } else if (op == "next") {
         auto url = Next(a.at("next"));
         if (url.empty()) throw std::invalid_argument("No next page");
@@ -256,21 +288,95 @@ Json DecodeFeed(const Json &r) {
             }
         }
         auto user = i.value("user", Json::object());
-        Json tags = Json::array();
+        Json tags = Json::array(), translatedTags = Json::array();
         for (const auto &tag : i.value("tags", Json::array())) {
             auto name = tag.value("name", "");
-            if (!name.empty()) tags.push_back(name);
+            if (!name.empty()) {
+                tags.push_back(name);
+                translatedTags.push_back({{"name", name}, {"translation", tag.contains("translated_name") && tag["translated_name"].is_string() ? tag["translated_name"] : Json("")}});
+            }
         }
         items.push_back({{"id", Id(i.at("id"))}, {"title", i.value("title", "")},
             {"author", user.value("name", "")}, {"userId", Id(user.at("id"))},
             {"preview", preview}, {"pages", pages}, {"originalPages", originals}, {"mediumPages", mediums}, {"bookmarked", i.value("is_bookmarked", false)},
             {"type", i.value("type", "illust")}, {"pageCount", i.value("page_count", 1)},
             {"avatar", Image(user.value("profile_image_urls", Json::object()).value("medium", Json("")))},
-            {"caption", i.value("caption", "")}, {"tags", tags}, {"views", i.value("total_view", 0)},
+            {"caption", i.value("caption", "")}, {"tags", tags}, {"translatedTags", translatedTags},
+            {"followed", user.value("is_followed", false)}, {"comments", i.value("total_comments", Json(nullptr))},
+            {"series", i.value("series", Json(nullptr))}, {"views", i.value("total_view", 0)},
             {"bookmarks", i.value("total_bookmarks", 0)}, {"created", i.value("create_date", "")},
             {"xRestrict", i.value("x_restrict", 0)}, {"width", i.value("width", 0)}, {"height", i.value("height", 0)}});
     }
+    for (auto &item : items) {
+        auto &series = item["series"];
+        if (series.is_object() && !series.value("id", Json(nullptr)).is_null()) {
+            series = {{"id", Id(series.at("id"))}, {"title", series.value("title", "")}, {"caption", ""},
+                {"preview", ""}, {"count", 0}, {"kind", "manga"}};
+        } else series = nullptr;
+    }
     return {{"items", items}, {"next", Next(r.value("next_url", Json(nullptr)))}};
+}
+namespace {
+std::string CommentImage(const Json &value) {
+    if (!value.is_string()) return "";
+    const auto url = value.get<std::string>();
+    return url.starts_with("https://i.pximg.net/") || url.starts_with("https://s.pximg.net/") ? url : "";
+}
+Json Comment(const Json &value, int depth = 0) {
+    const auto user = value.value("user", Json::object());
+    Json result = {{"id", Id(value.at("id"))}, {"text", value.value("comment", "")}, {"date", value.value("date", "")},
+        {"userId", Id(user.at("id"))}, {"name", user.value("name", "")},
+        {"avatar", Image(user.value("profile_image_urls", Json::object()).value("medium", Json("")))},
+        {"hasReplies", value.value("has_replies", false)}, {"stamp", ""}};
+    if (value.contains("stamp") && value["stamp"].is_object()) result["stamp"] = CommentImage(value["stamp"].value("stamp_url", Json("")));
+    if (depth == 0 && value.contains("parent_comment") && value["parent_comment"].is_object()) result["parent"] = Comment(value["parent_comment"], 1);
+    return result;
+}
+}
+Json DecodeDetailData(const Json &input) {
+    const auto &r = input.at("response");
+    if (r.contains("error")) throw std::runtime_error("Pixiv API error");
+    const auto kind = input.at("kind").get<std::string>();
+    if (kind == "bookmarkDetail") {
+        const auto &bookmark = r.at("bookmark_detail");
+        Json tags = Json::array(), suggestions = Json::array();
+        for (const auto &tag : bookmark.value("tags", Json::array())) {
+            const auto name = tag.value("name", "");
+            if (name.empty()) continue;
+            suggestions.push_back(name);
+            if (tag.value("is_registered", false)) tags.push_back(name);
+        }
+        return {{"bookmarked", bookmark.value("is_bookmarked", false)}, {"restrict", bookmark.value("restrict", "public")},
+            {"tags", tags}, {"suggestions", suggestions}};
+    }
+    if (kind == "comments" || kind == "commentReplies") {
+        Json items = Json::array();
+        for (const auto &comment : r.at("comments")) items.push_back(Comment(comment));
+        return {{"items", items}, {"next", Next(r.value("next_url", Json(nullptr)))}};
+    }
+    if (kind == "commentAdd") return Comment(r.at("comment"));
+    if (kind == "stamps" || kind == "emojis") {
+        Json items = Json::array();
+        for (const auto &entry : r.at(kind == "stamps" ? "stamps" : "emoji_definitions")) {
+            const auto url = CommentImage(entry.value(kind == "stamps" ? "stamp_url" : "image_url_medium", Json("")));
+            if (url.empty()) continue;
+            items.push_back({{"id", entry.at(kind == "stamps" ? "stamp_id" : "id")},
+                {"url", url}, {"slug", entry.value("slug", "")}});
+        }
+        return items;
+    }
+    if (kind == "mangaContext") {
+        const auto context = r.value("illust_series_context", Json::object());
+        const auto detail = r.value("illust_series_detail", Json::object());
+        Json result = {{"title", detail.value("title", "")}, {"order", context.value("content_order", 0)}};
+        for (const auto *key : {"prev", "next"}) {
+            if (!context.contains(key) || !context[key].is_object()) continue;
+            auto page = DecodeFeed({{"illust", context[key]}});
+            if (!page["items"].empty()) result[key] = page["items"][0];
+        }
+        return result;
+    }
+    throw std::invalid_argument("Invalid artwork data kind");
 }
 Json DecodeCloudMutes(const Json &response) {
     if (response.contains("error")) throw std::runtime_error("Pixiv API error");

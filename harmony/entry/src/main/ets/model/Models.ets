@@ -19,6 +19,10 @@ export interface Artwork {
   width: number;
   height: number;
   xRestrict?: number;
+  translatedTags?: SearchSuggestion[];
+  followed?: boolean;
+  comments?: number;
+  series?: WorkSeries;
 }
 export interface UserProfile {
   id: string;
@@ -66,6 +70,7 @@ export interface RequestArgs {
   kind?: string; target?: string; sort?: string; hideAi?: boolean; startDate?: string; endDate?: string; bookmarkTag?: string; premium?: boolean;
   bookmarkMin?: number; bookmarkMax?: number;
   restrict?: string; language?: string; topicId?: number; description?: string;
+  tags?: string[]; comment?: string; commentId?: string; parentCommentId?: string; stampId?: number;
 }
 
 export interface UgoiraFrame { file: string; delay: number; }
@@ -73,3 +78,11 @@ export interface UgoiraMetadata { url: string; frames: UgoiraFrame[]; }
 
 export interface CloudMuteEntry { id: string; name: string; kind: string; }
 export interface CloudMuteList { items: CloudMuteEntry[]; limit: number; count: number; }
+
+export interface BookmarkDetail { bookmarked: boolean; restrict: string; tags: string[]; suggestions: string[]; }
+export interface ArtworkComment extends Identified {
+  text: string; date: string; userId: string; name: string; avatar: string; hasReplies: boolean; stamp: string; parent?: ArtworkComment;
+}
+export interface CommentRoute { artworkId: string; parent?: ArtworkComment; }
+export interface CommentSticker { id: number; url: string; slug: string; }
+export interface MangaContext { title: string; order: number; prev?: Artwork; next?: Artwork; }

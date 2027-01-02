@@ -1095,6 +1095,118 @@
     {
       "name": "clear_cache_action",
       "value": "Vider le cache"
+    },
+    {
+      "name": "add_comment",
+      "value": "Ajouter un commentaire"
+    },
+    {
+      "name": "block_comment",
+      "value": "Bloquer le commentaire"
+    },
+    {
+      "name": "comment_emoji",
+      "value": "Emoji"
+    },
+    {
+      "name": "comment_stamp",
+      "value": "Autocollant"
+    },
+    {
+      "name": "confirm_to_delete_comment",
+      "value": "Confirmez-vous la suppression de ce commentaire ?"
+    },
+    {
+      "name": "copy_link",
+      "value": "Copier le lien"
+    },
+    {
+      "name": "date",
+      "value": "Date"
+    },
+    {
+      "name": "edit_bookmark",
+      "value": "Modifier le signet"
+    },
+    {
+      "name": "hide_illust",
+      "value": "Masquer cette œuvre"
+    },
+    {
+      "name": "illust_hidden",
+      "value": "Cette œuvre est masquée"
+    },
+    {
+      "name": "no_comments",
+      "value": "Aucun commentaire pour l'instant"
+    },
+    {
+      "name": "pause",
+      "value": "Pause"
+    },
+    {
+      "name": "play",
+      "value": "Lire"
+    },
+    {
+      "name": "reading_manga_next",
+      "value": "Chapitre suivant"
+    },
+    {
+      "name": "reading_manga_previous",
+      "value": "Chapitre précédent"
+    },
+    {
+      "name": "reading_manga_view_directory",
+      "value": "Voir les chapitres de la série"
+    },
+    {
+      "name": "related_artworks",
+      "value": "Œuvres connexes"
+    },
+    {
+      "name": "reply",
+      "value": "Répondre"
+    },
+    {
+      "name": "report_comment",
+      "value": "Signaler le commentaire"
+    },
+    {
+      "name": "save_as",
+      "value": "Enregistrer sous"
+    },
+    {
+      "name": "share",
+      "value": "Partager"
+    },
+    {
+      "name": "show_illust",
+      "value": "Afficher cette œuvre"
+    },
+    {
+      "name": "unblock_comment",
+      "value": "Débloquer le commentaire"
+    },
+    {
+      "name": "unfollow",
+      "value": "Ne plus suivre"
+    },
+    {
+      "name": "view_comments",
+      "value": "Voir les commentaires"
+    },
+    {
+      "name": "view_replies",
+      "value": "Voir les réponses"
+    },
+    {
+      "name": "word_private",
+      "value": "Privé"
+    },
+    {
+      "name": "fullscreen_switch_image_quality",
+      "value": "Changer la qualité"
     }
   ]
 }

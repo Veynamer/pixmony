@@ -1,3 +1,4 @@
+import { ArtworkNavigation } from '../model/ArtworkNavigation';
 import { LengthMetrics } from '@kit.ArkUI';
 import { Artwork, Novel, SearchHit, CollectionRoute, WorkSeries } from '../model/Models';
 import { ProfileSection } from '../model/ProfileModel';
@@ -44,7 +45,7 @@ export struct ProfileWorks {
         Flex({ wrap: FlexWrap.Wrap, space: { main: LengthMetrics.vp(8), cross: LengthMetrics.vp(8) } }) {
           ForEach(this.preview(), (hit: SearchHit) => {
             if (hit.artwork) {
-              ArtworkCard({ item: hit.artwork, compact: true, epoch: this.epoch, cardWidth: this.cardWidth, onOpen: this.onOpen })
+              ArtworkCard({ item: hit.artwork, compact: true, epoch: this.epoch, cardWidth: this.cardWidth, onOpen: (item: Artwork) => { ArtworkNavigation.stage(this.section.items.filter((hit: SearchHit) => !!hit.artwork).map((hit: SearchHit) => hit.artwork as Artwork)); this.onOpen(item); } })
             }
           }, (hit: SearchHit) => hit.id)
         }.width('100%')

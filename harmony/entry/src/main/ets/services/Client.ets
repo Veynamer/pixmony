@@ -3,7 +3,7 @@ import { http } from '@kit.NetworkKit';
 import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 import { util } from '@kit.ArkTS';
 import { common } from '@kit.AbilityKit';
-import { Artwork, FeedPage, UserProfile, Session, RequestArgs, RequestPlan, TrendingTag, SearchHit, SearchSuggestion, Novel, ReportTopic, UgoiraMetadata, CloudMuteList } from '../model/Models';
+import { Artwork, FeedPage, UserProfile, Session, RequestArgs, RequestPlan, TrendingTag, SearchHit, SearchSuggestion, Novel, ReportTopic, UgoiraMetadata, CloudMuteList, BookmarkDetail, ArtworkComment, CommentSticker, MangaContext } from '../model/Models';
 import { SettingsStore } from './SettingsStore';
 import { AccountStore } from './AccountStore';
 import { HistoryStore } from './HistoryStore';
@@ -19,6 +19,7 @@ export class Client {
   private authFlight?: Promise<void>;
   private premium?: boolean;
   private bookmarks: Map<string, boolean> = new Map();
+  private bookmarkVisibility: Map<string, string> = new Map();
   private follows: Map<string, boolean> = new Map();
   private followFlights: Map<string, Promise<void>> = new Map();
   private users?: UserStore;
@@ -109,7 +110,7 @@ export class Client {
     this.requests.clear();
     if (this.authFlight) await this.authFlight.catch(() => {});
     await Vault.clear();
-    this.session = undefined; this.savedToken = ''; this.deadline = 0; this.premium = undefined; this.bookmarks.clear(); this.follows.clear(); this.followFlights.clear();
+    this.session = undefined; this.savedToken = ''; this.deadline = 0; this.premium = undefined; this.bookmarks.clear(); this.bookmarkVisibility.clear(); this.follows.clear(); this.followFlights.clear();
   }
   private async call(operation: string, args: RequestArgs): Promise<string> {
     const generation = this.generation;
@@ -119,7 +120,8 @@ export class Client {
       kind: args.kind, target: args.target, sort: args.sort, hideAi: args.hideAi,
       startDate: args.startDate, endDate: args.endDate, bookmarkTag: args.bookmarkTag, premium: args.premium,
       bookmarkMin: args.bookmarkMin, bookmarkMax: args.bookmarkMax, restrict: args.restrict, language: args.language,
-      topicId: args.topicId, description: args.description
+      topicId: args.topicId, description: args.description, tags: args.tags, comment: args.comment,
+      commentId: args.commentId, parentCommentId: args.parentCommentId, stampId: args.stampId
     };
     const plan = this.plan(operation, actual);
     let raw: string;
@@ -131,6 +133,10 @@ export class Client {
       raw = await this.send(plan, this.session?.accessToken ?? '');
     }
     if (generation !== this.generation) throw new Error('STALE');
+    if (operation !== 'novelText') {
+      const response = JSON.parse(raw) as Record<string, Object>;
+      if (response['error']) throw new Error('PIXIV_API_ERROR');
+    }
     return raw;
   }
   async feed(operation: string, args: RequestArgs): Promise<FeedPage> {
@@ -168,10 +174,43 @@ export class Client {
     const raw = await this.call('autocomplete', { word: word });
     return JSON.parse(core.dispatch('decodeSuggestions', raw)) as SearchSuggestion[];
   }
+  async artwork(id: string): Promise<Artwork> {
+    const page = JSON.parse(core.dispatch('decodeFeed', await this.call('detail', { id: id }))) as FeedPage;
+    const artwork = page.items.find((item: Artwork) => item.id === id);
+    if (!artwork) throw new Error('ARTWORK_UNAVAILABLE');
+    artwork.bookmarked = this.bookmarked(artwork);
+    return artwork;
+  }
+  async bookmarkDetail(id: string): Promise<BookmarkDetail> {
+    const detail = JSON.parse(core.dispatch('decodeDetailData', JSON.stringify({ kind: 'bookmarkDetail',
+      response: JSON.parse(await this.call('bookmarkDetail', { id: id })) }))) as BookmarkDetail;
+    this.bookmarkVisibility.set(id, detail.restrict); return detail;
+  }
+  async editBookmark(id: string, restrict: string, tags: string[]): Promise<void> {
+    await this.call('bookmarkAdd', { id: id, restrict: restrict, tags: tags }); this.bookmarks.set(id, true); this.bookmarkVisibility.set(id, restrict);
+  }
+  async comments(operation: string, args: RequestArgs): Promise<FeedPage<ArtworkComment>> {
+    const raw = await this.call(operation, args);
+    return JSON.parse(core.dispatch('decodeDetailData', JSON.stringify({ kind: 'comments', response: JSON.parse(raw) }))) as FeedPage<ArtworkComment>;
+  }
+  async addComment(id: string, text: string, parent?: string, stamp?: number): Promise<ArtworkComment> {
+    const raw = await this.call('commentAdd', { id: id, comment: text, parentCommentId: parent, stampId: stamp });
+    return JSON.parse(core.dispatch('decodeDetailData', JSON.stringify({ kind: 'commentAdd', response: JSON.parse(raw) }))) as ArtworkComment;
+  }
+  async deleteComment(commentId: string): Promise<void> { await this.call('commentDelete', { commentId: commentId }); }
+  async stickers(kind: string): Promise<CommentSticker[]> {
+    return JSON.parse(core.dispatch('decodeDetailData', JSON.stringify({ kind: kind,
+      response: JSON.parse(await this.call(kind, {})) }))) as CommentSticker[];
+  }
+  async mangaContext(id: string): Promise<MangaContext> {
+    return JSON.parse(core.dispatch('decodeDetailData', JSON.stringify({ kind: 'mangaContext',
+      response: JSON.parse(await this.call('mangaContext', { id: id })) }))) as MangaContext;
+  }
   async bookmark(item: Artwork): Promise<void> {
     await this.call(item.bookmarked ? 'bookmarkDelete' : 'bookmarkAdd', { id: item.id, restrict: SettingsStore.shared.bool('defaultPrivateBookmark') ? 'private' : 'public' });
-    this.bookmarks.set(item.id, !item.bookmarked);
+    this.bookmarks.set(item.id, !item.bookmarked); this.bookmarkVisibility.set(item.id, SettingsStore.shared.bool('defaultPrivateBookmark') ? 'private' : 'public');
   }
+  privateBookmark(id: string): boolean { return this.bookmarkVisibility.get(id) === 'private'; }
   bookmarked(item: Artwork): boolean { return this.bookmarks.get(item.id) ?? item.bookmarked; }
   async searchOwner(): Promise<string> {
     const generation = this.generation;
@@ -220,6 +259,12 @@ export class Client {
   async reportTopics(): Promise<ReportTopic[]> {
     return JSON.parse(core.dispatch('decodeReportTopics', await this.call('reportTopics', {}))) as ReportTopic[];
   }
+  async commentReportTopics(): Promise<ReportTopic[]> {
+    return JSON.parse(core.dispatch('decodeReportTopics', await this.call('commentReportTopics', {}))) as ReportTopic[];
+  }
+  async reportComment(id: string, topicId: number, description: string): Promise<void> {
+    await this.call('reportComment', { commentId: id, topicId: topicId, description: description });
+  }
   async reportUser(id: string, topicId: number, description: string): Promise<void> {
     await this.call('reportUser', { userId: id, topicId: topicId, description: description });
   }
@@ -231,7 +276,7 @@ export class Client {
     if (this.authFlight) await this.authFlight.catch(() => {});
     await Vault.save(token);
     this.session = undefined; this.savedToken = token; this.deadline = 0; this.premium = undefined;
-    this.bookmarks.clear(); this.follows.clear(); this.followFlights.clear();
+    this.bookmarks.clear(); this.bookmarkVisibility.clear(); this.follows.clear(); this.followFlights.clear();
     await this.ensureSession();
   }
   async recordHistory(artwork?: Artwork, novel?: Novel): Promise<void> {

@@ -112,3 +112,17 @@ test('manual paging stops scroll requests, keeps pages separate and reuses previ
   h.model.nextPage(); assert.deepEqual(h.state.items.map(item => item.id), ['3', '4']); assert.equal(h.requests.length, 2);
   h.model.reset('search', { word: 'new' }); assert.equal(h.model.pageNumber(), 0);
 });
+
+test('sent and deleted comments survive overlapping initial and append responses', async () => {
+  const h = harness(); h.model.activate(true);
+  h.model.prepend({ id: 'new' });
+  h.requests[0].resolve(page(['old', 'new', 'remove', 'four'], 'page-2')); await setImmediate();
+  assert.deepEqual(h.state.items.map(item => item.id), ['new', 'old', 'remove', 'four']);
+  h.model.visible(3); h.model.prepend({ id: 'newest' }); h.model.remove('remove');
+  h.requests[1].resolve(page(['remove', 'newest', 'tail'])); await setImmediate();
+  assert.deepEqual(h.state.items.map(item => item.id), ['newest', 'new', 'old', 'four', 'tail']);
+  assert.equal(h.state.busy, false); assert.equal(h.state.next, '');
+  h.model.reset('comments', { id: 'other' });
+  h.requests[2].resolve(page(['remove'])); await setImmediate();
+  assert.deepEqual(h.state.items.map(item => item.id), ['remove']);
+});

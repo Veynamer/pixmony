@@ -1,3 +1,4 @@
+import { ArtworkNavigation } from '../model/ArtworkNavigation';
 import { Artwork, UserProfile, Novel, SearchHit, SearchRoute, SearchFilter, RequestArgs, CollectionRoute, WorkSeries } from '../model/Models';
 import { ArtworkSource } from '../model/ArtworkSource';
 import { FeedModel, FeedState } from '../model/FeedModel';
@@ -144,7 +145,7 @@ export struct SearchResultsFeed {
         WaterFlow({ scroller: this.scroller, footer: () => { this.limitNotice(); } }) {
           LazyForEach(this.source, (hit: SearchHit) => {
             FlowItem() {
-              if (hit.artwork) { ArtworkCard({ item: hit.artwork, cardWidth: this.cardWidth, compact: !SettingsStore.shared.bool('searchOriginalAspect'), epoch: this.epoch, onOpen: this.onOpen }) }
+              if (hit.artwork) { ArtworkCard({ item: hit.artwork, cardWidth: this.cardWidth, compact: !SettingsStore.shared.bool('searchOriginalAspect'), epoch: this.epoch, onOpen: (item: Artwork) => { ArtworkNavigation.stage(this.rows.filter((hit: SearchHit) => !!hit.artwork).map((hit: SearchHit) => hit.artwork as Artwork)); this.onOpen(item); } }) }
               else if (hit.user) { this.userCard(hit.user) }
               else if (hit.novel) {
                 if (this.collection) { NovelPreviewCard({ novel: hit.novel, epoch: this.epoch, onOpen: this.onNovel, onSeries: this.onSeries }) }

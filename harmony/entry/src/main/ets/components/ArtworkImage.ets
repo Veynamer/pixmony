@@ -7,6 +7,7 @@ import { OriginalFile } from '../services/OriginalFile';
 export struct ArtworkImage {
   @Prop @Watch('load') src: string = '';
   @Prop large: boolean = false;
+  onSize: (width: number, height: number) => void = () => {};
   @Prop @Watch('load') original: boolean = false;
   @State private localImage: string = '';
   @State private pixels: image.PixelMap | undefined = undefined;
@@ -28,17 +29,22 @@ export struct ArtworkImage {
     this.originalFile.cancel(); OriginalFile.remove(this.localImage); this.localImage = '';
     this.pixels?.release(); this.pixels = undefined;
     this.failed = false; this.loading = false;
-    if (!this.src.startsWith('https://i.pximg.net/')) return;
+    if (!this.src.startsWith('https://i.pximg.net/') && !this.src.startsWith('https://s.pximg.net/')) return;
     this.loading = true;
     if (this.original) {
+      let downloaded = '';
       try {
         const context = this.getUIContext().getHostContext();
         if (!context) throw new Error('NO_CONTEXT');
-        const path = await this.originalFile.fetch(context.cacheDir, this.src);
+        const path = await this.originalFile.fetch(context.cacheDir, this.src); downloaded = path;
         if (seq !== this.sequence) { OriginalFile.remove(path); return; }
-        this.localImage = path;
+        const source = image.createImageSource(path);
+        try { const info = await source.getImageInfo(); if (seq === this.sequence) this.onSize(info.size.width, info.size.height); }
+        finally { source.release(); }
+        if (seq !== this.sequence) { OriginalFile.remove(path); return; }
+        this.localImage = path; downloaded = '';
       } catch (_) { if (seq === this.sequence) this.failed = true; }
-      finally { if (seq === this.sequence) this.loading = false; }
+      finally { OriginalFile.remove(downloaded); if (seq === this.sequence) this.loading = false; }
       return;
     }
     const req = http.createHttp(); this.request = req;
@@ -53,6 +59,7 @@ export struct ArtworkImage {
       const source = image.createImageSource(result.result as ArrayBuffer);
       try {
         const info = await source.getImageInfo();
+        if (seq === this.sequence) this.onSize(info.size.width, info.size.height);
         const limit = this.large ? 2048 : 512;
         const ratio = Math.min(1, limit / Math.max(info.size.width, info.size.height));
         const pixels = await source.createPixelMap({ desiredSize: {
