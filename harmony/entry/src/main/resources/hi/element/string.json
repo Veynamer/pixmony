@@ -1091,6 +1091,10 @@
     {
       "name": "use_system_proxy",
       "value": "सिस्टम प्रॉक्सी"
+    },
+    {
+      "name": "clear_cache_action",
+      "value": "कैश साफ़ करें"
     }
   ]
 }

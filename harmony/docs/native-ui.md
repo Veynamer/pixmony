@@ -93,3 +93,11 @@ Huawei отдаёт руководства через JavaScript-приложе�
 设置目录及选项定义缓存为稳定引用；Preferences 在初始化时读取一次，渲染、选择器和滚动相关读取只访问内存快照。原生系统权限/语言操作不放入逐行布局。控制行拆为独立组件，静态文字和导航行采用 renderGroup，保留 Toggle/Select 自身的原生交互和标题玻璃。设置页使用系统页面背景，使模糊仅采样当前页内容。二级数据页只读取当前分支，不在任意页面打开时解析全部下载、历史和翻译记录。
 
 设置写入先过滤相同值，再批量校验和串行落盘；失败恢复旧快照并允许重试。通知携带真实变更键，下载并发/文件名/阅读偏好等不再触发根推荐流的 epoch 变化，作品列数单独更新网格。Node 直接执行目录与存储实现，验证 10,000 次读取不重复创建资源或跨越 Preferences 桥，验证无效批量写入、失败恢复及快速连续更新。此检查不是设备帧率测量；ADB 未发现连接设备，需用新包复查实际滚动与导航。
+
+### 设置页面视觉参考
+
+按用户指定，从连接手机读取四张 HarmonyOS 设置参考图：Screenshot_20270102-152719、152722、152740、152746（Droidmony）。最新的 154622 截图是 Android 通知栏，未用于设置样式。原图保存在工作区 pixmony-artifacts/screenshots/harmony-settings-reference/reference-2.png 至 reference-5.png。
+
+主设置页改为无额外组标题的圆角卡片列表：系统 Symbol、32 vp 彩色圆形图标、56 vp 最小行高，文字可自然换行；组内分隔线从文字起点开始。二级参数按功能分组，带说明的设置独立成卡片，说明置于卡片外。数字值右对齐，长文本保持次级文字；Select 按钮透明，使用系统文字色、原生末端对齐菜单及 COMPONENT_ULTRA_THICK 菜单材质。开关可通过整行操作，点击原生 Toggle 阻止向父层重复冒泡。危险操作采用系统警告色，入口与动作统一使用原生 Button 的触摸反馈。主标题请求 HDS 的 TitleSize.TITLE_ML，保留现有 HDS 模糊及安全区策略。
+
+依据官方 [ListItemGroup](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-container-listitemgroup.md) 和 [ListItem](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-container-listitem.md)：CARD 样式默认存在组外边距、4 vp 内边距及列表项 48 vp 固定高度，因此显式统一组外边距 16 vp、行 padding 及自适应高度，避免重复留白和大字截断；使用 divider 的 startMargin/endMargin 绘制分隔线。Select 的 font、fontColor、menuAlign 与 menuBackgroundBlurStyle 采用[官方 Select API](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-select.md)。标题大小来自所选 SDK 的 HdsNavigationTitle/TitleSize 声明。20 vp 圆角、间距及图标配色是对用户参考图的应用适配，不宣称为 Huawei 强制数值。分组在页面进入时生成；保持目录与 Preferences 内存缓存，滚动不增加存储或资源解析。参考图用于确认目标样式，不代表新 HAP 已完成设备视觉验证。

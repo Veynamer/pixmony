@@ -1,9 +1,11 @@
-import { HdsNavDestination } from '@kit.UIDesignKit';
+import { HdsNavDestination, HdsNavigationTitleBarOptions, TitleSize } from '@kit.UIDesignKit';
 import { SettingItem, SettingOption, settingItems, settingsTitle } from '../model/SettingsCatalog';
+import { SettingGroup, SettingAction, settingGroups, settingActions } from '../model/SettingsLayout';
 import { SettingsStore } from '../services/SettingsStore';
 import { Vault } from '../services/Vault';
 import { Client } from '../services/Client';
 import { SettingControl } from './SettingControl';
+import { SettingsRow } from './SettingsRow';
 import { glassTitle } from './NativeStyle';
 
 @Component
@@ -17,8 +19,18 @@ export struct SettingsPage {
   @State private field: SettingItem = { key: '', title: $r('app.string.setting'), type: 'text', fallback: '' };
   @State private busy: boolean = false;
   private items: SettingItem[] = [];
+  private groups: SettingGroup[] = [];
+  private actions: SettingAction[] = [];
   private sections: string[] = ['browsing', 'search', 'history', 'privacy', 'block', 'reader', 'ai'];
-  aboutToAppear(): void { this.items = settingItems(this.section || 'general'); this.load(); }
+  aboutToAppear(): void {
+    this.items = settingItems(this.section || 'general');
+    this.groups = settingGroups(this.section, this.items); this.actions = settingActions(this.section); this.load();
+  }
+  private titleBar(): HdsNavigationTitleBarOptions {
+    const options = glassTitle(settingsTitle(this.section));
+    if (!this.section) options.content = { title: { mainTitle: settingsTitle(''), mainTitleSize: TitleSize.TITLE_ML } };
+    return options;
+  }
   private label(value: ResourceStr): string {
     if (typeof value === 'string') return value;
     return this.getUIContext().getHostContext()?.resourceManager.getStringSync(value.id) ?? '';
@@ -67,26 +79,26 @@ export struct SettingsPage {
     this.edited = item.key === 'aiApiKey' ? await Vault.readNamed('ai-key') : this.values[item.key] ?? item.fallback;
     this.editing = true;
   }
+  @Styles
+  card() {
+    .margin({ left: 16, right: 16 }).borderRadius(20).clip(true)
+  }
+  @Styles
+  cardItem() {
+    .height(undefined).padding(0)
+  }
   @Builder
-  heading(title: ResourceStr) {
-    Text(title).fontSize($r('sys.float.ohos_id_text_size_body2')).fontColor($r('sys.color.ohos_id_color_text_secondary'))
-      .width('100%').padding({ left: 16, top: 12, bottom: 4 })
+  description(text: ResourceStr) {
+    Text(text).fontSize($r('sys.float.ohos_id_text_size_body2')).fontColor($r('sys.color.ohos_id_color_text_secondary'))
+      .width('100%').padding({ left: 32, right: 32, bottom: 8 })
   }
   @Builder
   navigation(section: string) {
-    Row({ space: 12 }) {
-      Text(settingsTitle(section)).layoutWeight(1)
-      SymbolGlyph($r('sys.symbol.chevron_right')).fontSize(14).fontColor([$r('sys.color.ohos_id_color_text_secondary')])
-    }.padding(20).width('100%').onClick(() => this.onNavigate(section)).focusable(true).accessibilityGroup(true).renderGroup(true)
-  }
-  @Builder
-  action(title: ResourceStr, action: string) {
-    Button(title, { type: ButtonType.Normal }).buttonStyle(ButtonStyleMode.TEXTUAL).width('100%').padding(16)
-      .onClick(() => this.onAction(action))
+    SettingsRow({ title: settingsTitle(section), icon: section, arrow: true, onActivate: () => this.onNavigate(section) })
   }
   @Builder
   row(item: SettingItem) {
-    SettingControl({ item: item, value: this.values[item.key] ?? item.fallback,
+    SettingControl({ item: item, value: this.values[item.key] ?? item.fallback, icon: this.section ? '' : 'language',
       onValue: (value: string) => this.choose(item, value), onEdit: () => { this.edit(item); } })
   }
   @Builder
@@ -111,63 +123,59 @@ export struct SettingsPage {
   }
   build() {
     HdsNavDestination() {
-      List({ space: 16 }) {
+      List({ space: 12 }) {
         if (!this.section) {
-          ListItem() { this.heading($r('app.string.settings_section_general')) }
           ListItemGroup({ style: ListItemGroupStyle.CARD }) {
-            ForEach(this.items, (item: SettingItem) => { ListItem() { this.row(item) } }, (item: SettingItem) => item.key)
-            ListItem() { this.navigation('appearance') }
-            ListItem() { this.navigation('network') }
-          }
-          ListItem() { this.heading($r('app.string.settings_section_content')) }
+            ForEach(this.items, (item: SettingItem) => {
+              ListItem({ style: ListItemStyle.CARD }) { this.row(item) }.cardItem()
+            }, (item: SettingItem) => item.key)
+            ListItem({ style: ListItemStyle.CARD }) { this.navigation('appearance') }.cardItem()
+            ListItem({ style: ListItemStyle.CARD }) { this.navigation('network') }.cardItem()
+          }.card().divider({ strokeWidth: 0.5, color: $r('sys.color.ohos_id_color_list_separator'), startMargin: 56, endMargin: 12 })
           ListItemGroup({ style: ListItemGroupStyle.CARD }) {
             ForEach(this.sections, (section: string) => {
-              ListItem() { this.navigation(section) }
+              ListItem({ style: ListItemStyle.CARD }) { this.navigation(section) }.cardItem()
             }, (section: string) => section)
-          }
-          ListItem() { this.heading($r('app.string.settings_section_app')) }
+          }.card().divider({ strokeWidth: 0.5, color: $r('sys.color.ohos_id_color_list_separator'), startMargin: 56, endMargin: 12 })
           ListItemGroup({ style: ListItemGroupStyle.CARD }) {
-            ListItem() { this.navigation('download') }
-            ListItem() { this.navigation('data') }
-          }
-          ListItem() { this.heading($r('app.string.settings_section_account')) }
+            ListItem({ style: ListItemStyle.CARD }) { this.navigation('download') }.cardItem()
+            ListItem({ style: ListItemStyle.CARD }) { this.navigation('data') }.cardItem()
+          }.card().divider({ strokeWidth: 0.5, color: $r('sys.color.ohos_id_color_list_separator'), startMargin: 56, endMargin: 12 })
           ListItemGroup({ style: ListItemGroupStyle.CARD }) {
-            ListItem() { this.action($r('app.string.export_token'), 'exportToken') }
-            ListItem() { this.navigation('accounts') }
-            if (Client.shared.signedIn()) { ListItem() { this.action($r('app.string.sign_out'), 'logout') } }
+            ListItem({ style: ListItemStyle.CARD }) {
+              SettingsRow({ title: $r('app.string.export_token'), icon: 'exportToken', onActivate: () => this.onAction('exportToken') })
+            }.cardItem()
+            ListItem({ style: ListItemStyle.CARD }) { this.navigation('accounts') }.cardItem()
+          }.card().divider({ strokeWidth: 0.5, color: $r('sys.color.ohos_id_color_list_separator'), startMargin: 56, endMargin: 12 })
+          if (Client.shared.signedIn()) {
+            ListItemGroup({ style: ListItemGroupStyle.CARD }) {
+              ListItem({ style: ListItemStyle.CARD }) {
+                SettingsRow({ title: $r('app.string.sign_out'), destructive: true, onActivate: () => this.onAction('logout') })
+              }.cardItem()
+            }.card()
           }
         } else {
-          ListItemGroup({ style: ListItemGroupStyle.CARD }) {
-            ForEach(this.items, (item: SettingItem) => { ListItem() { this.row(item) } }, (item: SettingItem) => item.key)
-          }
-          if (this.section === 'download') {
-            ListItem() { Text($r('app.string.original_download_description')).padding(16).fontColor($r('sys.color.ohos_id_color_text_secondary')) }
-            ListItem() { this.action($r('app.string.downloads_title'), 'downloads') }
-          } else if (this.section === 'history') {
-            ListItem() { this.action($r('app.string.history_setting'), 'history') }
-            ListItem() { this.action($r('app.string.clear_local_history'), 'clearHistory') }
-          } else if (this.section === 'block') {
-            ListItem() { this.action($r('app.string.cloud_mute_title'), 'cloudMutes') }
-            ListItem() { this.action($r('app.string.block_user'), 'blockedUsers') }
-            ListItem() { this.action($r('app.string.block_tags'), 'blockedTags') }
-            ListItem() { this.action($r('app.string.block_illust'), 'blockedArtworks') }
-            ListItem() { this.action($r('app.string.block_novel'), 'blockedNovels') }
-          } else if (this.section === 'data') {
-            ListItem() { this.action($r('app.string.export_data'), 'exportData') }
-            ListItem() { this.action($r('app.string.import_data'), 'importData') }
-            ListItem() { this.action($r('app.string.clear_cache'), 'clearCache') }
-          } else if (this.section === 'accounts') {
-            ListItem() { this.action($r('app.string.add_account'), 'addAccount') }
-            ListItem() { this.action($r('app.string.switch_account'), 'switchAccount') }
-          } else if (this.section === 'network') {
-            ListItem() { this.action($r('app.string.network_diagnostic_title'), 'networkDiagnostic') }
-          } else if (this.section === 'ai') {
-            ListItem() { this.action($r('app.string.ai_refresh_models'), 'aiModels') }
-            ListItem() { this.action($r('app.string.ai_translation_data_title'), 'aiData') }
+          ForEach(this.groups, (group: SettingGroup) => {
+            ListItemGroup({ style: ListItemGroupStyle.CARD }) {
+              ForEach(group.items, (item: SettingItem) => {
+                ListItem({ style: ListItemStyle.CARD }) { this.row(item) }.cardItem()
+              }, (item: SettingItem) => item.key)
+            }.card().divider({ strokeWidth: 0.5, color: $r('sys.color.ohos_id_color_list_separator'), startMargin: 12, endMargin: 12 })
+            if (group.description) { ListItem() { this.description(group.description) } }
+          }, (group: SettingGroup) => group.key)
+          if (this.actions.length) {
+            ListItemGroup({ style: ListItemGroupStyle.CARD }) {
+              ForEach(this.actions, (action: SettingAction) => {
+                ListItem({ style: ListItemStyle.CARD }) {
+                  SettingsRow({ title: action.title, arrow: action.arrow ?? false, destructive: action.destructive ?? false,
+                    onActivate: () => this.onAction(action.key) })
+                }.cardItem()
+              }, (action: SettingAction) => action.key)
+            }.card().divider({ strokeWidth: 0.5, color: $r('sys.color.ohos_id_color_list_separator'), startMargin: 12, endMargin: 12 })
           }
         }
-      }.width('100%').height('100%').cachedCount(2).padding({ left: 16, right: 16 }).contentStartOffset(16).contentEndOffset(32).clip(false)
+      }.width('100%').height('100%').cachedCount(2).contentStartOffset(12).contentEndOffset(32).clip(false)
         .bindSheet($$this.editing, this.editor, { height: SheetSize.FIT_CONTENT, showClose: true })
-    }.titleBar(glassTitle(settingsTitle(this.section))).backgroundColor($r('sys.color.ohos_id_color_background'))
+    }.titleBar(this.titleBar()).backgroundColor($r('sys.color.ohos_id_color_background'))
   }
 }

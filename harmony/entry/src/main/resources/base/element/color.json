@@ -3,6 +3,26 @@
     {
       "name": "window_background",
       "value": "#FFFFFF"
+    },
+    {
+      "name": "settings_icon_blue",
+      "value": "#0A59F7"
+    },
+    {
+      "name": "settings_icon_orange",
+      "value": "#FF9F0A"
+    },
+    {
+      "name": "settings_icon_green",
+      "value": "#2AC64D"
+    },
+    {
+      "name": "settings_icon_purple",
+      "value": "#7652FF"
+    },
+    {
+      "name": "settings_icon_red",
+      "value": "#FA5146"
     }
   ]
 }

@@ -1091,6 +1091,10 @@
     {
       "name": "use_system_proxy",
       "value": "システムのプロキシ"
+    },
+    {
+      "name": "clear_cache_action",
+      "value": "キャッシュを削除"
     }
   ]
 }

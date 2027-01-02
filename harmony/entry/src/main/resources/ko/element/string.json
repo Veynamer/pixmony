@@ -1091,6 +1091,10 @@
     {
       "name": "use_system_proxy",
       "value": "시스템 프록시"
+    },
+    {
+      "name": "clear_cache_action",
+      "value": "캐시 삭제"
     }
   ]
 }

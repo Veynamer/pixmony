@@ -1091,6 +1091,10 @@
     {
       "name": "use_system_proxy",
       "value": "系統代理"
+    },
+    {
+      "name": "clear_cache_action",
+      "value": "清除快取"
     }
   ]
 }

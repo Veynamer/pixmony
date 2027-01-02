@@ -1,9 +1,11 @@
 import { SettingItem, SettingOption } from '../model/SettingsCatalog';
+import { SettingIcon } from './SettingIcon';
 
 @Component
 export struct SettingControl {
   @Prop item: SettingItem;
   @Prop value: string = '';
+  icon: string = '';
   onValue: (value: string) => void = () => {};
   onEdit: () => void = () => {};
   private options: SelectOption[] = [];
@@ -12,14 +14,12 @@ export struct SettingControl {
   }
   private select(value: string): void { if (value !== this.value) this.onValue(value); }
   build() {
-    Row({ space: 16 }) {
-      Column({ space: 6 }) {
-        Text(this.item.title).fontSize($r('sys.float.ohos_id_text_size_body1')).width('100%')
-        if (this.item.description) {
-          Text(this.item.description).fontSize($r('sys.float.ohos_id_text_size_body2'))
-            .fontColor($r('sys.color.ohos_id_color_text_secondary')).width('100%')
-        }
-        if (this.item.type === 'number' || this.item.type === 'text') {
+    Row({ space: 12 }) {
+      if (this.icon) { SettingIcon({ section: this.icon }) }
+      Column({ space: 4 }) {
+        Text(this.item.title).fontSize($r('sys.float.ohos_id_text_size_body1'))
+          .fontColor($r('sys.color.ohos_id_color_text_primary')).width('100%')
+        if (this.item.type === 'text') {
           Text(this.item.key === 'aiApiKey' ? '••••••••' : this.value || this.item.fallback || $r('app.string.ai_not_set'))
             .fontSize($r('sys.float.ohos_id_text_size_body2')).fontColor($r('sys.color.ohos_id_color_text_secondary')).maxLines(3).width('100%')
         }
@@ -27,12 +27,27 @@ export struct SettingControl {
       if (this.item.type === 'toggle') {
         Toggle({ type: ToggleType.Switch, isOn: this.value === 'true' }).accessibilityText(this.item.title)
           .onChange((value: boolean) => this.select(value ? 'true' : 'false'))
+          .onClick((event: ClickEvent) => event.stopPropagation())
       } else if (this.item.type === 'choice') {
         Select(this.options).selected((this.item.options ?? []).findIndex((option: SettingOption) => option.value === this.value))
           .value(this.item.options?.find((option: SettingOption) => option.value === this.value)?.label ?? '')
-          .constraintSize({ maxWidth: '52%' }).accessibilityText(this.item.title)
+          .font({ size: $r('sys.float.ohos_id_text_size_body1') }).fontColor($r('sys.color.ohos_id_color_text_secondary'))
+          .backgroundColor(Color.Transparent).padding(0).space(4).menuAlign(MenuAlignType.END)
+          .menuBackgroundBlurStyle(BlurStyle.COMPONENT_ULTRA_THICK)
+          .constraintSize({ maxWidth: '48%' }).accessibilityText(this.item.title)
           .onSelect((index: number) => { const option = this.item.options?.[index]; if (option) this.select(option.value); })
-      } else { SymbolGlyph($r('sys.symbol.chevron_right')).fontSize(14) }
-    }.padding(20).width('100%').onClick(() => { if (this.item.type === 'text' || this.item.type === 'number') this.onEdit(); })
+      } else {
+        if (this.item.type === 'number') {
+          Text(this.value || this.item.fallback).fontSize($r('sys.float.ohos_id_text_size_body1'))
+            .fontColor($r('sys.color.ohos_id_color_text_secondary'))
+        }
+        SymbolGlyph($r('sys.symbol.chevron_right')).fontSize(16)
+          .fontColor([$r('sys.color.ohos_id_color_text_tertiary')]).accessibilityLevel('no')
+      }
+    }.padding({ left: 12, right: 12, top: 12, bottom: 12 }).constraintSize({ minHeight: 56 }).width('100%')
+      .onClick(() => {
+        if (this.item.type === 'toggle') this.select(this.value === 'true' ? 'false' : 'true');
+        else if (this.item.type === 'text' || this.item.type === 'number') this.onEdit();
+      })
   }
 }

@@ -19,7 +19,7 @@ export function qualityOptions(): SettingOption[] {
   return [{ value: 'medium', label: $r('app.string.preview_image_quality_medium') }, { value: 'high', label: $r('app.string.preview_image_quality_high') },
     { value: 'original', label: $r('app.string.preview_image_quality_original') }];
 }
-export function settingsTitle(section: string): ResourceStr {
+export function settingsTitle(section: string): Resource {
   if (section === 'appearance') return $r('app.string.appearance_setting');
   if (section === 'network') return $r('app.string.network_setting');
   if (section === 'browsing') return $r('app.string.browsing_setting');

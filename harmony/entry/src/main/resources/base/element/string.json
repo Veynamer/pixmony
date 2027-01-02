@@ -1091,6 +1091,10 @@
     {
       "name": "use_system_proxy",
       "value": "System proxy"
+    },
+    {
+      "name": "clear_cache_action",
+      "value": "Clear cache"
     }
   ]
 }

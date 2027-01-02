@@ -1091,6 +1091,10 @@
     {
       "name": "use_system_proxy",
       "value": "وكيل النظام"
+    },
+    {
+      "name": "clear_cache_action",
+      "value": "مسح ذاكرة التخزين المؤقت"
     }
   ]
 }
