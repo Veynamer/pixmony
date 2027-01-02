@@ -1055,6 +1055,42 @@
     {
       "name": "background_downloads",
       "value": "Background downloads"
+    },
+    {
+      "name": "ugoira_export_format",
+      "value": "Animation export format"
+    },
+    {
+      "name": "ugoira_memory_limit",
+      "value": "This animation exceeds the GIF memory limit. Choose ZIP to save its original frames."
+    },
+    {
+      "name": "cloud_mute_import",
+      "value": "Import cloud mutes locally"
+    },
+    {
+      "name": "cloud_mute_title",
+      "value": "Pixiv cloud mutes"
+    },
+    {
+      "name": "ech_doh_url",
+      "value": "DoH URL"
+    },
+    {
+      "name": "proxy_host",
+      "value": "Proxy Address"
+    },
+    {
+      "name": "proxy_port",
+      "value": "Proxy Port"
+    },
+    {
+      "name": "use_none",
+      "value": "Direct connection"
+    },
+    {
+      "name": "use_system_proxy",
+      "value": "System proxy"
     }
   ]
 }

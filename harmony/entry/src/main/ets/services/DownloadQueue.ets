@@ -3,12 +3,13 @@ import { image } from '@kit.ImageKit';
 import { common } from '@kit.AbilityKit';
 import { fileIo, fileUri, picker } from '@kit.CoreFileKit';
 import { preferences } from '@kit.ArkData';
-import { Artwork } from '../model/Models';
+import { UgoiraFile } from './UgoiraFile';
+import { Artwork, UgoiraMetadata } from '../model/Models';
 import { BackgroundTransfer } from './BackgroundTransfer';
 import { OriginalFile } from './OriginalFile';
 import { SettingsStore } from './SettingsStore';
 
-export interface OriginalPage { index: number; url: string; fileName: string; userId: string; expectedWidth?: number; expectedHeight?: number; }
+export interface OriginalPage { index: number; url: string; fileName: string; userId: string; expectedWidth?: number; expectedHeight?: number; animation?: UgoiraMetadata; archive?: boolean; }
 export interface DownloadTask {
   key: string; artworkId: string; title: string; page: OriginalPage; destination: string;
   status: string; progress: number; bytes: number; attempt: number; error: string; width?: number; height?: number;
@@ -48,13 +49,13 @@ export class DownloadQueue {
       pending.reduce((value: number, task: DownloadTask) => value + task.progress, 0) / pending.length);
     this.listeners.forEach((listener: () => void) => listener());
   }
-  async enqueue(artwork: Artwork, indices: number[]): Promise<number> {
+  async enqueue(artwork: Artwork, indices: number[], animation?: UgoiraMetadata): Promise<number> {
     if (!this.context || this.preparing) throw new Error('DOWNLOAD_BUSY');
     this.preparing = true;
     try {
       const settings = SettingsStore.shared;
       const pages = JSON.parse(core.dispatch('downloadPages', JSON.stringify({ artwork: artwork, indices: indices,
-        format: settings.text('fileNameFormat', '{illust_id}_p{index}') }))) as OriginalPage[];
+        format: settings.text('fileNameFormat', '{illust_id}_p{index}'), animation: animation, ugoiraFormat: settings.text('ugoiraFormat', 'gif') }))) as OriginalPage[];
       let targets: string[] = [];
       let directory = '';
       if (settings.bool('saveAskEveryTime')) {
@@ -125,12 +126,16 @@ export class DownloadQueue {
         if (!active()) return; task.bytes = received; task.progress = total > 0 ? received / total : 0; this.changed(false);
       });
       if (!active()) return;
+      if (task.page.animation) path = await UgoiraFile.gif(path, task.page.animation, active);
+      if (!active()) return;
+      if (!task.page.archive) {
       const source = image.createImageSource(path);
       try {
         const info = await source.getImageInfo();
         if ((task.page.expectedWidth ?? 0) > info.size.width || (task.page.expectedHeight ?? 0) > info.size.height) throw new Error('ORIGINAL_RESOLUTION_MISMATCH');
         task.width = info.size.width; task.height = info.size.height;
       } finally { source.release(); }
+      }
       if (!active()) return;
       if (task.destination.startsWith('file://')) {
         const target = await fileIo.open(task.destination, fileIo.OpenMode.READ_WRITE | fileIo.OpenMode.TRUNC);
@@ -147,8 +152,8 @@ export class DownloadQueue {
         return;
       }
       task.status = 'success'; task.progress = 1; task.bytes = (await fileIo.stat(path)).size; this.changed();
-    } catch (_) {
-      if (active()) { task.status = 'failed'; task.error = 'DOWNLOAD_FAILED'; this.changed(); }
+    } catch (error) {
+      if (active()) { task.status = 'failed'; task.error = (error as Error).message === 'UGOIRA_MEMORY_LIMIT' ? 'UGOIRA_MEMORY_LIMIT' : 'DOWNLOAD_FAILED'; this.changed(); }
     } finally {
       OriginalFile.remove(path); OriginalFile.remove(partial);
       if (this.running.get(task.key) === transfer) this.running.delete(task.key);

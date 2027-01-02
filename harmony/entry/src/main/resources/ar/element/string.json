@@ -1055,6 +1055,42 @@
     {
       "name": "background_downloads",
       "value": "التنزيلات في الخلفية"
+    },
+    {
+      "name": "ugoira_export_format",
+      "value": "صيغة حفظ الرسوم المتحركة"
+    },
+    {
+      "name": "ugoira_memory_limit",
+      "value": "تتجاوز الحركة حد ذاكرة GIF. اختر ZIP لحفظ الإطارات الأصلية."
+    },
+    {
+      "name": "cloud_mute_import",
+      "value": "استيراد عمليات الحظر السحابية محليًا"
+    },
+    {
+      "name": "cloud_mute_title",
+      "value": "عمليات الحظر السحابية في Pixiv"
+    },
+    {
+      "name": "ech_doh_url",
+      "value": "عنوان DoH"
+    },
+    {
+      "name": "proxy_host",
+      "value": "عنوان الوكيل"
+    },
+    {
+      "name": "proxy_port",
+      "value": "منفذ الوكيل"
+    },
+    {
+      "name": "use_none",
+      "value": "اتصال مباشر"
+    },
+    {
+      "name": "use_system_proxy",
+      "value": "وكيل النظام"
     }
   ]
 }

@@ -28,7 +28,7 @@ export struct SettingsPage {
   private choose(item: SettingItem, value: string): void {
     if (item.key !== 'aiProvider' || this.values[item.key] === value) { this.change(item, value); return; }
     const label = item.options?.find((option: SettingOption) => option.value === value)?.label ?? value;
-    this.getUIContext().showAlertDialog({ title: item.title, message: $r('app.string.ai_provider_change_message', label),
+    this.getUIContext().showAlertDialog({ title: item.title, message: $r('app.string.ai_provider_change_message', this.label(label)),
       primaryButton: { value: $r('app.string.cancel'), action: () => {} },
       secondaryButton: { value: $r('app.string.confirm'), action: () => { this.provider(value); } } });
   }
@@ -161,6 +161,7 @@ export struct SettingsPage {
             ListItem() { this.action($r('app.string.history_setting'), 'history') }
             ListItem() { this.action($r('app.string.clear_local_history'), 'clearHistory') }
           } else if (this.section === 'block') {
+            ListItem() { this.action($r('app.string.cloud_mute_title'), 'cloudMutes') }
             ListItem() { this.action($r('app.string.block_user'), 'blockedUsers') }
             ListItem() { this.action($r('app.string.block_tags'), 'blockedTags') }
             ListItem() { this.action($r('app.string.block_illust'), 'blockedArtworks') }

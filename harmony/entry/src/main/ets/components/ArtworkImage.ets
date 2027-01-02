@@ -46,7 +46,7 @@ export struct ArtworkImage {
       const result = await req.request(this.src.replace('https://i.pximg.net/', 'https://' + SettingsStore.shared.text('imageHost', 'i.pximg.net') + '/'), {
         method: http.RequestMethod.GET, header: { 'Referer': 'https://www.pixiv.net/' },
         expectDataType: http.HttpDataType.ARRAY_BUFFER, maxLimit: 20 * 1024 * 1024,
-        usingProxy: SettingsStore.shared.bool('systemProxy', true), connectTimeout: 15000, readTimeout: 30000, maxRedirects: 0
+        usingProxy: SettingsStore.shared.proxy(), dnsOverHttps: SettingsStore.shared.text('dnsOverHttps') || undefined, connectTimeout: 15000, readTimeout: 30000, maxRedirects: 0
       });
       if (seq !== this.sequence) return;
       if (result.responseCode !== 200) { this.failed = true; return; }

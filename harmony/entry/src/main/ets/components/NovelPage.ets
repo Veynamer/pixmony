@@ -1,6 +1,7 @@
 import { HdsNavDestination } from '@kit.UIDesignKit';
 import { LengthMetrics, window } from '@kit.ArkUI';
 import { Novel } from '../model/Models';
+import { batteryInfo } from '@kit.BasicServicesKit';
 import { common } from '@kit.AbilityKit';
 import { SettingsStore } from '../services/SettingsStore';
 import { AiClient } from '../services/AiClient';
@@ -14,7 +15,13 @@ export struct NovelPage {
   @State private failed: boolean = false;
   @State private busy: boolean = false;
   private generation: number = 0;
+  private visible: boolean = false;
   private screenGeneration: number = 0;
+  @State private readingProgress: number = 0;
+  @State private clock: string = new Date().toLocaleTimeString();
+  private clockTimer: number = -1;
+  private viewportHeight: number = 1;
+  private contentHeight: number = 1;
   @State private translated: string = '';
   @State private translating: boolean = false;
   private scroller: Scroller = new Scroller();
@@ -37,11 +44,11 @@ export struct NovelPage {
     try {
       const text = await AiClient.shared.translate(Client.shared.userId(), 'novel:' + this.novel.id, this.novel.title, this.text);
       if (seq === this.generation) { this.translated = text; if (SettingsStore.shared.bool('translationStickToBottom')) this.scroller.scrollEdge(Edge.Bottom); }
-    } catch (_) { if (seq === this.generation) this.getUIContext().getPromptAction().showToast({ message: $r('app.string.request_failed') }); }
+    } catch (_) { if (seq === this.generation && this.visible) this.getUIContext().getPromptAction().showToast({ message: $r('app.string.request_failed') }); }
     finally { if (seq === this.generation) this.translating = false; }
   }
-  aboutToAppear(): void { this.load(); }
-  aboutToDisappear(): void { ++this.generation; this.screen(false); }
+  aboutToAppear(): void { this.load(); this.clockTimer = setInterval(() => { this.clock = new Date().toLocaleTimeString(); }, 60000); }
+  aboutToDisappear(): void { ++this.generation; this.screen(false); if (this.clockTimer !== -1) clearInterval(this.clockTimer); }
   private async load(): Promise<void> {
     const generation = ++this.generation;
     this.busy = true; this.failed = false;
@@ -53,10 +60,18 @@ export struct NovelPage {
   }
   build() {
     HdsNavDestination() {
+      Column() {
+      if (SettingsStore.shared.bool('readerImmersiveStatusBar')) {
+        Row({ space: 8 }) {
+          Text(this.novel.title).fontColor(this.ink()).layoutWeight(1).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+          Text(this.clock).fontSize(12).fontColor(this.ink())
+          Text(batteryInfo.batterySOC.toString() + '%').fontSize(12).fontColor(this.ink())
+        }.width('100%').padding(12)
+      }
       Scroll(this.scroller) {
         Column({ space: 16 }) {
-          Text(this.novel.title).fontSize($r('sys.float.ohos_id_text_size_headline6')).fontWeight(FontWeight.Medium)
-          Text(this.novel.author).fontColor($r('sys.color.ohos_id_color_text_secondary'))
+          Text(this.novel.title).fontColor(this.ink()).fontSize($r('sys.float.ohos_id_text_size_headline6')).fontWeight(FontWeight.Medium)
+          Text(this.novel.author).fontColor(this.ink()).opacity(0.6)
           if (this.busy) { LoadingProgress().width(40).height(40) }
           else if (this.failed) {
             Text($r('app.string.request_failed'))
@@ -77,8 +92,13 @@ export struct NovelPage {
             }, (_paragraph: string, index: number) => index.toString())
           }
         }.width('100%').padding(24).alignItems(HorizontalAlign.Start)
+          .onAreaChange((_old: Area, area: Area) => { this.contentHeight = Number(area.height); })
+      }.width('100%').layoutWeight(1).backgroundColor(this.paper())
+        .onAreaChange((_old: Area, area: Area) => { this.viewportHeight = Number(area.height); })
+        .onScroll(() => { this.readingProgress = Math.max(0, Math.min(100, this.scroller.currentOffset().yOffset / Math.max(1, this.contentHeight - this.viewportHeight) * 100)); })
+      if (SettingsStore.shared.bool('readerImmersiveStatusBar')) { Text(Math.round(this.readingProgress).toString() + '%').fontSize(12).padding(8).fontColor(this.ink()) }
       }.width('100%').height('100%').backgroundColor(this.paper())
     }.titleBar(glassTitle(this.novel.title)).hideTitleBar(SettingsStore.shared.bool('readerImmersiveStatusBar'))
-      .onShown(() => { this.screen(true); }).onHidden(() => { this.screen(false); })
+      .onShown(() => { this.visible = true; this.screen(true); }).onHidden(() => { this.visible = false; this.screen(false); })
   }
 }

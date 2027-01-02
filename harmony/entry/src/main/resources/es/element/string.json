@@ -1055,6 +1055,42 @@
     {
       "name": "background_downloads",
       "value": "Descargas en segundo plano"
+    },
+    {
+      "name": "ugoira_export_format",
+      "value": "Formato de animación"
+    },
+    {
+      "name": "ugoira_memory_limit",
+      "value": "La animación supera el límite de memoria GIF. Elige ZIP para guardar los fotogramas originales."
+    },
+    {
+      "name": "cloud_mute_import",
+      "value": "Importar bloqueos de la nube al dispositivo"
+    },
+    {
+      "name": "cloud_mute_title",
+      "value": "Bloqueos de Pixiv en la nube"
+    },
+    {
+      "name": "ech_doh_url",
+      "value": "Dirección DoH"
+    },
+    {
+      "name": "proxy_host",
+      "value": "Dirección del proxy"
+    },
+    {
+      "name": "proxy_port",
+      "value": "Puerto del proxy"
+    },
+    {
+      "name": "use_none",
+      "value": "Conexión directa"
+    },
+    {
+      "name": "use_system_proxy",
+      "value": "Proxy del sistema"
     }
   ]
 }

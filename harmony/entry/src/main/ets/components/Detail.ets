@@ -32,6 +32,7 @@ export struct Detail {
   @State private downloadSheet: boolean = false;
   private sequence: number = 0;
   private lifetime: number = 0;
+  private visible: boolean = false;
 
   aboutToAppear(): void { ++this.lifetime; this.saving = false; this.artwork = this.item; this.load(); this.showControls(); }
   aboutToDisappear(): void { ++this.lifetime; ++this.sequence; this.clearTimer(); }
@@ -57,11 +58,13 @@ export struct Detail {
       const artwork = page.items[0];
       if (seq !== this.lifetime || !artwork || artwork.id !== this.item.id) return;
       this.artwork = artwork;
-      const count = await DownloadQueue.shared.enqueue(artwork, indices);
-      if (seq === this.lifetime) this.getUIContext().getPromptAction().showToast({
+      const animation = artwork.type === 'ugoira' ? await Client.shared.ugoira(artwork.id) : undefined;
+      if (seq !== this.lifetime || !this.visible) return;
+      const count = await DownloadQueue.shared.enqueue(artwork, indices, animation);
+      if (seq === this.lifetime && this.visible) this.getUIContext().getPromptAction().showToast({
         message: count > 0 ? $r('app.string.download_add_to_queue') : $r('app.string.download_no_new_tasks') });
     } catch (_) {
-      if (seq === this.lifetime) this.getUIContext().getPromptAction().showToast({ message: $r('app.string.save_failed') });
+      if (seq === this.lifetime && this.visible) this.getUIContext().getPromptAction().showToast({ message: $r('app.string.save_failed') });
     } finally { if (seq === this.lifetime) this.saving = false; }
   }
   @Builder
@@ -209,5 +212,6 @@ export struct Detail {
         .bindContentCover($$this.fullscreen, this.viewer)
         .bindSheet($$this.downloadSheet, this.downloadPicker, { height: SheetSize.LARGE, showClose: true })
     }.titleBar(glassTitle(this.item.title)).hideTitleBar(true)
+      .onShown(() => { this.visible = true; }).onHidden(() => { this.visible = false; this.downloadSheet = false; })
   }
 }

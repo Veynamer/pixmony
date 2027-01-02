@@ -67,3 +67,9 @@ export interface RequestArgs {
   bookmarkMin?: number; bookmarkMax?: number;
   restrict?: string; language?: string; topicId?: number; description?: string;
 }
+
+export interface UgoiraFrame { file: string; delay: number; }
+export interface UgoiraMetadata { url: string; frames: UgoiraFrame[]; }
+
+export interface CloudMuteEntry { id: string; name: string; kind: string; }
+export interface CloudMuteList { items: CloudMuteEntry[]; limit: number; count: number; }

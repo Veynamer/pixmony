@@ -13,7 +13,7 @@ async function fixture(t) {
   const handles = new Set();
   let writeError = false;
   const platform = {
-    SettingsStore: { shared: { text: (_key, fallback) => fallback, bool: (_key, fallback) => fallback } },
+    SettingsStore: { shared: { text: (_key, fallback) => fallback, proxy: () => true, bool: (_key, fallback) => fallback } },
     fileIo: {
       OpenMode: { CREATE: fs.constants.O_CREAT, READ_WRITE: fs.constants.O_RDWR, TRUNC: fs.constants.O_TRUNC },
       openSync: (path, flags) => {

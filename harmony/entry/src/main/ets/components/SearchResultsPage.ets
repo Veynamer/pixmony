@@ -32,16 +32,20 @@ export struct SearchResultsPage {
     this.selected = index; this.swiper.changeIndex(index, true);
   }
   private async show(): Promise<void> {
-    this.active = true;
     const generation = ++this.generation;
     try {
       const owner = await Client.shared.searchOwner();
       if (generation !== this.generation) return;
       const context = this.getUIContext().getHostContext();
+      if (context) {
+        const stored = SearchStore.open(context).loadFilter(owner, this.route.kind, SettingsStore.shared.text('searchDefaultsRevision'));
+        if (stored && this.route.kind !== 'user') this.filter = stored;
+      }
       if (context) await SearchStore.open(context).remember(owner, this.route.word, this.route.kind, this.route.byId);
     } catch (_) {
       if (generation === this.generation) this.getUIContext().getPromptAction().showToast({ message: $r('app.string.search_save_failed') });
     }
+    if (generation !== this.generation) return; this.active = true;
     try {
       const premium = await Client.shared.searchPremium();
       if (generation === this.generation) this.premium = premium;
@@ -53,9 +57,17 @@ export struct SearchResultsPage {
   }
   private hide(): void { this.active = false; ++this.generation; this.showSheet = false; }
   private openSheet(section: string): void { this.sheet = section; this.showSheet = true; }
+  private applyFilter(filter: SearchFilter): void {
+    this.filter = filter;
+    const context = this.getUIContext().getHostContext(); const owner = Client.shared.userId();
+    if (context && owner && this.route.kind !== 'user') SearchStore.open(context).saveFilter(owner, this.route.kind, filter,
+      SettingsStore.shared.text('searchDefaultsRevision')).catch(() => {
+        this.getUIContext().getPromptAction().showToast({ message: $r('app.string.search_save_failed') });
+      });
+  }
   private latest(): void {
     const filter = JSON.parse(JSON.stringify(this.filter)) as SearchFilter;
-    filter.sort = 'date_desc'; this.filter = filter;
+    filter.sort = 'date_desc'; this.applyFilter(filter);
   }
   private header(): HdsNavigationTitleBarOptions {
     const options = glassTitle('');
@@ -97,7 +109,7 @@ export struct SearchResultsPage {
   @Builder
   filters() {
     SearchFilterSheet({ filter: this.filter, section: this.sheet, novel: this.route.kind === 'novel', premium: this.premium,
-      onApply: (filter: SearchFilter) => { this.showSheet = false; this.filter = filter; } })
+      onApply: (filter: SearchFilter) => { this.showSheet = false; this.applyFilter(filter); } })
   }
   build() {
     HdsNavDestination() {

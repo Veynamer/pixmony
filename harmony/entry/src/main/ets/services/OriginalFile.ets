@@ -63,7 +63,7 @@ export class OriginalFile {
         req.on('dataEnd', () => { ended = true; finish(); });
         req.requestInStream(url.replace('https://i.pximg.net/', 'https://' + SettingsStore.shared.text('imageHost', 'i.pximg.net') + '/'), {
           method: http.RequestMethod.GET, header: { 'Referer': 'https://www.pixiv.net/', 'Accept-Encoding': 'identity' },
-          connectTimeout: 15000, readTimeout: 60000, maxRedirects: 0, usingCache: false, usingProxy: SettingsStore.shared.bool('systemProxy', true)
+          connectTimeout: 15000, readTimeout: 60000, maxRedirects: 0, usingCache: false, usingProxy: SettingsStore.shared.proxy(), dnsOverHttps: SettingsStore.shared.text('dnsOverHttps') || undefined
         }).then((status: number) => {
           code = status;
           if (status !== 200) fail(new Error('IMAGE_HTTP_ERROR')); else finish();

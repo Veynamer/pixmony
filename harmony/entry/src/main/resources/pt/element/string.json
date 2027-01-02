@@ -1055,6 +1055,42 @@
     {
       "name": "background_downloads",
       "value": "Downloads em segundo plano"
+    },
+    {
+      "name": "ugoira_export_format",
+      "value": "Formato de animação"
+    },
+    {
+      "name": "ugoira_memory_limit",
+      "value": "A animação excede o limite de memória GIF. Escolha ZIP para salvar os quadros originais."
+    },
+    {
+      "name": "cloud_mute_import",
+      "value": "Importar bloqueios da nuvem para o dispositivo"
+    },
+    {
+      "name": "cloud_mute_title",
+      "value": "Bloqueios do Pixiv na nuvem"
+    },
+    {
+      "name": "ech_doh_url",
+      "value": "Endereço DoH"
+    },
+    {
+      "name": "proxy_host",
+      "value": "Endereço do proxy"
+    },
+    {
+      "name": "proxy_port",
+      "value": "Porta do proxy"
+    },
+    {
+      "name": "use_none",
+      "value": "Conexão direta"
+    },
+    {
+      "name": "use_system_proxy",
+      "value": "Proxy do sistema"
     }
   ]
 }

@@ -1055,6 +1055,42 @@
     {
       "name": "background_downloads",
       "value": "后台下载"
+    },
+    {
+      "name": "ugoira_export_format",
+      "value": "动图保存格式"
+    },
+    {
+      "name": "ugoira_memory_limit",
+      "value": "此动图超出 GIF 编码内存限制，请选择 ZIP 保存原始帧。"
+    },
+    {
+      "name": "cloud_mute_import",
+      "value": "将云端屏蔽导入本地"
+    },
+    {
+      "name": "cloud_mute_title",
+      "value": "Pixiv 云端屏蔽"
+    },
+    {
+      "name": "ech_doh_url",
+      "value": "DoH 地址"
+    },
+    {
+      "name": "proxy_host",
+      "value": "代理地址"
+    },
+    {
+      "name": "proxy_port",
+      "value": "代理端口"
+    },
+    {
+      "name": "use_none",
+      "value": "直连"
+    },
+    {
+      "name": "use_system_proxy",
+      "value": "系统代理"
     }
   ]
 }

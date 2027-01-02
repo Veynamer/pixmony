@@ -29,6 +29,7 @@ const TAB_TRANSITION_MS: number = 260;
 @Entry
 @Component
 struct Index {
+  @StorageLink('downloadIntent') @Watch('openDownloadIntent') private downloadIntent: number = 0;
   @State private paths: NavPathStack = new NavPathStack();
   private illustrations: Scroller = new Scroller();
   private manga: Scroller = new Scroller();
@@ -44,7 +45,11 @@ struct Index {
   @State private sectionsBottom: number = 0;
   @State private contentTop: number = 0;
   private settingsChanged: () => void = () => { ++this.epoch; };
-  aboutToAppear(): void { SettingsStore.shared.onChange(this.settingsChanged); }
+  aboutToAppear(): void { SettingsStore.shared.onChange(this.settingsChanged); this.openDownloadIntent(); }
+  private openDownloadIntent(): void {
+    if (!this.downloadIntent) return; this.downloadIntent = 0;
+    this.paths.pushPath({ name: 'settingsData', param: 'downloads' });
+  }
   aboutToDisappear(): void { SettingsStore.shared.offChange(this.settingsChanged); }
   private open(item: Artwork): void { this.paths.pushPath({ name: 'artwork', param: item }); }
   private search(word: string): void {

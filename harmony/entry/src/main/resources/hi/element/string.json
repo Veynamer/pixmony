@@ -1055,6 +1055,42 @@
     {
       "name": "background_downloads",
       "value": "पृष्ठभूमि डाउनलोड"
+    },
+    {
+      "name": "ugoira_export_format",
+      "value": "एनिमेशन सहेजने का प्रारूप"
+    },
+    {
+      "name": "ugoira_memory_limit",
+      "value": "यह एनिमेशन GIF स्मृति सीमा से बड़ा है। मूल फ़्रेम सहेजने के लिए ZIP चुनें।"
+    },
+    {
+      "name": "cloud_mute_import",
+      "value": "क्लाउड ब्लॉक स्थानीय रूप से आयात करें"
+    },
+    {
+      "name": "cloud_mute_title",
+      "value": "Pixiv क्लाउड ब्लॉक"
+    },
+    {
+      "name": "ech_doh_url",
+      "value": "DoH पता"
+    },
+    {
+      "name": "proxy_host",
+      "value": "प्रॉक्सी पता"
+    },
+    {
+      "name": "proxy_port",
+      "value": "प्रॉक्सी पोर्ट"
+    },
+    {
+      "name": "use_none",
+      "value": "सीधा कनेक्शन"
+    },
+    {
+      "name": "use_system_proxy",
+      "value": "सिस्टम प्रॉक्सी"
     }
   ]
 }

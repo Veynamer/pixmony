@@ -22,6 +22,8 @@ napi_value Dispatch(napi_env env, napi_callback_info info) {
         const auto input = pixmony::Json::parse(Read(env, args[1]));
         auto result = op == "parseCallback" ? pixmony::ParseCallback(input.at("uri").get<std::string>()) :
             op == "decodeFeed" ? pixmony::DecodeFeed(input) :
+            op == "decodeCloudMutes" ? pixmony::DecodeCloudMutes(input) :
+            op == "decodeUgoira" ? pixmony::DecodeUgoira(input) :
             op == "downloadPages" ? pixmony::DownloadPages(input) :
             op == "decodeProfile" ? pixmony::DecodeProfile(input) :
             op == "decodeWebProfile" ? pixmony::DecodeWebProfile(input) :

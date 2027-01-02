@@ -1055,6 +1055,42 @@
     {
       "name": "background_downloads",
       "value": "バックグラウンドでダウンロード"
+    },
+    {
+      "name": "ugoira_export_format",
+      "value": "アニメーションの保存形式"
+    },
+    {
+      "name": "ugoira_memory_limit",
+      "value": "GIF のメモリ上限を超えています。ZIP を選択して元のフレームを保存してください。"
+    },
+    {
+      "name": "cloud_mute_import",
+      "value": "クラウドミュートをローカルにインポート"
+    },
+    {
+      "name": "cloud_mute_title",
+      "value": "Pixiv クラウドミュート"
+    },
+    {
+      "name": "ech_doh_url",
+      "value": "DoHアドレス"
+    },
+    {
+      "name": "proxy_host",
+      "value": "プロキシのホスト名"
+    },
+    {
+      "name": "proxy_port",
+      "value": "プロキシのポート"
+    },
+    {
+      "name": "use_none",
+      "value": "直接接続"
+    },
+    {
+      "name": "use_system_proxy",
+      "value": "システムのプロキシ"
     }
   ]
 }

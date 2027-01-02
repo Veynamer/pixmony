@@ -1055,6 +1055,42 @@
     {
       "name": "background_downloads",
       "value": "背景下載"
+    },
+    {
+      "name": "ugoira_export_format",
+      "value": "動圖儲存格式"
+    },
+    {
+      "name": "ugoira_memory_limit",
+      "value": "此動圖超出 GIF 編碼記憶體限制，請選擇 ZIP 儲存原始影格。"
+    },
+    {
+      "name": "cloud_mute_import",
+      "value": "將雲端屏蔽匯入本機"
+    },
+    {
+      "name": "cloud_mute_title",
+      "value": "Pixiv 雲端屏蔽"
+    },
+    {
+      "name": "ech_doh_url",
+      "value": "DoH 位址"
+    },
+    {
+      "name": "proxy_host",
+      "value": "代理位址"
+    },
+    {
+      "name": "proxy_port",
+      "value": "代理連接埠"
+    },
+    {
+      "name": "use_none",
+      "value": "直接連線"
+    },
+    {
+      "name": "use_system_proxy",
+      "value": "系統代理"
     }
   ]
 }

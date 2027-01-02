@@ -1,7 +1,7 @@
 import { HdsNavDestination } from '@kit.UIDesignKit';
 import { common } from '@kit.AbilityKit';
 import { fileIo } from '@kit.CoreFileKit';
-import { Artwork, Novel } from '../model/Models';
+import { Artwork, Novel, CloudMuteEntry } from '../model/Models';
 import { DownloadQueue, DownloadTask } from '../services/DownloadQueue';
 import { HistoryStore, HistoryEntry } from '../services/HistoryStore';
 import { AccountStore, SavedAccount } from '../services/AccountStore';
@@ -22,21 +22,47 @@ export struct SettingsDataPage {
   @State private history: HistoryEntry[] = [];
   @State private accounts: SavedAccount[] = [];
   @State private translations: TranslationEntry[] = [];
+  @State private cloud: CloudMuteEntry[] = [];
+  @State private cloudCount: number = 0;
+  @State private cloudLimit: number = 0;
+  @State private cloudKind: string = 'tags';
+  private generation: number = 0;
   @State private values: string[] = [];
   @State private input: string = '';
   @State private busy: boolean = false;
   @State private failed: boolean = false;
   @State private diagnostic: string = '';
   private changed: () => void = () => { this.downloads = DownloadQueue.shared.list(); };
-  aboutToAppear(): void { DownloadQueue.shared.onChange(this.changed); this.load(); }
-  aboutToDisappear(): void { DownloadQueue.shared.offChange(this.changed); }
+  aboutToAppear(): void { DownloadQueue.shared.onChange(this.changed); }
+  aboutToDisappear(): void { ++this.generation; DownloadQueue.shared.offChange(this.changed); }
   private kind(): string { return this.mode === 'blockedUsers' ? 'users' : this.mode === 'blockedTags' ? 'tags' : this.mode === 'blockedNovels' ? 'novels' : 'artworks'; }
   private load(): void {
     this.downloads = DownloadQueue.shared.list(); this.accounts = AccountStore.shared.list();
     this.history = HistoryStore.shared.list(Client.shared.userId()); this.translations = AiClient.shared.list(Client.shared.userId());
     if (this.mode.startsWith('blocked')) this.values = Client.shared.blockedEntries(this.kind());
+    if (this.mode === 'cloudMutes') this.loadCloud();
     if (this.mode === 'aiModels') this.models();
     if (this.mode === 'networkDiagnostic') this.diagnose();
+  }
+  private async loadCloud(): Promise<void> {
+    this.busy = true; this.failed = false; const generation = ++this.generation;
+    try {
+      const data = await Client.shared.cloudMutes();
+      if (generation === this.generation) { this.cloud = data.items; this.cloudCount = data.count; this.cloudLimit = data.limit; }
+    } catch (_) { if (generation === this.generation) this.failed = true; }
+    finally { if (generation === this.generation) this.busy = false; }
+  }
+  private async changeCloud(kind: string, value: string, blocked: boolean): Promise<void> {
+    if (this.busy || !value.trim()) return;
+    this.busy = true; this.failed = false;
+    try {
+      await Client.shared.editCloudMute(kind, value.trim(), blocked); this.input = ''; this.cloud = []; await this.loadCloud(); this.onChanged();
+    } catch (_) { this.failed = true; } finally { this.busy = false; }
+  }
+  private async importCloud(): Promise<void> {
+    if (this.busy) return; this.busy = true; this.failed = false;
+    try { for (const entry of this.cloud) await Client.shared.setBlocked(entry.kind, entry.id, true); this.onChanged(); }
+    catch (_) { this.failed = true; } finally { this.busy = false; }
   }
   private async models(): Promise<void> {
     this.busy = true; this.failed = false;
@@ -69,6 +95,7 @@ export struct SettingsDataPage {
     return $r('app.string.download_status_failed');
   }
   private title(): ResourceStr {
+    if (this.mode === 'cloudMutes') return $r('app.string.cloud_mute_title');
     if (this.mode === 'downloads') return $r('app.string.downloads_title');
     if (this.mode === 'history') return $r('app.string.history_setting');
     if (this.mode === 'accounts') return $r('app.string.switch_account');
@@ -90,6 +117,7 @@ export struct SettingsDataPage {
               Column({ space: 8 }) {
                 Text(task.title + ' · ' + (task.page.index + 1).toString()).fontWeight(FontWeight.Medium).width('100%')
                 Text(task.page.fileName).fontSize(12).width('100%').copyOption(CopyOptions.InApp)
+                if (task.error === 'UGOIRA_MEMORY_LIMIT') { Text($r('app.string.ugoira_memory_limit')).fontSize(12) }
                 if (task.width && task.height) { Text(task.width.toString() + ' × ' + task.height.toString()).fontSize(12) }
                 Row() {
                   Text(this.status(task.status)).layoutWeight(1)
@@ -105,6 +133,28 @@ export struct SettingsDataPage {
             }
           }, (task: DownloadTask) => task.key)
           if (!this.downloads.length) { ListItem() { Text($r('app.string.empty')).padding(24) } }
+        } else if (this.mode === 'cloudMutes') {
+          ListItem() {
+            Column({ space: 12 }) {
+              Text(this.cloudCount.toString() + ' / ' + this.cloudLimit.toString())
+              Select([{ value: $r('app.string.block_tags') }, { value: $r('app.string.block_user') }]).selected(this.cloudKind === 'tags' ? 0 : 1)
+                .value(this.cloudKind === 'tags' ? $r('app.string.block_tags') : $r('app.string.block_user'))
+                .onSelect((index: number) => { this.cloudKind = index === 0 ? 'tags' : 'users'; })
+              TextInput({ text: this.input }).onChange((value: string) => { this.input = value; }).width('100%')
+              Button($r('app.string.add')).enabled(!this.busy && this.cloudCount < this.cloudLimit)
+                .onClick(() => this.changeCloud(this.cloudKind, this.input, true))
+              Button($r('app.string.cloud_mute_import')).enabled(!this.busy).onClick(() => this.importCloud())
+              Button($r('app.string.retry')).enabled(!this.busy).onClick(() => this.loadCloud())
+            }.padding(16).width('100%')
+          }
+          ForEach(this.cloud, (entry: CloudMuteEntry) => {
+            ListItem() {
+              Row({ space: 12 }) {
+                Text(entry.name + (entry.kind === 'users' ? ' · ' + entry.id : '')).layoutWeight(1)
+                Button($r('app.string.remove')).enabled(!this.busy).onClick(() => this.changeCloud(entry.kind, entry.id, false))
+              }.padding(16).width('100%')
+            }
+          }, (entry: CloudMuteEntry) => entry.kind + ':' + entry.id)
         } else if (this.mode === 'history') {
           ForEach(this.history, (entry: HistoryEntry) => {
             ListItem() {
@@ -169,7 +219,7 @@ export struct SettingsDataPage {
         if (this.busy) { ListItem() { LoadingProgress().width(32).height(32) } }
         if (this.failed) { ListItem() { Text($r('app.string.request_failed')).padding(16) } }
       }.width('100%').height('100%').padding({ left: 16, right: 16 }).contentStartOffset(16).contentEndOffset(32).clip(false)
-    }.titleBar(glassTitle(this.title()))
+    }.titleBar(glassTitle(this.title())).onShown(() => this.load()).onHidden(() => { ++this.generation; this.busy = false; })
   }
   private async cloudHistory(): Promise<void> {
     this.busy = true; this.failed = false;

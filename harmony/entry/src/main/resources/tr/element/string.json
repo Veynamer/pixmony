@@ -1055,6 +1055,42 @@
     {
       "name": "background_downloads",
       "value": "Arka planda indirme"
+    },
+    {
+      "name": "ugoira_export_format",
+      "value": "Animasyon kayıt biçimi"
+    },
+    {
+      "name": "ugoira_memory_limit",
+      "value": "Bu animasyon GIF bellek sınırını aşıyor. Özgün kareleri kaydetmek için ZIP seçin."
+    },
+    {
+      "name": "cloud_mute_import",
+      "value": "Bulut engellemelerini yerele aktar"
+    },
+    {
+      "name": "cloud_mute_title",
+      "value": "Pixiv bulut engellemeleri"
+    },
+    {
+      "name": "ech_doh_url",
+      "value": "DoH adresi"
+    },
+    {
+      "name": "proxy_host",
+      "value": "Proxy Adresi"
+    },
+    {
+      "name": "proxy_port",
+      "value": "Proxy Portu"
+    },
+    {
+      "name": "use_none",
+      "value": "Doğrudan bağlantı"
+    },
+    {
+      "name": "use_system_proxy",
+      "value": "Sistem proxy’si"
     }
   ]
 }

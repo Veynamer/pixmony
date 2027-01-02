@@ -3,7 +3,7 @@ import { http } from '@kit.NetworkKit';
 import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 import { util } from '@kit.ArkTS';
 import { common } from '@kit.AbilityKit';
-import { Artwork, FeedPage, UserProfile, Session, RequestArgs, RequestPlan, TrendingTag, SearchHit, SearchSuggestion, Novel, ReportTopic } from '../model/Models';
+import { Artwork, FeedPage, UserProfile, Session, RequestArgs, RequestPlan, TrendingTag, SearchHit, SearchSuggestion, Novel, ReportTopic, UgoiraMetadata, CloudMuteList } from '../model/Models';
 import { SettingsStore } from './SettingsStore';
 import { AccountStore } from './AccountStore';
 import { HistoryStore } from './HistoryStore';
@@ -60,7 +60,7 @@ export class Client {
       const response = await req.request(url, {
         method: plan.method === 'POST' ? http.RequestMethod.POST : http.RequestMethod.GET,
         header: headers, extraData: plan.body, expectDataType: http.HttpDataType.STRING,
-        usingCache: false, usingProxy: SettingsStore.shared.bool('systemProxy', true), connectTimeout: 15000, readTimeout: 30000,
+        usingCache: false, usingProxy: SettingsStore.shared.proxy(), dnsOverHttps: SettingsStore.shared.text('dnsOverHttps') || undefined, connectTimeout: 15000, readTimeout: 30000,
         maxLimit: 8 * 1024 * 1024, maxRedirects: 0
       });
       if (response.responseCode === 401) throw new Error('SESSION_EXPIRED');
@@ -211,6 +211,12 @@ export class Client {
     const raw = await this.send(this.plan('webProfile', { userId: profile.id, language: language }), '');
     return JSON.parse(core.dispatch('decodeWebProfile', JSON.stringify({ profile: profile, response: JSON.parse(raw) }))) as UserProfile;
   }
+  async cloudMutes(): Promise<CloudMuteList> { return JSON.parse(core.dispatch('decodeCloudMutes', await this.call('cloudMutes', {}))) as CloudMuteList; }
+  async editCloudMute(kind: string, value: string, blocked: boolean): Promise<void> {
+    const operation = (kind === 'users' ? 'muteUser' : 'muteTag') + (blocked ? 'Add' : 'Delete');
+    await this.call(operation, kind === 'users' ? { userId: value } : { word: value });
+  }
+  async ugoira(id: string): Promise<UgoiraMetadata> { return JSON.parse(core.dispatch('decodeUgoira', await this.call('ugoira', { id: id }))) as UgoiraMetadata; }
   async reportTopics(): Promise<ReportTopic[]> {
     return JSON.parse(core.dispatch('decodeReportTopics', await this.call('reportTopics', {}))) as ReportTopic[];
   }

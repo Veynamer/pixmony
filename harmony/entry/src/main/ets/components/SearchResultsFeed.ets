@@ -156,7 +156,7 @@ export struct SearchResultsFeed {
           .contentStartOffset(16).contentEndOffset(80).width('100%').height('100%')
           .onAreaChange((_old: Area, area: Area) => {
             const width = Number(area.width);
-            const preferred = SettingsStore.shared.number(width >= 600 ? 'spanCountLandscape' : 'spanCountPortrait', width >= 600 ? -1 : 2);
+            const preferred = SettingsStore.shared.number(width > Number(area.height) ? 'spanCountLandscape' : 'spanCountPortrait', width > Number(area.height) ? -1 : 2);
             const count = preferred > 0 ? Math.max(2, Math.min(4, preferred)) : width >= 840 ? 4 : width >= 600 ? 3 : 2;
             const single = this.collection && ['userNovels', 'novelBookmarks', 'novelSeries', 'userSeries'].includes(this.collection.operation);
             this.columns = single ? '1fr' : '1fr '.repeat(count).trim();

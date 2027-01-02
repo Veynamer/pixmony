@@ -1,3 +1,4 @@
+import { i18n } from '@kit.LocalizationKit';
 import { http } from '@kit.NetworkKit';
 import { preferences } from '@kit.ArkData';
 import { common } from '@kit.AbilityKit';
@@ -21,7 +22,7 @@ export class AiClient {
   private storage?: preferences.Preferences;
   private active: number = 0;
   private waiters: Array<() => void> = [];
-  init(context: common.Context): void { this.storage = preferences.getPreferencesSync(context, { name: 'pixmony-translations' }); }
+  init(context: common.Context): void { this.storage = preferences.getPreferencesSync(context, { name: 'pixmony-translations' }); SettingsStore.shared.onChange(() => this.drain()); }
   list(owner: string): TranslationEntry[] {
     try { return JSON.parse(this.storage?.getSync(owner, '[]') as string ?? '[]') as TranslationEntry[]; } catch (_) { return []; }
   }
@@ -30,7 +31,14 @@ export class AiClient {
     if (this.active < Math.max(1, Math.min(6, SettingsStore.shared.number('aiMaxConcurrentRequests', 2)))) { ++this.active; return; }
     await new Promise<void>((resolve) => { this.waiters.push(resolve); });
   }
-  private release(): void { const next = this.waiters.shift(); if (next) next(); else --this.active; }
+  private drain(): void {
+    const limit = Math.max(1, Math.min(6, SettingsStore.shared.number('aiMaxConcurrentRequests', 2)));
+    while (this.waiters.length && this.active < limit) { ++this.active; this.waiters.shift()?.(); }
+  }
+  private release(): void { --this.active; this.drain(); }
+  private configuration(): string { return JSON.stringify([SettingsStore.shared.text('aiProvider', 'openai'), SettingsStore.shared.text('aiEndpoint'),
+    SettingsStore.shared.text('aiModel'), SettingsStore.shared.text('aiExtraBody'), SettingsStore.shared.bool('aiResponseApi'),
+    SettingsStore.shared.text('language') || i18n.System.getSystemLanguage()]); }
   private async request(path: string, body?: AiBody): Promise<AiResponse> {
     const settings = SettingsStore.shared; const provider = settings.text('aiProvider', 'openai');
     const endpoint = settings.text('aiEndpoint', 'https://api.openai.com/v1').replace(/\/+$/, '');
@@ -47,7 +55,7 @@ export class AiClient {
       const result = await request.request(endpoint + path, { method: body ? http.RequestMethod.POST : http.RequestMethod.GET,
         header: headers, extraData: body ? JSON.stringify(body) : '', expectDataType: http.HttpDataType.STRING,
         connectTimeout: 15000, readTimeout: Math.max(30, Math.min(1800, settings.number('aiGenerationTimeout', 180))) * 1000,
-        maxLimit: 8 * 1024 * 1024, maxRedirects: 0, usingCache: false, usingProxy: settings.bool('systemProxy', true) });
+        maxLimit: 8 * 1024 * 1024, maxRedirects: 0, usingCache: false, usingProxy: settings.proxy(), dnsOverHttps: settings.text('dnsOverHttps') || undefined });
       if (result.responseCode < 200 || result.responseCode >= 300) throw new Error('AI_HTTP_ERROR');
       const response = JSON.parse(result.result as string) as AiResponse;
       if (response.error) throw new Error('AI_RESPONSE_ERROR'); return response;
@@ -61,12 +69,14 @@ export class AiClient {
   async translate(owner: string, key: string, title: string, text: string): Promise<string> {
     const settings = SettingsStore.shared; const model = settings.text('aiModel'); const provider = settings.text('aiProvider', 'openai');
     if (!model || !text.trim() || text.length > 100000) throw new Error('AI_INPUT_REQUIRED');
-    const cacheKey = key + ':' + provider + ':' + model + ':' + settings.text('language', 'system');
+    const configuration = this.configuration();
+    const cacheKey = key + ':' + configuration;
     const cached = this.list(owner).find((entry: TranslationEntry) => entry.key === cacheKey);
     if (cached) return cached.text;
     await this.acquire();
     try {
-      const prompt = 'Translate the following text into ' + (settings.text('language') || 'the language of the reader') +
+      if (configuration !== this.configuration()) throw new Error('AI_CONFIGURATION_CHANGED');
+      const prompt = 'Translate the following text into ' + (settings.text('language') || i18n.System.getSystemLanguage()) +
         '. Preserve paragraphs and names. Return only the translation.\n\n' + text;
       let body: AiBody = { model: model, messages: [{ role: 'user', content: prompt }] };
       let path = '/chat/completions';
@@ -85,6 +95,7 @@ export class AiClient {
         response.candidates?.[0]?.content?.parts.map((part: AiPart) => part.text ?? '').join('') ??
         response.output?.map((output: AiOutput) => output.content?.map((content: AiContent) => content.text ?? '').join('') ?? '').join('') ?? '';
       if (!translation) throw new Error('AI_EMPTY_RESPONSE');
+      if (configuration !== this.configuration()) throw new Error('AI_CONFIGURATION_CHANGED');
       const entries = this.list(owner).filter((entry: TranslationEntry) => entry.key !== cacheKey);
       entries.unshift({ key: cacheKey, owner: owner, title: title, model: model, text: translation, time: Date.now() });
       this.storage?.putSync(owner, JSON.stringify(entries.slice(0, 200))); await this.storage?.flush(); return translation;

@@ -73,7 +73,7 @@ export struct Feed {
           .onReachEnd(() => this.model.visible(this.count - 1))
           .onAreaChange((_old: Area, area: Area) => {
             const width = Number(area.width);
-            const preferred = SettingsStore.shared.number(width >= 600 ? 'spanCountLandscape' : 'spanCountPortrait', width >= 600 ? -1 : 2);
+            const preferred = SettingsStore.shared.number(width > Number(area.height) ? 'spanCountLandscape' : 'spanCountPortrait', width > Number(area.height) ? -1 : 2);
             const count = preferred > 0 ? Math.max(2, Math.min(4, preferred)) : width >= 840 ? 4 : width >= 600 ? 3 : 2;
             this.columns = '1fr '.repeat(count).trim();
             this.cardWidth = Math.max(1, (width - (count - 1) * 8) / count);

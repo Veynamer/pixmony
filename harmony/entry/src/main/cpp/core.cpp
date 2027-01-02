@@ -115,6 +115,14 @@ Json Plan(const std::string &op, const Json &a) {
     else if (op == "manga") path = "v1/manga/recommended?filter=for_android";
     else if (op == "ranking") path = "v1/illust/ranking?mode=day&filter=for_android";
     else if (op == "trending") path = "v1/trending-tags/illust?filter=for_android";
+    else if (op == "cloudMutes") path = "v1/mute/list";
+    else if (op == "muteUserAdd" || op == "muteUserDelete" || op == "muteTagAdd" || op == "muteTagDelete") {
+        method = "POST"; path = "v1/mute/edit";
+        const bool user = op == "muteUserAdd" || op == "muteUserDelete";
+        const bool add = op == "muteUserAdd" || op == "muteTagAdd";
+        body = std::string(add ? "add_" : "delete_") + (user ? "user_ids%5B%5D=" : "tags%5B%5D=") + (user ? Id(a.at("userId")) : Encode(Term(a)));
+    }
+    else if (op == "ugoira") path = "v1/ugoira/metadata?illust_id=" + Id(a.at("id"));
     else if (op == "history" || op == "novelHistory") path = "v1/user/browsing-history/" + std::string(op == "history" ? "illusts" : "novels");
     else if (op == "historyAdd" || op == "novelHistoryAdd") {
         method = "POST";
@@ -264,6 +272,34 @@ Json DecodeFeed(const Json &r) {
     }
     return {{"items", items}, {"next", Next(r.value("next_url", Json(nullptr)))}};
 }
+Json DecodeCloudMutes(const Json &response) {
+    if (response.contains("error")) throw std::runtime_error("Pixiv API error");
+    Json items = Json::array();
+    for (const auto &entry : response.value("muted_users", Json::array())) {
+        const auto &user = entry.at("user");
+        items.push_back({{"id", Id(user.at("id"))}, {"name", user.value("name", "")}, {"kind", "users"}});
+    }
+    for (const auto &entry : response.value("muted_tags", Json::array())) {
+        const auto name = entry.at("tag").at("name").get<std::string>();
+        items.push_back({{"id", name}, {"name", name}, {"kind", "tags"}});
+    }
+    return {{"items", items}, {"limit", response.value("mute_limit_count", 0)}, {"count", response.value("muted_count", 0)}};
+}
+Json DecodeUgoira(const Json &response) {
+    if (response.contains("error")) throw std::runtime_error("Pixiv API error");
+    const auto &metadata = response.at("ugoira_metadata");
+    const auto url = Image(metadata.at("zip_urls").at("medium"));
+    if (url.empty() || !url.ends_with(".zip")) throw std::invalid_argument("Invalid animation archive");
+    const auto &frames = metadata.at("frames");
+    if (!frames.is_array() || frames.empty() || frames.size() > 10000) throw std::invalid_argument("Invalid animation frames");
+    for (const auto &frame : frames) {
+        const auto file = frame.at("file").get<std::string>(); const auto delay = frame.at("delay").get<int>();
+        if (file.empty() || file.size() > 100 || file.find("..") != std::string::npos || delay <= 0 || delay > 600000)
+            throw std::invalid_argument("Invalid animation frame");
+        for (unsigned char c : file) if (!std::isalnum(c) && c != '.' && c != '_' && c != '-') throw std::invalid_argument("Invalid frame name");
+    }
+    return {{"url", url}, {"frames", frames}};
+}
 // 下载仅使用 API 的原图字段，空页保留页码；绝不回退到缩略图或 master1200。
 Json DownloadPages(const Json &input) {
     const auto &art = input.at("artwork");
@@ -288,7 +324,11 @@ Json DownloadPages(const Json &input) {
     indices.erase(std::unique(indices.begin(), indices.end()), indices.end());
     Json result = Json::array();
     std::vector<std::string> names;
-    const auto &originals = art.at("originalPages");
+    auto originals = art.at("originalPages");
+    const bool animated = art.value("type", "illust") == "ugoira";
+    const auto animation = input.value("animation", Json::object());
+    const bool gif = animated && input.value("ugoiraFormat", "gif") == "gif";
+    if (animated) originals = Json::array({animation.at("url")});
     for (int index : indices) {
         if (index < 0 || static_cast<size_t>(index) >= originals.size()) throw std::invalid_argument("Original page unavailable");
         auto url = Image(originals.at(index));
@@ -298,7 +338,7 @@ Json DownloadPages(const Json &input) {
         const auto dot = path.find_last_of('.');
         auto extension = dot == std::string::npos ? std::string() : path.substr(dot + 1);
         for (auto &c : extension) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-        if (extension != "jpg" && extension != "jpeg" && extension != "png" && extension != "gif" && extension != "webp")
+        if (extension != "jpg" && extension != "jpeg" && extension != "png" && extension != "gif" && extension != "webp" && !(animated && extension == "zip"))
             throw std::invalid_argument("Unsupported original image");
         auto name = format;
         replace(name, "{illust_id}", id); replace(name, "{title}", art.value("title", ""));
@@ -307,7 +347,7 @@ Json DownloadPages(const Json &input) {
         name = sanitize(name);
         if (std::find(names.begin(), names.end(), name) != names.end()) name += "_p" + std::to_string(index);
         names.push_back(name);
-        result.push_back({{"index", index}, {"url", url}, {"fileName", name + "." + extension}, {"userId", user}, {"expectedWidth", index == 0 ? art.value("width", 0) : 0}, {"expectedHeight", index == 0 ? art.value("height", 0) : 0}});
+        result.push_back({{"index", index}, {"url", url}, {"fileName", name + "." + (gif ? "gif" : extension)}, {"animation", gif ? animation : Json(nullptr)}, {"archive", animated && !gif}, {"userId", user}, {"expectedWidth", index == 0 ? art.value("width", 0) : 0}, {"expectedHeight", index == 0 ? art.value("height", 0) : 0}});
     }
     if (result.empty()) throw std::invalid_argument("No original pages");
     return result;

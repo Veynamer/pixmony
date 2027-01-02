@@ -131,6 +131,15 @@ int main() {
     Reject([&] { DownloadPages({{"artwork", manga}, {"indices", {0}}}); });
     assert(Plan("bookmarkAdd", {{"id", "42"}, {"restrict", "private"}})["body"] == "illust_id=42&restrict=private");
     assert(Plan("historyAdd", {{"id", "42"}})["body"] == "illust_ids%5B%5D=42");
+    const auto animation = DecodeUgoira({{"ugoira_metadata", {{"zip_urls", {{"medium", "https://i.pximg.net/img-zip-ugoira/42.zip"}}},
+        {"frames", Json::array({{{"file", "000000.jpg"}, {"delay", 80}}, {{"file", "000001.jpg"}, {"delay", 120}}})}}}});
+    auto animatedArt = manga; animatedArt["type"] = "ugoira";
+    const auto gif = DownloadPages({{"artwork", animatedArt}, {"indices", {0}}, {"animation", animation}})[0];
+    assert(gif["fileName"] == "42_p0.gif" && gif["url"] == animation["url"] && gif["animation"]["frames"].size() == 2);
+    const auto archive = DownloadPages({{"artwork", animatedArt}, {"indices", {0}}, {"animation", animation}, {"ugoiraFormat", "zip"}})[0];
+    assert(archive["fileName"] == "42_p0.zip" && archive["archive"] == true);
+    Reject([] { DecodeUgoira({{"ugoira_metadata", {{"zip_urls", {{"medium", "https://i.pximg.net/img-zip-ugoira/42.zip"}}},
+        {"frames", Json::array({{{"file", "../outside.jpg"}, {"delay", 80}}})}}}}); });
     auto hiddenArtwork = artwork; hiddenArtwork["visible"] = false;
     auto mutedNovel = novel; mutedNovel["is_muted"] = true;
     assert(DecodeFeed({{"illusts", Json::array({hiddenArtwork})}})["items"].empty());

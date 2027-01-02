@@ -1055,6 +1055,42 @@
     {
       "name": "background_downloads",
       "value": "백그라운드 다운로드"
+    },
+    {
+      "name": "ugoira_export_format",
+      "value": "애니메이션 저장 형식"
+    },
+    {
+      "name": "ugoira_memory_limit",
+      "value": "GIF 메모리 한도를 초과했습니다. 원본 프레임을 저장하려면 ZIP을 선택하세요."
+    },
+    {
+      "name": "cloud_mute_import",
+      "value": "클라우드 차단을 로컬로 가져오기"
+    },
+    {
+      "name": "cloud_mute_title",
+      "value": "Pixiv 클라우드 차단"
+    },
+    {
+      "name": "ech_doh_url",
+      "value": "DoH 주소"
+    },
+    {
+      "name": "proxy_host",
+      "value": "프록시 주소"
+    },
+    {
+      "name": "proxy_port",
+      "value": "프록시 포트"
+    },
+    {
+      "name": "use_none",
+      "value": "직접 연결"
+    },
+    {
+      "name": "use_system_proxy",
+      "value": "시스템 프록시"
     }
   ]
 }

@@ -1055,6 +1055,42 @@
     {
       "name": "background_downloads",
       "value": "Загрузки в фоне"
+    },
+    {
+      "name": "ugoira_export_format",
+      "value": "Формат сохранения анимации"
+    },
+    {
+      "name": "ugoira_memory_limit",
+      "value": "Анимация превышает лимит памяти для GIF. Выберите ZIP для сохранения исходных кадров."
+    },
+    {
+      "name": "cloud_mute_import",
+      "value": "Импортировать облачные блокировки локально"
+    },
+    {
+      "name": "cloud_mute_title",
+      "value": "Облачные блокировки Pixiv"
+    },
+    {
+      "name": "ech_doh_url",
+      "value": "Адрес DoH"
+    },
+    {
+      "name": "proxy_host",
+      "value": "Адрес прокси"
+    },
+    {
+      "name": "proxy_port",
+      "value": "Порт прокси"
+    },
+    {
+      "name": "use_none",
+      "value": "Прямое подключение"
+    },
+    {
+      "name": "use_system_proxy",
+      "value": "Системный прокси"
     }
   ]
 }

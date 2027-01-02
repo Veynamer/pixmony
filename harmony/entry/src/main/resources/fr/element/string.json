@@ -1055,6 +1055,42 @@
     {
       "name": "background_downloads",
       "value": "Téléchargements en arrière-plan"
+    },
+    {
+      "name": "ugoira_export_format",
+      "value": "Format des animations"
+    },
+    {
+      "name": "ugoira_memory_limit",
+      "value": "Cette animation dépasse la limite mémoire GIF. Choisissez ZIP pour conserver les images originales."
+    },
+    {
+      "name": "cloud_mute_import",
+      "value": "Importer les blocages du cloud en local"
+    },
+    {
+      "name": "cloud_mute_title",
+      "value": "Blocages Pixiv dans le cloud"
+    },
+    {
+      "name": "ech_doh_url",
+      "value": "Adresse DoH"
+    },
+    {
+      "name": "proxy_host",
+      "value": "Adresse du proxy"
+    },
+    {
+      "name": "proxy_port",
+      "value": "Port du proxy"
+    },
+    {
+      "name": "use_none",
+      "value": "Connexion directe"
+    },
+    {
+      "name": "use_system_proxy",
+      "value": "Proxy système"
     }
   ]
 }

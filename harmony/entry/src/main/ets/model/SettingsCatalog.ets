@@ -45,7 +45,10 @@ export function settingItems(section: string): SettingItem[] {
     { value: 'system', label: $r('app.string.label_default') }, { value: 'light', label: $r('app.string.theme_light') },
     { value: 'dark', label: $r('app.string.theme_dark') }]),
     toggle('liquidGlassNavigation', $r('app.string.liquid_glass_navigation'), true, $r('app.string.liquid_glass_navigation_desc'))];
-  if (section === 'network') return [toggle('systemProxy', $r('app.string.network_system_proxy'), true),
+  if (section === 'network') return [choice('proxyMode', $r('app.string.network_setting'), 'system', [
+    { value: 'system', label: $r('app.string.use_system_proxy') }, { value: 'direct', label: $r('app.string.use_none') }, { value: 'http', label: 'HTTP' }]),
+    text('proxyHost', $r('app.string.proxy_host'), '127.0.0.1'), number('proxyPort', $r('app.string.proxy_port'), 7890, 1, 65535),
+    text('dnsOverHttps', $r('app.string.ech_doh_url')),
     text('imageHost', $r('app.string.image_server'), 'i.pximg.net'),
     text('appApiProxyHost', $r('app.string.app_api_proxy_address'), '', $r('app.string.app_api_proxy_credentials'))];
   if (section === 'browsing') return [
@@ -96,6 +99,7 @@ export function settingItems(section: string): SettingItem[] {
   if (section === 'download') return [toggle('backgroundDownloads', $r('app.string.background_downloads'), true), number('maxConcurrentDownloads', $r('app.string.download_max_concurrent_title'), 2, 1, 6),
     toggle('downloadSubFolderByUser', $r('app.string.download_single_folder_by_user_title'), false, $r('app.string.download_single_folder_by_user_desc')),
     text('fileNameFormat', $r('app.string.file_name_format_title'), '{illust_id}_p{index}'),
+    choice('ugoiraFormat', $r('app.string.ugoira_export_format'), 'gif', [{ value: 'gif', label: 'GIF' }, { value: 'zip', label: 'ZIP' }]),
     toggle('saveAskEveryTime', $r('app.string.save_ask_every_time'), false), toggle('skipExisting', $r('app.string.skip_existing_downloads'), true)];
   return [];
 }
