@@ -117,6 +117,10 @@ int main() {
     assert(manga["pages"].size() == 3 && manga["originalPages"].size() == 3);
     assert(manga["pages"][1] == "" && manga["originalPages"][1] == "");
     assert(manga["originalPages"][2] == "https://i.pximg.net/p2.png");
+    auto hiddenArtwork = artwork; hiddenArtwork["visible"] = false;
+    auto mutedNovel = novel; mutedNovel["is_muted"] = true;
+    assert(DecodeFeed({{"illusts", Json::array({hiddenArtwork})}})["items"].empty());
+    assert(DecodeSearch({{"novels", Json::array({mutedNovel})}})["items"].empty());
     Json user = {{"user", artwork["user"]}, {"profile", {{"total_illusts", 8}, {"total_manga", 2}, {"total_follow_users", 12}}}};
     auto profile = DecodeProfile(user);
     assert(profile["id"] == "7" && profile["name"] == "Author");

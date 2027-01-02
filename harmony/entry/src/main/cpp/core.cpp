@@ -220,6 +220,7 @@ Json DecodeFeed(const Json &r) {
     Json items = Json::array();
     Json list = r.contains("illust") ? Json::array({r.at("illust")}) : r.at("illusts");
     for (const auto &i : list) {
+        if (!i.contains("id") || Id(i.at("id")) == "0" || i.value("visible", Json(true)) == false || i.value("is_muted", Json(false)) == true) continue;
         Json pages = Json::array(), originals = Json::array();
         if (i.contains("meta_pages")) for (const auto &p : i.at("meta_pages")) {
             auto url = Image(p.at("image_urls").value("large", Json("")));
@@ -305,6 +306,7 @@ Json DecodeSearch(const Json &r) {
     } else {
         const auto list = r.contains("novel") ? Json::array({r.at("novel")}) : r.at("novels");
         for (const auto &novel : list) {
+            if (!novel.contains("id") || Id(novel.at("id")) == "0" || novel.value("visible", Json(true)) == false || novel.value("is_muted", Json(false)) == true) continue;
             Json tags = Json::array();
             for (const auto &tag : novel.value("tags", Json::array())) if (!tag.value("name", "").empty()) tags.push_back(tag.at("name"));
             const auto user = novel.at("user");
@@ -313,7 +315,7 @@ Json DecodeSearch(const Json &r) {
                 {"author", user.value("name", "")}, {"userId", Id(user.at("id"))},
                 {"preview", Image(novel.value("image_urls", Json::object()).value("medium", Json("")))},
                 {"caption", novel.value("caption", "")}, {"tags", tags}, {"bookmarked", novel.value("is_bookmarked", false)},
-                {"series", novel.contains("series") && novel.at("series").is_object() ? Json({
+                {"series", novel.contains("series") && novel.at("series").is_object() && novel.at("series").contains("id") && Id(novel.at("series").at("id")) != "0" ? Json({
                     {"id", Id(novel.at("series").at("id"))}, {"title", novel.at("series").value("title", "")},
                     {"kind", "novel"}, {"preview", ""}, {"caption", ""}, {"count", 0}}) : Json(nullptr)}}}});
         }

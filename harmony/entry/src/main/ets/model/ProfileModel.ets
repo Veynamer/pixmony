@@ -18,7 +18,9 @@ export class ProfileModel {
     this.fetchProfile = profile; this.fetchPage = page; this.fetchWeb = web; this.changed = changed;
   }
   private emit(): void {
-    this.changed({ profile: this.state.profile, sections: this.state.sections.slice(), busy: this.state.busy,
+    this.changed({ profile: this.state.profile, sections: this.state.sections.map((section: ProfileSection): ProfileSection => {
+      return { key: section.key, operation: section.operation, args: section.args, items: section.items, failed: section.failed };
+    }), busy: this.state.busy,
       failed: this.state.failed, webBusy: this.state.webBusy });
   }
   dispose(): void { ++this.generation; ++this.webGeneration; }

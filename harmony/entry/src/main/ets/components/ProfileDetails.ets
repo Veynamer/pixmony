@@ -1,19 +1,31 @@
 import { UserProfile, ProfileField } from '../model/Models';
 import { ArtworkImage } from './ArtworkImage';
-import { ProfileText } from './ProfileText';
+import { ProfileText, profileLink } from './ProfileText';
 
 function fieldLabel(key: string): ResourceStr {
-  const labels: Record<string, Resource> = {
-    account: $r('app.string.profile_account'), webpage: $r('app.string.profile_webpage'),
-    twitter_url: $r('app.string.profile_twitter_url'), pawoo_url: $r('app.string.profile_pawoo'),
-    twitter_account: $r('app.string.profile_twitter'), gender: $r('app.string.profile_gender'), age: $r('app.string.profile_age'),
-    birthday: $r('app.string.profile_birthday'), region: $r('app.string.profile_region'), job: $r('app.string.profile_job'),
-    pc: $r('app.string.profile_pc'), monitor: $r('app.string.profile_monitor'), tool: $r('app.string.profile_tool'),
-    scanner: $r('app.string.profile_scanner'), tablet: $r('app.string.profile_tablet'), mouse: $r('app.string.profile_mouse'),
-    printer: $r('app.string.profile_printer'), desktop: $r('app.string.profile_desktop'), music: $r('app.string.profile_music'),
-    desk: $r('app.string.profile_desk'), chair: $r('app.string.profile_chair'), comment: $r('app.string.profile_workspace_comment')
-  };
-  return labels[key] ?? key;
+  if (key === 'account') return $r('app.string.profile_account');
+  if (key === 'webpage') return $r('app.string.profile_webpage');
+  if (key === 'twitter_url') return $r('app.string.profile_twitter_url');
+  if (key === 'pawoo_url') return $r('app.string.profile_pawoo');
+  if (key === 'twitter_account') return $r('app.string.profile_twitter');
+  if (key === 'gender') return $r('app.string.profile_gender');
+  if (key === 'age') return $r('app.string.profile_age');
+  if (key === 'birthday') return $r('app.string.profile_birthday');
+  if (key === 'region') return $r('app.string.profile_region');
+  if (key === 'job') return $r('app.string.profile_job');
+  if (key === 'pc') return $r('app.string.profile_pc');
+  if (key === 'monitor') return $r('app.string.profile_monitor');
+  if (key === 'tool') return $r('app.string.profile_tool');
+  if (key === 'scanner') return $r('app.string.profile_scanner');
+  if (key === 'tablet') return $r('app.string.profile_tablet');
+  if (key === 'mouse') return $r('app.string.profile_mouse');
+  if (key === 'printer') return $r('app.string.profile_printer');
+  if (key === 'desktop') return $r('app.string.profile_desktop');
+  if (key === 'music') return $r('app.string.profile_music');
+  if (key === 'desk') return $r('app.string.profile_desk');
+  if (key === 'chair') return $r('app.string.profile_chair');
+  if (key === 'comment') return $r('app.string.profile_workspace_comment');
+  return key;
 }
 
 @Component
@@ -31,12 +43,12 @@ struct ProfileFieldRow {
           .textOverflow({ overflow: TextOverflow.Ellipsis }).copyOption(CopyOptions.InApp)
       }.layoutWeight(1).alignItems(HorizontalAlign.Start)
       if (this.field.action === 'copy') { SymbolGlyph($r('sys.symbol.doc_text_on_doc_text')).fontSize(20) }
-      else if (this.field.action === 'link') { SymbolGlyph($r('sys.symbol.arrow_up_right')).fontSize(20) }
+      else if (this.field.action === 'link' && profileLink(this.field.value)) { SymbolGlyph($r('sys.symbol.arrow_up_right')).fontSize(20) }
       else { SymbolGlyph($r('sys.symbol.chevron_down')).fontSize(16).rotate({ angle: this.expanded ? 180 : 0 }) }
     }.width('100%').padding(16).borderRadius(16).backgroundColor($r('sys.color.ohos_id_color_component_normal'))
       .onClick(() => {
         if (this.field.action === 'copy') this.onCopy(this.field.value);
-        else if (this.field.action === 'link') this.onLink(this.field.value);
+        else if (this.field.action === 'link') { if (profileLink(this.field.value)) this.onLink(this.field.value); }
         else this.getUIContext().animateTo({ duration: 220 }, () => { this.expanded = !this.expanded; });
       }).focusable(true).accessibilityGroup(true)
   }

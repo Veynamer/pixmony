@@ -89,3 +89,15 @@ test('single-page previews stop at the server limit and reset when the search ch
   h.model.visible(0);
   assert.equal(h.requests.length, 3);
 });
+
+test('blocking removes loaded rows while keeping the cursor and pending append', async () => {
+  const h = harness(); h.model.activate(true);
+  h.requests[0].resolve(page([1, 2, 3, 4, 5, 6], 'page-2')); await setImmediate();
+  h.model.visible(5);
+  h.model.retain(item => item.id !== '2');
+  assert.deepEqual(h.state.items.map(item => item.id), ['1', '3', '4', '5', '6']);
+  assert.equal(h.state.busy, true); assert.equal(h.state.next, 'page-2');
+  h.requests[1].resolve(page([7, 8, 9, 10])); await setImmediate();
+  assert.deepEqual(h.state.items.map(item => item.id), ['1', '3', '4', '5', '6', '7', '8', '9', '10']);
+  assert.equal(h.requests.length, 2);
+});

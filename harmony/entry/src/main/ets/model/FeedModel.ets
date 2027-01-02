@@ -39,6 +39,13 @@ export class FeedModel<T extends Identified = Artwork> {
   }
   dispose(): void { ++this.generation; this.active = false; }
   visible(index: number): void { this.lastVisible = index; this.appendIfVisible(); }
+  retain(predicate: (item: T) => boolean): void {
+    const items = this.state.items.filter(predicate);
+    if (items.length === this.state.items.length) return;
+    this.state = { items: items, next: this.state.next, busy: this.state.busy, failed: this.state.failed, singlePage: this.state.singlePage };
+    this.lastVisible = Math.min(this.lastVisible, items.length - 1);
+    this.changed(this.state);
+  }
   retry(): void { this.load(this.state.items.length > 0); }
   refresh(): void { this.load(false); }
   private appendIfVisible(): void {

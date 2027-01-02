@@ -13,7 +13,7 @@ export struct SearchResultsFeed {
   collection?: CollectionRoute;
   @Prop @Watch('reset') filter: SearchFilter;
   @Prop @Watch('activate') active: boolean = false;
-  @Prop epoch: number = 0;
+  @Prop @Watch('syncVisibility') epoch: number = 0;
   onOpen: (item: Artwork) => void = () => {};
   onUser: (id: string, name: string) => void = () => {};
   onNovel: (novel: Novel) => void = () => {};
@@ -41,6 +41,9 @@ export struct SearchResultsFeed {
     });
   aboutToAppear(): void { this.reset(); }
   aboutToDisappear(): void { this.model.dispose(); }
+  private syncVisibility(): void {
+    this.model.retain((hit: SearchHit) => !Client.shared.blocked(hit.user?.id ?? hit.artwork?.userId ?? hit.novel?.userId ?? ''));
+  }
   private activate(): void { this.model.activate(this.active && Client.shared.signedIn()); }
   private reset(): void {
     if (this.collection) {

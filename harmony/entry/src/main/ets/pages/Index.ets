@@ -39,7 +39,7 @@ struct Index {
   @State private contentTop: number = 0;
   private open(item: Artwork): void { this.paths.pushPath({ name: 'artwork', param: item }); }
   private search(word: string): void {
-    this.paths.pushPath({ name: 'searchResults', param: { word: word, kind: 'illust', byId: false } as SearchRoute, CollectionRoute, WorkSeries });
+    this.paths.pushPath({ name: 'searchResults', param: { word: word, kind: 'illust', byId: false } as SearchRoute });
   }
   private editSearch(route: SearchRoute): void {
     const names = this.paths.getAllPathName();
@@ -105,7 +105,7 @@ struct Index {
           Text($r('app.string.enter_keywords')).layoutWeight(1).fontColor($r('sys.color.ohos_id_color_text_secondary'))
         }.width('100%').padding({ left: 16, right: 16 })
       }.width('100%').height(48).backgroundColor(Color.Transparent).backgroundBlurStyle(BlurStyle.COMPONENT_THICK)
-        .onClick(() => this.paths.pushPath({ name: 'searchInput', param: { word: '', kind: 'illust', byId: false } as SearchRoute, CollectionRoute, WorkSeries }))
+        .onClick(() => this.paths.pushPath({ name: 'searchInput', param: { word: '', kind: 'illust', byId: false } as SearchRoute }))
     }.width('100%').height('100%').padding({ left: 16, right: 16 })
       .onAreaChange((_old: Area, area: Area) => { this.titleBottom = Number(area.globalPosition.y) + Number(area.height); })
   }

@@ -203,7 +203,7 @@ export struct UserPage {
       }, (section: ProfileSection) => section.key)
       if (this.busy) { ListItem() { LoadingProgress().width(40).height(40).accessibilityText($r('app.string.loading')) } }
       if (this.failed) { ListItem() { Button($r('app.string.retry')).onClick(() => this.model.load(this.route.id)) } }
-      ListItem() { Blank().height(150) }
+      ListItem() { Column() {}.width('100%').height(150) }
     }.width('100%').height('100%').clip(false).contentEndOffset(24).cachedCount(2)
       .onDidScroll(() => { this.collapse = Math.max(0, Math.min(1, this.scroller.currentOffset().yOffset / 140)); })
   }
@@ -221,7 +221,7 @@ export struct UserPage {
         }.width('100%').height('100%')
       } else { this.works() }
     }.titleBar(this.header()).hideBackButton(true)
-      .onShown(() => { if (this.profile) this.following = Client.shared.followed(this.profile); })
+      .onShown(() => { this.blocked = Client.shared.blocked(this.route.id); if (this.profile) this.following = Client.shared.followed(this.profile); })
       .onAreaChange((_old: Area, area: Area) => { this.wide = Number(area.width) >= 840; })
       .bindSheet($$this.detailsVisible, this.detailsSheet(), { height: SheetSize.LARGE, showClose: true })
       .bindContentCover($$this.imageVisible, this.viewer)
