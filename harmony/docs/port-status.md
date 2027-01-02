@@ -82,4 +82,4 @@ C++ 增加用户/小说搜索、ID 详情、补全、日期/排序/目标/AI/收
 
 ### API 26 材质与工具链
 
-按用户最终要求固定 SDK 26.0.0.105（API 26）、Command Line Tools 26.0.0.865、Hvigor 6.26.9。版本及公开材质声明已从华为原始归档核实；顶部 TabSegmentButtonV2 使用 ImmersiveMaterial.THIN 和原生状态动画。编译、兼容及目标版本均为 26.0.0，CI 采用 Java 21。每次构建通过 HUAWEI_DEVELOPER_COOKIE Secret 请求华为新链接，固定元数据、大小及 SHA-256 校验，不使用私有镜像或公开 SDK 缓存。会话失效需更新 Secret；日志不输出会话或临时链接。本地仅运行通用检查，本次版本及下载流程的 CI 验证和设备外观验收待完成。此前第 48 次成功属于 26.0.1。
+按用户最终要求固定 SDK 26.0.0.105（API 26）、Command Line Tools 26.0.0.865、Hvigor 6.26.9。版本及公开材质声明已从华为原始归档核实；顶部 TabSegmentButtonV2 使用 ImmersiveMaterial.THIN 和原生状态动画。编译、兼容及目标版本均为 26.0.0，CI 采用 Java 21。每次构建通过 HUAWEI_DEVELOPER_COOKIE Secret 请求华为新链接，固定元数据、大小及 SHA-256 校验，不使用私有镜像或公开 SDK 缓存。会话失效需更新 Secret；日志不输出会话或临时链接。本地仅运行通用检查。第 49 次 GitHub Actions 已通过直接下载、归档校验、C++ 核心测试、ArkTS 与双架构 HAP 构建，下载产物已复核 CRC、字节码、ELF、源码及哈希；设备外观验收仍待完成。
