@@ -149,17 +149,20 @@ export struct UserPage {
             .fontWeight(FontWeight.Bold).copyOption(CopyOptions.InApp).layoutWeight(1)
           if (this.profile?.premium) { Text('Premium').fontColor($r('sys.color.ohos_id_color_text_primary_activated')) }
         }.width('100%')
-        Flex({ wrap: FlexWrap.Wrap }) {
-          Button({ type: ButtonType.Capsule }) {
+        Row({ space: 12 }) {
+          Button({ type: ButtonType.Normal }) {
             Row({ space: 4 }) {
-              Text((this.profile?.following ?? 0).toString())
-              Text($r('app.string.followed'))
-            }
-          }.buttonStyle(ButtonStyleMode.TEXTUAL)
+              Text((this.profile?.following ?? 0).toString()).maxLines(1).flexShrink(0)
+              Text($r('app.string.followed')).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).layoutWeight(1)
+            }.width('100%').alignItems(VerticalAlign.Center)
+          }.buttonStyle(ButtonStyleMode.TEXTUAL).layoutWeight(1).height(48).padding(0)
             .onClick(() => this.collection('userFollowing', $r('app.string.following')))
-          Button('ID: ' + this.route.id).buttonStyle(ButtonStyleMode.TEXTUAL).onClick(() => this.copy(this.route.id))
+          Button({ type: ButtonType.Normal }) {
+            Text('ID: ' + this.route.id).width('100%').maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis })
+              .textAlign(TextAlign.Start)
+          }.buttonStyle(ButtonStyleMode.TEXTUAL).layoutWeight(1).height(48).padding(0).onClick(() => this.copy(this.route.id))
             .accessibilityDescription($r('app.string.copy_to_clipboard'))
-        }.width('100%')
+        }.width('100%').alignItems(VerticalAlign.Center)
         if (this.profile?.comment) {
           ProfileText({ value: this.profile.comment, preview: true, onDetails: () => this.details() })
         }
@@ -213,21 +216,27 @@ export struct UserPage {
   }
   build() {
     HdsNavDestination() {
-      Column() {
+      Stack({ alignContent: Alignment.TopStart }) {
         Column() {
-          if (this.blocked) {
-            Column({ space: 16 }) {
-              Text($r('app.string.user_blocked'))
-              Button($r('app.string.cancel_user_blocked')).onClick(() => this.block(false))
-            }.width('100%').height('100%').justifyContent(FlexAlign.Center)
-          } else if (this.wide) {
-            Row({ space: 24 }) {
-              Scroll() { this.identity() }.width(320).height('100%')
-              Column() { this.works() }.layoutWeight(1).height('100%')
-            }.width('100%').height('100%')
-          } else { this.works() }
-        }.width('100%').layoutWeight(1).clip(!this.wide)
-      }.width('100%').height('100%').padding({ top: Math.max(0, this.titleTop - this.contentTop) })
+          Column() {
+            if (this.blocked) {
+              Column({ space: 16 }) {
+                Text($r('app.string.user_blocked'))
+                Button($r('app.string.cancel_user_blocked')).onClick(() => this.block(false))
+              }.width('100%').height('100%').justifyContent(FlexAlign.Center)
+            } else if (this.wide) {
+              Row({ space: 24 }) {
+                Scroll() { this.identity() }.width(320).height('100%')
+                Column() { this.works() }.layoutWeight(1).height('100%')
+              }.width('100%').height('100%')
+            } else { this.works() }
+          }.width('100%').layoutWeight(1).clip(false)
+        }.width('100%').height('100%').padding({ top: Math.max(0, this.titleTop - this.contentTop) }).clip(false)
+        if (!this.wide) {
+          Column() {}.width('100%').height(Math.max(0, this.titleTop - this.contentTop))
+            .backgroundColor($r('sys.color.ohos_id_color_background')).hitTestBehavior(HitTestMode.None)
+        }
+      }.width('100%').height('100%').clip(false)
         .onAreaChange((_old: Area, area: Area) => { this.contentTop = Number(area.globalPosition.y); })
     }.titleBar(this.header()).hideBackButton(true)
       .onShown(() => { this.blocked = Client.shared.blocked(this.route.id); if (this.profile) this.following = Client.shared.followed(this.profile); })

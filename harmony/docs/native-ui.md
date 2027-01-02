@@ -77,3 +77,5 @@ Huawei отдаёт руководства через JavaScript-приложе�
 作者的完整插画/漫画、插画与漫画收藏、相似作者列表通过显式 edgeToEdge 参数关闭 Refresh 的边界裁剪，WaterFlow 与外层 Stack 同样允许边界外绘制，沿用主页与已确认书签页的沉浸方式；保留首尾内容偏移和原有横向间距。依据官方 [clip](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-universal-attributes-sharp-clipping.md) 与所选 SDK 的 HDS 标题安全区声明。
 
 窄屏作者页关闭标题组件安全区，使横幅进入悬浮按钮下方；通过标题 stackBuilder 与正文 onAreaChange 的实际全局纵坐标差计算顶部留白。正文内层在该留白以下裁剪，确保横幅及滚动内容不进入状态栏；不硬编码状态栏或标题栏高度。宽屏保留原有标题避让。玻璃标题配置、封面模糊半径及封面本身高度保持不变。
+
+作者页第 33 次构建的设备截图显示，关注数量与 ID 按钮虽未换行但文字基线不齐，正文的整体裁剪还截断了底部系统手势区域。两项改为相同 48 vp 高度和等权宽度的原生 Button，外层采用 [Row.alignItems](https://developer.huawei.com/consumer/en/doc/harmonyos-references/ts-container-row/) 垂直居中，文本仅一行。正文容器取消裁剪，保留底部延伸；状态栏单独用原生 Stack 中的背景层覆盖，其高度沿用标题与正文的实测坐标差，设置 HitTestMode.None，不截断底部，也不拦截触摸。继续保留横幅在按钮下方、状态栏下方的布局。
