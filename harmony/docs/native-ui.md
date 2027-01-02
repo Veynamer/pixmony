@@ -113,3 +113,12 @@ Huawei отдаёт руководства через JavaScript-приложе�
 身份区采用原生普通 Button、56 vp 头像和系统 headline8 姓名字号，ID 紧随姓名；姓名与辅助文字自然换行。资料加载进度放在身份行尾，未登录时同一身份卡可打开现有网页登录。作品和关注数采用等权原生 Button，关注数接入现有 userFollowing 集合路由，作品仍进入本人资料。书签/关注动态/我的作品与设置/关于分组排列；退出为单独的系统警告色动作行，进行中原位显示 LoadingProgress 并禁用重复点击，保留现有确认与失败重试。
 
 使用 [ArkUI CARD 列表](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-container-listitemgroup.md)、[Button](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-button.md) 与官方系统 Symbol/字号资源，未自绘玻璃或使用 Android 布局。头像尺寸、分组顺序及间距是本应用对参考风格的适配，不宣称为 Huawei 强制模板。此图记录修订前页面，最终 HAP 仍需同屏检查长姓名、未登录状态、统计入口、滚动避让和退出流程；CI 结果见根目录 docs/BUILD-VALIDATION.md。
+
+
+### 原生顶部段落页签
+
+用户手机上的“Приложения и службы”设置截图（pixmony-artifacts/screenshots/top-navigation-native-reference.png）显示标题下方为全宽胶囊、等权文字项及中性选中背景。本次主页与搜索结果的顶部切换统一使用官方 ArkUI TabSegmentButtonV2，由共享 NativeTopTabs 组合；不再将 BarPosition.End 的 HdsTabs 压缩为顶部页签。底部 HDS 栏维持既有配置。
+
+依据 [官方 SegmentButtonV2](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ohos-arkui-advanced-SegmentButtonV2.md)：TabSegmentButtonV2 用于内容分类切换，采用原生选中背景、前景色、交互与过渡；通过 $selectedIndex 回调连接现有 SwiperController.changeIndex(index, true)，Swiper 的 onAnimationStart/onChange 将手势结果同步回页签。项目不绘制或手动移动选中块，不用蓝色 BOARD 替代中性选中态。
+
+组件背景使用透明底色与 COMPONENT_REGULAR 系统背景模糊，保留 HDS 标题的原有模糊配置；尺寸适配为左右 16 vp、40 vp 最小胶囊高度、48 vp 标题底部区域、4 vp 内边距和系统 body1 字号。24/20 vp 最大圆角请求由原生组件按实际尺寸处理。以上数值是本应用按截图的适配，并非 Huawei 强制模板；截图不能证明系统设置内部采用的具体组件，也不代表最终 HAP 已完成同屏验证。待设备确认选中块、玻璃边界、深浅色、大字、点击/滑动/快速反向切换及内容滚动后的模糊。

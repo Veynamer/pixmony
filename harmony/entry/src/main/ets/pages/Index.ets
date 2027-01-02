@@ -1,5 +1,5 @@
 import { HdsTabs, HdsNavigation, HdsNavDestination, HdsNavigationTitleMode, HdsNavigationTitleBarOptions } from '@kit.UIDesignKit';
-import { SymbolGlyphModifier } from '@kit.ArkUI';
+import { SegmentButtonV2Items, SymbolGlyphModifier } from '@kit.ArkUI';
 import { WebLogin } from '../components/WebLogin';
 import { Artwork, Novel, SearchRoute, CollectionRoute, WorkSeries } from '../model/Models';
 import { Feed } from '../components/Feed';
@@ -14,6 +14,7 @@ import { AppData } from '../services/AppData';
 import { HistoryStore } from '../services/HistoryStore';
 import { About } from '../components/About';
 import { glassTabs, glassTitle } from '../components/NativeStyle';
+import { NativeTopTabs } from '../components/NativeTopTabs';
 import { GlassIconButton } from '../components/GlassIconButton';
 import { SearchPage } from '../components/SearchPage';
 import { SearchInputPage } from '../components/SearchInputPage';
@@ -37,6 +38,9 @@ struct Index {
   private following: Scroller = new Scroller();
   private account: ListScroller = new ListScroller();
   private sectionSwiper: SwiperController = new SwiperController();
+  private sectionItems: SegmentButtonV2Items = new SegmentButtonV2Items([
+    { text: $r('app.string.illustrations') }, { text: $r('app.string.manga') }
+  ]);
   @State private selected: number = 0;
   @State private section: number = 0;
   @State private epoch: number = 0;
@@ -167,20 +171,10 @@ struct Index {
   }
   @Builder
   sectionTabs() {
-    Row() {
-      HdsTabs({ barPosition: BarPosition.End, index: this.section }) {
-        TabContent() { Column() {}.height(0) }
-          .tabBar($r('app.string.illustrations'))
-        TabContent() { Column() {}.height(0) }
-          .tabBar($r('app.string.manga'))
-      }.barMode(BarMode.Fixed).barHeight(40).barOverlap(true).vertical(false).scrollable(false)
-        .barBackgroundStyle({ maskColor: Color.Transparent, maskHeight: 48 })
-        .barFloatingStyle(glassTabs(4, { maskColor: Color.Transparent, maskHeight: 48 }))
-        .animationDuration(TAB_TRANSITION_MS)
-        .onTabBarClick((index: number) => { this.switchSection(index); })
-        .onChange((index: number) => { this.switchSection(index); })
-        .width('100%').height(48).backgroundColor(Color.Transparent).clip(false)
-    }.width('100%').height(48).justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Center)
+    Column() {
+      NativeTopTabs({ items: this.sectionItems, selected: this.section,
+        onSelect: (index: number) => { this.switchSection(index); } })
+    }.width('100%').height(48)
       .onAreaChange((_old: Area, area: Area) => { this.sectionsBottom = Number(area.globalPosition.y) + Number(area.height); })
   }
   @Builder

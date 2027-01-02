@@ -1,9 +1,11 @@
-import { HdsNavDestination, HdsNavigationTitleBarOptions, HdsTabs } from '@kit.UIDesignKit';
+import { HdsNavDestination, HdsNavigationTitleBarOptions } from '@kit.UIDesignKit';
+import { SegmentButtonV2Items } from '@kit.ArkUI';
 import { Artwork, Novel, SearchRoute, SearchFilter } from '../model/Models';
 import { Client } from '../services/Client';
 import { SettingsStore } from '../services/SettingsStore';
 import { SearchStore } from '../services/SearchStore';
-import { glassTabs, glassTitle } from './NativeStyle';
+import { glassTitle } from './NativeStyle';
+import { NativeTopTabs } from './NativeTopTabs';
 import { GlassIconButton } from './GlassIconButton';
 import { SearchResultsFeed } from './SearchResultsFeed';
 import { SearchFilterSheet } from './SearchFilterSheet';
@@ -24,6 +26,7 @@ export struct SearchResultsPage {
   @State private premium: boolean = false;
   @State private filter: SearchFilter = { target: 'partial_match_for_tags', sort: 'popular_desc', hideAi: true, startDate: '', endDate: '', bookmarkTag: '' };
   private swiper: SwiperController = new SwiperController();
+  private resultItems: SegmentButtonV2Items = new SegmentButtonV2Items([]);
   private generation: number = 0;
   private hasTabs(): boolean { return !this.route.byId && this.route.kind !== 'user'; }
   private hasActions(): boolean { return this.hasTabs() && this.selected === 0; }
@@ -52,6 +55,10 @@ export struct SearchResultsPage {
     } catch (_) {}
   }
   aboutToAppear(): void {
+    this.resultItems = new SegmentButtonV2Items([
+      { text: this.route.kind === 'novel' ? $r('app.string.novels') : $r('app.string.illustrations') },
+      { text: $r('app.string.users') }
+    ]);
     this.filter = { target: SettingsStore.shared.text('defaultSearchTarget', 'partial_match_for_tags'),
       sort: SettingsStore.shared.text('defaultSearchSort', 'popular_desc'), hideAi: !SettingsStore.shared.bool('searchShowAi'), startDate: '', endDate: '', bookmarkTag: '' };
   }
@@ -97,14 +104,8 @@ export struct SearchResultsPage {
   }
   @Builder
   resultTabs() {
-    HdsTabs({ barPosition: BarPosition.End, index: this.selected }) {
-      TabContent() { Column() {}.height(0) }.tabBar(this.route.kind === 'novel' ? $r('app.string.novels') : $r('app.string.illustrations'))
-      TabContent() { Column() {}.height(0) }.tabBar($r('app.string.users'))
-    }.barMode(BarMode.Fixed).barHeight(40).barOverlap(true).vertical(false).scrollable(false)
-      .barBackgroundStyle({ maskColor: Color.Transparent, maskHeight: 48 })
-      .barFloatingStyle(glassTabs(4, { maskColor: Color.Transparent, maskHeight: 48 })).animationDuration(260)
-      .onTabBarClick((index: number) => this.switchTab(index)).onChange((index: number) => this.switchTab(index))
-      .width('100%').height(48).backgroundColor(Color.Transparent).clip(false)
+    NativeTopTabs({ items: this.resultItems, selected: this.selected,
+      onSelect: (index: number) => { this.switchTab(index); } })
   }
   @Builder
   filters() {
