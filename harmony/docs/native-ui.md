@@ -30,7 +30,7 @@ Huawei отдаёт руководства через JavaScript-приложе�
 
 输入使用官方 [Search](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-search.md) 的 onSubmit/onTextSelectionChange、SearchController.stopEditing/caretPosition，以及 [FocusController](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-universal-attributes-focus.md)。onShown 请求输入焦点，onHidden 清理补全并收起键盘；实际键盘时序仍待设备验证。补全采用 PiPixiv 的 300 ms 防抖、光标词替换并保留排除符号，旧输入或离页后的响应不得覆盖新状态。历史按账号、插画/小说、关键词/ID 分开，用户查询不记历史；既有插画历史键保持兼容。
 
-结果标题下使用与主页相同的 HdsTabs 玻璃页签及 260 ms Swiper 动画；插画/小说可切换到用户结果，用户与 ID 搜索只显示相应页面。结果使用 WaterFlow 与 LazyForEach，共用泛型分页模型；插画采用视频中的正方形封面、页数和覆盖式收藏按钮。返回作品详情后保留结果滚动位置，使用当前会话的收藏状态更新图标。滚动离开首屏后显示原生玻璃返回顶部按钮。日期、收藏量和筛选按钮位于标题右侧，用户页签与 ID 查询隐藏这些操作。
+结果标题下使用与主页相同的 HdsTabs 玻璃页签及 260 ms Swiper 动画；插画/小说可切换到用户结果，用户与 ID 搜索只显示相应页面。结果使用 WaterFlow 与 LazyForEach，共用泛型分页模型；插画采用视频中的正方形封面、页数和覆盖式收藏按钮。返回作品详情后保留结果滚动位置，使用当前会话的收藏状态更新图标。滚动离开首屏后显示原生玻璃返回顶部按钮。日期、收藏量和筛选按钮位于标题右侧，用户页签与 ID 查询隐藏这些操作。用户查询只使用原关键词，切换作品筛选不会改写用户关键词、重新请求或重置用户滚动位置。
 
 筛选使用原生 Sheet、[Select](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-select.md)、Toggle 与 [DatePicker](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-datepicker.md)。已接通标签部分/完全匹配、标题描述、时间/人气排序、AI 开关、日期范围；Premium 使用数值收藏量范围，其他账号使用原 PiPixiv 的 users入り 标签。热门默认排序按原接口为非 Premium 使用 popular-preview 单页，其他查询自动追加下一页；该接口的日期等能力由 Pixiv 决定，不在本地伪造分页。尚未移植 PiPixiv 的完整高级条件、选项建议、屏蔽规则和筛选偏好持久化，不能称为全部搜索功能逐项等价。
 

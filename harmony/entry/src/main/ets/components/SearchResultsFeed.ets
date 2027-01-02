@@ -27,6 +27,7 @@ export struct SearchResultsFeed {
   private scroller: Scroller = new Scroller();
   private source: ArtworkSource<SearchHit> = new ArtworkSource<SearchHit>();
   private rows: SearchHit[] = [];
+  private planned: string = '';
   private model: FeedModel<SearchHit> = new FeedModel<SearchHit>(
     (operation: string, args: RequestArgs) => Client.shared.searchFeed(operation, args),
     (state: FeedState<SearchHit>) => {
@@ -39,12 +40,16 @@ export struct SearchResultsFeed {
   aboutToDisappear(): void { this.model.dispose(); }
   private activate(): void { this.model.activate(this.active && Client.shared.signedIn()); }
   private reset(): void {
-    this.model.activate(false);
-    this.model.reset(this.route.byId ? 'searchId' : 'search', {
-      word: this.route.word, kind: this.route.kind, target: this.filter.target, sort: this.filter.sort,
-      hideAi: this.filter.hideAi, startDate: this.filter.startDate, endDate: this.filter.endDate, bookmarkTag: this.filter.bookmarkTag,
-      bookmarkMin: this.filter.bookmarkMin, bookmarkMax: this.filter.bookmarkMax
-    });
+    const args: RequestArgs = { word: this.route.word, kind: this.route.kind };
+    if (this.route.kind !== 'user') {
+      args.target = this.filter.target; args.sort = this.filter.sort; args.hideAi = this.filter.hideAi;
+      args.startDate = this.filter.startDate; args.endDate = this.filter.endDate; args.bookmarkTag = this.filter.bookmarkTag;
+      args.bookmarkMin = this.filter.bookmarkMin; args.bookmarkMax = this.filter.bookmarkMax;
+    }
+    const key = (this.route.byId ? 'id:' : 'query:') + JSON.stringify(args);
+    if (this.planned === key) { this.activate(); return; }
+    this.planned = key; this.model.activate(false);
+    this.model.reset(this.route.byId ? 'searchId' : 'search', args);
     this.showTop = false;
     this.scroller.scrollEdge(Edge.Top);
     this.activate();

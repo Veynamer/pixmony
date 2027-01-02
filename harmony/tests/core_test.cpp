@@ -31,6 +31,7 @@ int main() {
     assert(filtered.find("search_ai_type=0&start_date=2024-02-29&end_date=2024-03-01") != std::string::npos);
     assert(filtered.find(Encode("猫 100 users入り")) != std::string::npos);
     assert(Plan("search", {{"word", "cat"}, {"kind", "user"}})["url"] == "https://app-api.pixiv.net/v1/search/user?filter=for_android&word=cat");
+    assert(Plan("search", {{"word", "cat"}, {"kind", "user"}, {"bookmarkTag", "100 users入り"}})["url"] == "https://app-api.pixiv.net/v1/search/user?filter=for_android&word=cat");
     assert(Plan("search", {{"word", "cat"}, {"sort", "popular_desc"}})["url"].get<std::string>().find("search/popular-preview/illust?") != std::string::npos);
     assert(Plan("search", {{"word", "cat"}, {"sort", "popular_desc"}, {"premium", true}})["url"].get<std::string>().find("search/illust?") != std::string::npos);
     assert(Plan("searchId", {{"word", "42"}, {"kind", "novel"}})["url"] == "https://app-api.pixiv.net/v2/novel/detail?novel_id=42");

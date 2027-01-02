@@ -38,11 +38,13 @@ export struct SearchResultsPage {
       if (generation !== this.generation) return;
       const context = this.getUIContext().getHostContext();
       if (context) await SearchStore.open(context).remember(owner, this.route.word, this.route.kind, this.route.byId);
-      const premium = await Client.shared.searchPremium();
-      if (generation === this.generation) this.premium = premium;
     } catch (_) {
       if (generation === this.generation) this.getUIContext().getPromptAction().showToast({ message: $r('app.string.search_save_failed') });
     }
+    try {
+      const premium = await Client.shared.searchPremium();
+      if (generation === this.generation) this.premium = premium;
+    } catch (_) {}
   }
   private hide(): void { this.active = false; ++this.generation; this.showSheet = false; }
   private openSheet(section: string): void { this.sheet = section; this.showSheet = true; }

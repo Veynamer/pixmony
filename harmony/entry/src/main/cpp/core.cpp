@@ -126,7 +126,7 @@ Json Plan(const std::string &op, const Json &a) {
         auto word = Term(a);
         const auto kind = Choice(a, "kind", "illust", {"illust", "novel", "user"});
         const auto tag = a.value("bookmarkTag", std::string());
-        if (!tag.empty()) {
+        if (kind != "user" && !tag.empty()) {
             const auto number = tag.substr(0, tag.find(' '));
             if (tag != number + " users入り" || number.empty() || number.size() > 5) throw std::invalid_argument("Invalid bookmark tag");
             Id(number); word += " " + tag;

@@ -2,10 +2,10 @@ import { SearchFilter } from '../model/Models';
 
 @Component
 export struct SearchFilterSheet {
-  @Prop filter: SearchFilter;
-  section: string = 'filter';
-  novel: boolean = false;
-  premium: boolean = false;
+  @Prop @Watch('sync') filter: SearchFilter;
+  @Prop section: string = 'filter';
+  @Prop novel: boolean = false;
+  @Prop premium: boolean = false;
   onApply: (filter: SearchFilter) => void = () => {};
   @State private target: number = 0;
   @State private sort: number = 0;
@@ -20,7 +20,8 @@ export struct SearchFilterSheet {
   private bookmarks: string[] = ['100', '250', '500', '1000', '5000', '7500', '10000', '20000', '30000', '50000'];
   private minimums: number[] = [10, 30, 50, 100, 300, 500, 1000, 5000, 10000, 50000];
   private maximums: number[] = [29, 49, 99, 299, 499, 999, 4999, 9999, 49999];
-  aboutToAppear(): void {
+  aboutToAppear(): void { this.sync(); }
+  private sync(): void {
     this.target = Math.max(0, this.targets.indexOf(this.filter.target));
     this.sort = Math.max(0, this.sorts.indexOf(this.filter.sort));
     this.showAi = !this.filter.hideAi; this.start = this.filter.startDate; this.end = this.filter.endDate; this.bookmark = this.filter.bookmarkTag;
