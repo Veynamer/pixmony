@@ -1,6 +1,7 @@
 import { UserProfile } from '../model/Models';
 import { Client } from '../services/Client';
 import { ArtworkImage } from './ArtworkImage';
+import { SettingsRow } from './SettingsRow';
 
 @Component
 export struct Account {
@@ -11,6 +12,7 @@ export struct Account {
   onProfile: (id: string, name: string) => void = () => {};
   onBookmarks: () => void = () => {};
   onFollowing: () => void = () => {};
+  onFollowList: () => void = () => {};
   onSettings: () => void = () => {};
   onAbout: () => void = () => {};
   @Prop @Watch('sync') epoch: number = 0;
@@ -56,80 +58,116 @@ export struct Account {
     catch (_) { this.failed = true; this.failedLogout = true; this.connected = Client.shared.signedIn(); }
     finally { this.busy = false; }
   }
+  @Styles
+  card() {
+    .margin({ left: 16, right: 16 }).borderRadius(20).clip(true)
+  }
+  @Styles
+  cardItem() {
+    .height(undefined).padding(0)
+  }
   @Builder
-  entry(icon: Resource, title: ResourceStr, action: () => void) {
-    Row({ space: 16 }) {
-      SymbolGlyph(icon).fontSize(24).fontColor([$r('sys.color.ohos_id_color_text_secondary')])
-      Text(title).layoutWeight(1).fontSize($r('sys.float.ohos_id_text_size_body1'))
-      SymbolGlyph($r('sys.symbol.chevron_right')).fontSize(16)
-        .fontColor([$r('sys.color.ohos_id_color_text_secondary')])
-    }.padding(20).width('100%').onClick(action).focusable(true).accessibilityGroup(true)
+  identity() {
+    Button({ type: ButtonType.Normal }) {
+      Row({ space: 12 }) {
+        Stack() {
+          if (this.profile?.avatar) {
+            ArtworkImage({ src: this.profile?.avatar ?? '' }).width(56).height(56)
+          } else {
+            SymbolGlyph($r('sys.symbol.person_fill')).fontSize(28)
+              .fontColor([$r('sys.color.ohos_id_color_text_secondary')])
+          }
+        }.width(56).height(56).borderRadius(28).clip(true)
+          .backgroundColor($r('sys.color.ohos_id_color_component_normal')).accessibilityLevel('no')
+        Column({ space: 4 }) {
+          Text(this.connected ? (this.profile?.name || Client.shared.name() || $r('app.string.account')) : $r('app.string.sign_in'))
+            .fontSize($r('sys.float.ohos_id_text_size_headline8')).fontWeight(FontWeight.Medium)
+            .fontColor($r('sys.color.ohos_id_color_text_primary')).width('100%')
+          if (this.connected && (this.profile?.id || Client.shared.userId())) {
+            Text('ID: ' + (this.profile?.id ?? Client.shared.userId()))
+              .fontSize($r('sys.float.ohos_id_text_size_body2')).fontColor($r('sys.color.ohos_id_color_text_secondary')).width('100%')
+          }
+          if (!this.connected) {
+            Text($r('app.string.account_help')).fontSize($r('sys.float.ohos_id_text_size_body2'))
+              .fontColor($r('sys.color.ohos_id_color_text_secondary')).width('100%')
+          }
+        }.layoutWeight(1).alignItems(HorizontalAlign.Start)
+        if (this.loading) { LoadingProgress().width(20).height(20).accessibilityText($r('app.string.loading')) }
+        else {
+          SymbolGlyph($r('sys.symbol.chevron_right')).fontSize(16)
+            .fontColor([$r('sys.color.ohos_id_color_text_tertiary')]).accessibilityLevel('no')
+        }
+      }.width('100%')
+    }.buttonStyle(ButtonStyleMode.TEXTUAL).backgroundColor(Color.Transparent).borderRadius(12).enabled(!this.busy)
+      .width('100%').padding(12).constraintSize({ minHeight: 80 })
+      .accessibilityDescription(this.connected ? $r('app.string.view_profile') : $r('app.string.sign_in'))
+      .onClick(() => { if (this.connected) this.openProfile(); else this.onWebLogin(); })
+  }
+  @Builder
+  statistic(value: number, title: Resource, action: () => void) {
+    Button({ type: ButtonType.Normal }) {
+      Column({ space: 4 }) {
+        Text(value.toString()).fontSize($r('sys.float.ohos_id_text_size_body1')).fontWeight(FontWeight.Medium)
+          .fontColor($r('sys.color.ohos_id_color_text_primary')).width('100%').textAlign(TextAlign.Center)
+        Text(title).fontSize($r('sys.float.ohos_id_text_size_body2')).fontColor($r('sys.color.ohos_id_color_text_secondary'))
+          .width('100%').textAlign(TextAlign.Center)
+      }.width('100%')
+    }.buttonStyle(ButtonStyleMode.TEXTUAL).backgroundColor(Color.Transparent).borderRadius(12).padding(12)
+      .layoutWeight(1).constraintSize({ minHeight: 64 }).enabled(!this.busy).onClick(action)
   }
   build() {
-    List({ space: 24, scroller: this.scroller }) {
+    List({ space: 12, scroller: this.scroller }) {
       ListItemGroup({ style: ListItemGroupStyle.CARD }) {
-        ListItem() {
-          Row({ space: 16 }) {
-            if (this.profile?.avatar) {
-              ArtworkImage({ src: this.profile?.avatar ?? '' }).width(64).height(64).borderRadius(32).clip(true)
-            } else {
-              SymbolGlyph($r('sys.symbol.person')).fontSize(64)
-                .fontColor([$r('sys.color.ohos_id_color_text_secondary')])
-            }
-            Column({ space: 6 }) {
-              Text(this.connected ? (this.profile?.name || Client.shared.name() || $r('app.string.account')) : $r('app.string.sign_in'))
-                .fontSize($r('sys.float.ohos_id_text_size_headline6')).fontWeight(FontWeight.Bold).maxLines(2)
-              if (this.connected && (this.profile?.id || Client.shared.userId())) {
-                Text('ID: ' + (this.profile?.id ?? Client.shared.userId()))
-                  .fontSize($r('sys.float.ohos_id_text_size_body2')).fontColor($r('sys.color.ohos_id_color_text_secondary'))
-              }
-              Text(this.connected ? $r('app.string.view_profile') : $r('app.string.account_help'))
-                .fontSize($r('sys.float.ohos_id_text_size_body2')).fontColor($r('sys.color.ohos_id_color_text_secondary'))
-            }.layoutWeight(1).alignItems(HorizontalAlign.Start)
-            if (this.loading) { LoadingProgress().width(24).height(24) }
-          }.padding(20).width('100%').onClick(() => { if (this.connected) this.openProfile(); else this.onWebLogin(); })
-            .accessibilityGroup(true).focusable(true)
-        }
+        ListItem({ style: ListItemStyle.CARD }) { this.identity() }.cardItem()
         if (this.profile) {
-          ListItem() {
+          ListItem({ style: ListItemStyle.CARD }) {
             Row() {
-              Column({ space: 4 }) {
-                Text(this.profile.works.toString()).fontWeight(FontWeight.Bold)
-                Text($r('app.string.works')).fontColor($r('sys.color.ohos_id_color_text_secondary'))
-              }.layoutWeight(1).padding(16).onClick(() => this.openProfile()).focusable(true).accessibilityGroup(true)
-              Column({ space: 4 }) {
-                Text(this.profile.following.toString()).fontWeight(FontWeight.Bold)
-                Text($r('app.string.following')).fontColor($r('sys.color.ohos_id_color_text_secondary'))
-              }.layoutWeight(1).padding(16).accessibilityGroup(true)
-            }.width('100%')
-          }
+              this.statistic(this.profile.works, $r('app.string.works'), () => this.openProfile())
+              this.statistic(this.profile.following, $r('app.string.following'), this.onFollowList)
+            }.width('100%').alignItems(VerticalAlign.Top)
+          }.cardItem()
         }
-      }
+      }.card().divider({ strokeWidth: 0.5, startMargin: 12, endMargin: 12, color: $r('sys.color.ohos_id_color_list_separator') })
       if (this.connected) {
         ListItemGroup({ style: ListItemGroupStyle.CARD }) {
-          ListItem() { this.entry($r('sys.symbol.bookmark'), $r('app.string.bookmarks'), this.onBookmarks) }
-          ListItem() { this.entry($r('sys.symbol.person'), $r('app.string.following_feed'), this.onFollowing) }
-          ListItem() { this.entry($r('sys.symbol.house'), $r('app.string.my_works'), () => this.openProfile()) }
-        }.divider({ strokeWidth: 0.5, startMargin: 60, endMargin: 16, color: $r('sys.color.ohos_id_color_component_normal') })
-      } else {
-        ListItem() { Button($r('app.string.connect')).onClick(() => this.onWebLogin()).width('100%') }
+          ListItem({ style: ListItemStyle.CARD }) {
+            SettingsRow({ title: $r('app.string.bookmarks'), icon: 'bookmarks', arrow: true, onActivate: this.onBookmarks })
+          }.cardItem()
+          ListItem({ style: ListItemStyle.CARD }) {
+            SettingsRow({ title: $r('app.string.following_feed'), icon: 'following', arrow: true, onActivate: this.onFollowing })
+          }.cardItem()
+          ListItem({ style: ListItemStyle.CARD }) {
+            SettingsRow({ title: $r('app.string.my_works'), icon: 'works', arrow: true, onActivate: () => this.openProfile() })
+          }.cardItem()
+        }.card().divider({ strokeWidth: 0.5, startMargin: 56, endMargin: 12, color: $r('sys.color.ohos_id_color_list_separator') })
       }
       ListItemGroup({ style: ListItemGroupStyle.CARD }) {
-        ListItem() { this.entry($r('sys.symbol.gearshape'), $r('app.string.setting'), this.onSettings) }
-        ListItem() { this.entry($r('sys.symbol.info_circle'), $r('app.string.about_title'), this.onAbout) }
-        if (this.connected) {
-          ListItem() { Button($r('app.string.sign_out')).enabled(!this.busy).onClick(() => this.confirmLogout()).margin(16) }
-        }
+        ListItem({ style: ListItemStyle.CARD }) {
+          SettingsRow({ title: $r('app.string.setting'), icon: 'settings', arrow: true, onActivate: this.onSettings })
+        }.cardItem()
+        ListItem({ style: ListItemStyle.CARD }) {
+          SettingsRow({ title: $r('app.string.about_title'), icon: 'about', arrow: true, onActivate: this.onAbout })
+        }.cardItem()
+      }.card().divider({ strokeWidth: 0.5, startMargin: 56, endMargin: 12, color: $r('sys.color.ohos_id_color_list_separator') })
+      if (this.connected) {
+        ListItemGroup({ style: ListItemGroupStyle.CARD }) {
+          ListItem({ style: ListItemStyle.CARD }) {
+            SettingsRow({ title: $r('app.string.sign_out'), destructive: true, busy: this.busy, onActivate: () => this.confirmLogout() })
+          }.cardItem()
+        }.card()
       }
-      if (this.busy) { ListItem() { LoadingProgress().width(32).height(32) } }
       if (this.failed) {
-        ListItem() {
-          Column({ space: 8 }) {
-            Text($r('app.string.request_failed')).fontColor($r('sys.color.ohos_id_color_text_secondary'))
-            Button($r('app.string.retry')).onClick(() => { if (this.failedLogout) this.confirmLogout(); else this.load(); })
-          }.width('100%')
-        }
+        ListItemGroup({ style: ListItemGroupStyle.CARD }) {
+          ListItem({ style: ListItemStyle.CARD }) {
+            Text($r('app.string.request_failed')).fontSize($r('sys.float.ohos_id_text_size_body2'))
+              .fontColor($r('sys.color.ohos_id_color_text_secondary')).width('100%').padding(12)
+          }.cardItem()
+          ListItem({ style: ListItemStyle.CARD }) {
+            SettingsRow({ title: $r('app.string.retry'), busy: this.loading || this.busy,
+              onActivate: () => { if (this.failedLogout) this.confirmLogout(); else this.load(); } })
+          }.cardItem()
+        }.card()
       }
-    }.width('100%').height('100%').contentStartOffset(this.topInset).contentEndOffset(96).padding({ left: 16, right: 16 }).clip(false)
+    }.width('100%').height('100%').cachedCount(2).contentStartOffset(this.topInset).contentEndOffset(96).clip(false)
   }
 }

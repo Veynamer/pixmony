@@ -105,3 +105,11 @@ Huawei отдаёт руководства через JavaScript-приложе�
 第 41 次 CI 发现分组边界的 Record 对象字面量不符合 ArkTS 规则，以及 ClickEvent 不提供 stopPropagation。边界改为显式 string[]；Toggle 使用独立 onClick 识别，保留 onChange，由原生父子手势规则处理，未使用 onTouch 拦截。依据 [官方单击事件](https://developer.huawei.com/consumer/en/doc/harmonyos-references/ts-universal-events-click/)、[父子同类手势的子组件优先规则](https://github.com/openharmony/docs/blob/master/en/application-dev/ui/arkts-gesture-events-multi-level-gesture.md) 及 SDK 类型声明。第 42 次 CI 已通过，下载后的 HAP、字节码及双架构原生库已复核；尚未在 HarmonyOS 设备上进行本次界面验证。
 
 用户后续提供的新 HAP 设置截图显示语言值被截为“По …”，箭头前仍有大块空白。Select 仅设置 maxWidth 时，其内部文本不能可靠获得按钮的可用宽度。本次给 Select 明确 48% 行宽，并使用 API 20 的 TextModifier：文本 layoutWeight(1)、末端对齐及最多三行自然换行，沿用系统 body1 字体与次级颜色，不缩小字体。实例只在组件创建时配置一次。依据官方 Select.textModifier 示例及 controlSize/width 的布局优先级；新截图确认的是修订前问题，修改后仍需同屏复核。截图：pixmony-artifacts/screenshots/settings-language-truncation.png。
+
+### 账号页与设置统一
+
+用户手机当前账号页截图（pixmony-artifacts/screenshots/account-style-before.png）显示身份区姓名字号和留白过大，卡片外边距与 List 横向 padding 重复，普通入口仍使用无底色图标。按已确认的设置方向统一为同一 SettingsRow/SettingIcon：32 vp 彩色系统图标、48 vp 最小自适应行高、文字起点分隔线、16 vp 组外边距、20 vp 卡片圆角和 12 vp 组间距。List 取消重复横向 padding，保留原有实测顶部偏移、96 vp 尾部避让及 clip(false)，HDS 标题与底部玻璃栏沿用根页面实现。
+
+身份区采用原生普通 Button、56 vp 头像和系统 headline8 姓名字号，ID 紧随姓名；姓名与辅助文字自然换行。资料加载进度放在身份行尾，未登录时同一身份卡可打开现有网页登录。作品和关注数采用等权原生 Button，关注数接入现有 userFollowing 集合路由，作品仍进入本人资料。书签/关注动态/我的作品与设置/关于分组排列；退出为单独的系统警告色动作行，进行中原位显示 LoadingProgress 并禁用重复点击，保留现有确认与失败重试。
+
+使用 [ArkUI CARD 列表](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-container-listitemgroup.md)、[Button](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-button.md) 与官方系统 Symbol/字号资源，未自绘玻璃或使用 Android 布局。头像尺寸、分组顺序及间距是本应用对参考风格的适配，不宣称为 Huawei 强制模板。此图记录修订前页面，最终 HAP 仍需同屏检查长姓名、未登录状态、统计入口、滚动避让和退出流程；CI 结果见根目录 docs/BUILD-VALIDATION.md。

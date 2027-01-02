@@ -264,6 +264,8 @@ struct Index {
             Account({ scroller: this.account, topInset: this.headerGap() + 16, epoch: this.epoch, active: this.selected === 4,
               onProfile: (id: string, name: string) => this.paths.pushPath({ name: 'user', param: { id: id, name: name } as UserRoute }),
               onBookmarks: () => this.paths.pushPath({ name: 'bookmarks' }), onFollowing: () => { this.selected = 2; },
+              onFollowList: () => this.paths.pushPath({ name: 'userCollection', param: { operation: 'userFollowing',
+                args: { userId: Client.shared.userId() }, title: $r('app.string.following') } as CollectionRoute }),
               onSettings: () => this.paths.pushPath({ name: 'settings', param: '' }),
               onAbout: () => this.paths.pushPath({ name: 'about' }), onWebLogin: () => this.paths.pushPath({ name: 'login' }),
               onChanged: () => {
