@@ -79,3 +79,7 @@ C++ 增加用户/小说搜索、ID 详情、补全、日期/排序/目标/AI/收
 
 
 根据用户手机当前系统设置顶部页签截图，主页和搜索结果改用官方 TabSegmentButtonV2，共享全宽中性胶囊、系统模糊与选中反馈。保留现有 Swiper 动画和手势同步、标题测量与底部 HDS 栏。组件选型及截图依据见 native-ui.md；最终外观、深浅色、字号及快速切换需在新 HAP 上确认，本地只执行通用检查。
+
+### API 26 材质与工具链
+
+按用户授权升级 SDK 26.0.1.130（API 26）、Command Line Tools 26.0.1.470、Hvigor 6.26.24。版本已从华为原始归档核实；顶部 TabSegmentButtonV2 使用公开 ImmersiveMaterial.THIN 和原生状态动画。增加已安装 SDK 门禁并在 CI 采用 Java 21；本地仅运行通用检查，升级后的 HAP 编译与设备外观验收待完成。

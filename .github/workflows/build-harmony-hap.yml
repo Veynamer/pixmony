@@ -44,15 +44,64 @@ jobs:
       - uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
-          java-version: '17'
-      - name: Install HarmonyOS tools 6.1.1.280 (same as HeliBoard)
-        uses: libsdl-org/SDL/.github/actions/setup-harmonyos-toolchain@f4d12869063359f7180d72f5b4a63a93e50b9d8f
+          java-version: '21'
+      - name: Validate API 26 toolchain configuration
+        env:
+          TOOLS_URL: ${{ secrets.HARMONY_API26_TOOLS_URL }}
+          TOOLS_SHA256: ${{ vars.HARMONY_API26_TOOLS_SHA256 }}
+        run: |
+          python3 - <<'PYTHON'
+          import os, re
+          from urllib.parse import urlsplit
+          if urlsplit(os.environ['TOOLS_URL']).scheme != 'https' or not re.fullmatch(r'[0-9a-fA-F]{64}', os.environ['TOOLS_SHA256']):
+              raise SystemExit('Configure the HARMONY_API26_TOOLS_URL repository secret and HARMONY_API26_TOOLS_SHA256 variable for the official Linux API 26 Command Line Tools archive.')
+          PYTHON
+      - name: Cache API 26 Command Line Tools archive
+        id: tools-cache
+        uses: actions/cache@v5
+        with:
+          path: ${{ runner.temp }}/pixmony-api26-tools.zip
+          key: harmony-api26-linux-x64-${{ vars.HARMONY_API26_TOOLS_SHA256 }}
+      - name: Download API 26 Command Line Tools
+        if: steps.tools-cache.outputs.cache-hit != 'true'
+        env:
+          TOOLS_URL: ${{ secrets.HARMONY_API26_TOOLS_URL }}
+        run: curl --fail --location --retry 3 --output "${RUNNER_TEMP}/pixmony-api26-tools.zip" "${TOOLS_URL}"
+      - name: Verify and install API 26 toolchain
+        env:
+          TOOLS_SHA256: ${{ vars.HARMONY_API26_TOOLS_SHA256 }}
+        run: |
+          python3 - <<'PYTHON'
+          import hashlib, os
+          from pathlib import Path
+          archive = Path(os.environ['RUNNER_TEMP']) / 'pixmony-api26-tools.zip'
+          with archive.open('rb') as source:
+              digest = hashlib.file_digest(source, 'sha256').hexdigest()
+          if digest != os.environ['TOOLS_SHA256'].lower():
+              raise SystemExit('API 26 toolchain archive SHA-256 mismatch')
+          PYTHON
+          unzip -q "${RUNNER_TEMP}/pixmony-api26-tools.zip" -d "${RUNNER_TEMP}/pixmony-api26-tools"
+          tools_root="${RUNNER_TEMP}/pixmony-api26-tools"
+          if [ -d "${tools_root}/command-line-tools" ]; then
+            tools_root="${tools_root}/command-line-tools"
+          fi
+          python3 scripts/check_sdk.py "${tools_root}/sdk/default"
+          chmod +x "${tools_root}/bin/"*
+          echo "${tools_root}/bin" >> "${GITHUB_PATH}"
+          echo "${tools_root}/sdk/default/openharmony/toolchains" >> "${GITHUB_PATH}"
+          echo "DEVECO_SDK_HOME=${tools_root}/sdk" >> "${GITHUB_ENV}"
+          echo "HARMONY_API26_TOOLS_SHA256=${TOOLS_SHA256}" >> "${GITHUB_ENV}"
+      - name: Record installed tool versions
+        run: |
+          cat "${DEVECO_SDK_HOME}/../version.txt"
+          hvigorw --version
+          ohpm --version
       - name: Record official HDS Tabs API
         run: |
           python3 - <<'PYTHON'
           import os
           from pathlib import Path
-          sdk = Path(os.environ['RUNNER_TEMP']) / 'command-line-tools/sdk/default'
+          sdk = Path(os.environ['DEVECO_SDK_HOME']) / 'default'
           for path in (sdk / 'hms/ets').rglob('*.d.*'):
               content = path.read_text()
               if 'HdsTabs' in content or 'hdsmaterial' in path.name.lower():

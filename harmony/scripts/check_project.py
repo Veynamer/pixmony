@@ -36,8 +36,8 @@ def check(root=ROOT):
                 errors.append(f'Missing import {relative} in {path}')
     profile = parsed.get('build-profile.json5', {})
     products = profile.get('app', {}).get('products', [])
-    if not products or any(p.get('compileSdkVersion') != '6.1.1(24)' for p in products):
-        errors.append('Compile SDK must match HeliBoard: 6.1.1(24)')
+    if not products or any(any(p.get(key) != '26.0.1' for key in ('compileSdkVersion', 'compatibleSdkVersion', 'targetSdkVersion')) for p in products):
+        errors.append('Compile SDK, compatible SDK and target SDK must be 26.0.1 (API 26)')
     pages = parsed.get('entry/src/main/resources/base/profile/main_pages.json', {}).get('src', [])
     for page in pages:
         if not (root / 'entry/src/main/ets' / (page + '.ets')).is_file():

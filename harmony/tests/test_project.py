@@ -30,5 +30,5 @@ class ProjectChecks(unittest.TestCase):
             root = Path(tmp) / 'harmony'
             shutil.copytree(ROOT, root, ignore=shutil.ignore_patterns('__pycache__'))
             profile = root / 'build-profile.json5'
-            profile.write_text(profile.read_text().replace('6.1.1(24)', '7.0.0(99)'))
+            profile.write_text(profile.read_text().replace('26.0.1', '99.0.0'))
             self.assertTrue(any('Compile SDK' in e for e in checker.check(root)))

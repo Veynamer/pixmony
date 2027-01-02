@@ -1,6 +1,6 @@
 # Основание интерфейса
 
-Дата проверки: 1 января 2027. SDK выбран по проекту Veynamer/HeliBoard: 6.1.1 (24). Обозначение HarmonyOS 7 описывает целевую систему пользователя, а не подтверждённую версию SDK.
+检查日期：2027 年 1 月 2 日。SDK 升级为 26.0.1.130（API 26），Command Line Tools 26.0.1.470、Hvigor 6.26.24；版本来自华为原始压缩包的 version.txt 和 SDK 清单。HarmonyOS 7 是用户的目标系统描述；设备兼容性需实际验证。
 
 Используются стандартные компоненты ArkUI с системными свойствами. Документация задаёт API, поведение и правила применения компонентов; готовой официальной раскладки клиента Pixiv у Huawei нет. Разделение функций Pixiv на экраны — адаптация приложения, а не приписанный Huawei шаблон.
 
@@ -121,4 +121,6 @@ Huawei отдаёт руководства через JavaScript-приложе�
 
 依据 [官方 SegmentButtonV2](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ohos-arkui-advanced-SegmentButtonV2.md)：TabSegmentButtonV2 用于内容分类切换，采用原生选中背景、前景色、交互与过渡；通过 $selectedIndex 回调连接现有 SwiperController.changeIndex(index, true)，Swiper 的 onAnimationStart/onChange 将手势结果同步回页签。项目不绘制或手动移动选中块，不用蓝色 BOARD 替代中性选中态。
 
-组件背景使用透明底色与 COMPONENT_REGULAR 系统背景模糊，保留 HDS 标题的原有模糊配置；尺寸适配为左右 16 vp、40 vp 最小胶囊高度、48 vp 标题底部区域、4 vp 内边距和系统 body1 字号。24/20 vp 最大圆角请求由原生组件按实际尺寸处理。以上数值是本应用按截图的适配，并非 Huawei 强制模板；截图不能证明系统设置内部采用的具体组件，也不代表最终 HAP 已完成同屏验证。待设备确认选中块、玻璃边界、深浅色、大字、点击/滑动/快速反向切换及内容滚动后的模糊。
+第 47 次构建的设备截图显示 COMPONENT_REGULAR 产生了不透明灰色背景，不能代表参考图的玻璃材质。升级 API 26 后，组件改用 backgroundSystemMaterial: new uiMaterial.ImmersiveMaterial({ style: uiMaterial.ImmersiveStyle.THIN })；不设置额外背景色和手工圆角，由原生材质负责外观与反色。enableStateAnimation 使程序修改 selectedIndex 时也启用属性动画。保留 HDS 标题原有配置；左右 16 vp、40 vp 最小高度、48 vp 标题底部区域、4 vp 内边距和系统 body1 字号属于应用适配。
+
+依据所下载 SDK 的 @ohos.arkui.advanced.SegmentButtonV2.d.ets 与 @ohos.arkui.uiMaterial.d.ts：backgroundSystemMaterial、ImmersiveMaterial 从 API 26.0.0 公开；enableStateAnimation 从 API 24 提供。材质效果受设备能力及系统设置影响。CI 在编译前核对实际 API 26、材质声明及 UIDesignKit，拒绝误装 API 24。需在新 HAP 上复查玻璃边界、深浅色、大字、点击/滑动/快速反向切换；尚未声称完成设备验收。
