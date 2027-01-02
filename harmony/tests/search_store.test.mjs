@@ -65,3 +65,22 @@ test('flush failures reach the caller and do not block later changes', async () 
   await second;
   assert.deepEqual(store.load('7').tags, ['second', 'first']);
 });
+
+test('input history separates novels and IDs, deletes one item and omits user searches', async () => {
+  const { store } = harness();
+  await store.remember('7', '猫');
+  await store.remember('7', '猫耳');
+  await store.remember('7', 'story', 'novel');
+  await store.remember('7', '42', 'illust', true);
+  await store.remember('7', '99', 'novel', true);
+  await store.remember('7', 'author', 'user');
+  await store.removeHistory('7', '猫');
+  assert.deepEqual(store.load('7').history, ['猫耳']);
+  assert.deepEqual(store.load('7', 'novel').history, ['story']);
+  assert.deepEqual(store.load('7', 'illust', true).history, ['42']);
+  assert.deepEqual(store.load('7', 'novel', true).history, ['99']);
+  assert.deepEqual(store.load('7', 'user').history, []);
+  await store.removeHistory('7', '42', 'illust', true);
+  assert.deepEqual(store.load('7', 'illust', true).history, []);
+  assert.deepEqual(store.load('8').history, []);
+});

@@ -3,7 +3,7 @@ import { http } from '@kit.NetworkKit';
 import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 import { util } from '@kit.ArkTS';
 import { common } from '@kit.AbilityKit';
-import { Artwork, FeedPage, UserProfile, Session, RequestArgs, RequestPlan, TrendingTag } from '../model/Models';
+import { Artwork, FeedPage, UserProfile, Session, RequestArgs, RequestPlan, TrendingTag, SearchHit, SearchSuggestion } from '../model/Models';
 import { Vault } from './Vault';
 
 export class Client {
@@ -13,6 +13,8 @@ export class Client {
   private deadline: number = 0;
   private generation: number = 0;
   private authFlight?: Promise<void>;
+  private premium?: boolean;
+  private bookmarks: Map<string, boolean> = new Map();
   private requests: Set<http.HttpRequest> = new Set();
 
   async init(_context: common.UIAbilityContext): Promise<void> {
@@ -94,13 +96,16 @@ export class Client {
     this.requests.clear();
     if (this.authFlight) await this.authFlight.catch(() => {});
     await Vault.clear();
-    this.session = undefined; this.savedToken = ''; this.deadline = 0;
+    this.session = undefined; this.savedToken = ''; this.deadline = 0; this.premium = undefined; this.bookmarks.clear();
   }
   private async call(operation: string, args: RequestArgs): Promise<string> {
     const generation = this.generation;
     await this.ensureSession();
     const actual: RequestArgs = {
-      userId: args.userId ?? this.session?.userId, id: args.id, word: args.word, next: args.next
+      userId: args.userId ?? this.session?.userId, id: args.id, word: args.word, next: args.next,
+      kind: args.kind, target: args.target, sort: args.sort, hideAi: args.hideAi,
+      startDate: args.startDate, endDate: args.endDate, bookmarkTag: args.bookmarkTag, premium: args.premium,
+      bookmarkMin: args.bookmarkMin, bookmarkMax: args.bookmarkMax
     };
     const plan = this.plan(operation, actual);
     let raw: string;
@@ -118,9 +123,35 @@ export class Client {
     const raw = await this.call(operation, args);
     return JSON.parse(core.dispatch('decodeFeed', raw)) as FeedPage;
   }
+  async searchFeed(operation: string, args: RequestArgs): Promise<FeedPage<SearchHit>> {
+    const generation = this.generation;
+    if (operation === 'search' && args.kind !== 'user' && args.sort === 'popular_desc') {
+      if (this.premium === undefined) await this.profile();
+      args.premium = this.premium ?? false;
+    }
+    if (generation !== this.generation) throw new Error('STALE');
+    const raw = await this.call(operation, args);
+    const page = JSON.parse(core.dispatch('decodeSearch', raw)) as FeedPage<SearchHit>;
+    if (operation === 'search' && args.kind !== 'user' && args.sort === 'popular_desc' && !args.premium) page.next = '';
+    return page;
+  }
+  async searchPremium(): Promise<boolean> {
+    if (this.premium === undefined) await this.profile();
+    return this.premium ?? false;
+  }
+  async novelText(id: string): Promise<string> {
+    const raw = await this.call('novelText', { id: id });
+    return JSON.parse(core.dispatch('decodeNovelText', JSON.stringify({ html: raw }))) as string;
+  }
+  async suggestions(word: string): Promise<SearchSuggestion[]> {
+    const raw = await this.call('autocomplete', { word: word });
+    return JSON.parse(core.dispatch('decodeSuggestions', raw)) as SearchSuggestion[];
+  }
   async bookmark(item: Artwork): Promise<void> {
     await this.call(item.bookmarked ? 'bookmarkDelete' : 'bookmarkAdd', { id: item.id });
+    this.bookmarks.set(item.id, !item.bookmarked);
   }
+  bookmarked(item: Artwork): boolean { return this.bookmarks.get(item.id) ?? item.bookmarked; }
   async searchOwner(): Promise<string> {
     const generation = this.generation;
     await this.ensureSession();
@@ -133,6 +164,8 @@ export class Client {
   }
   async profile(userId?: string): Promise<UserProfile> {
     const raw = await this.call('profile', { userId: userId });
-    return JSON.parse(core.dispatch('decodeProfile', raw)) as UserProfile;
+    const profile = JSON.parse(core.dispatch('decodeProfile', raw)) as UserProfile;
+    if (profile.id === this.session?.userId) this.premium = profile.premium;
+    return profile;
   }
 }

@@ -247,6 +247,98 @@
     {
       "name": "search_save_failed",
       "value": "Não foi possível salvar as alterações da pesquisa. Tente novamente."
+    },
+    {
+      "name": "users",
+      "value": "Usuários"
+    },
+    {
+      "name": "id_search",
+      "value": "Pesquisa por ID"
+    },
+    {
+      "name": "find_for",
+      "value": "Você está procurando"
+    },
+    {
+      "name": "delete",
+      "value": "Excluir"
+    },
+    {
+      "name": "date_range",
+      "value": "Intervalo de datas"
+    },
+    {
+      "name": "bookmark_range",
+      "value": "Intervalo de marcadores"
+    },
+    {
+      "name": "filter",
+      "value": "Filtrar"
+    },
+    {
+      "name": "label_default",
+      "value": "Padrão"
+    },
+    {
+      "name": "apply",
+      "value": "Aplicar"
+    },
+    {
+      "name": "back_to_top",
+      "value": "Voltar ao topo"
+    },
+    {
+      "name": "tags_partially_match",
+      "value": "Tags correspondem parcialmente"
+    },
+    {
+      "name": "tags_exact_match",
+      "value": "Tags correspondem exatamente"
+    },
+    {
+      "name": "title_and_description",
+      "value": "Título e descrição"
+    },
+    {
+      "name": "date_desc",
+      "value": "Mais recente"
+    },
+    {
+      "name": "date_asc",
+      "value": "Mais antigo"
+    },
+    {
+      "name": "popular_desc",
+      "value": "Popular"
+    },
+    {
+      "name": "popular_male",
+      "value": "Popular entre homens"
+    },
+    {
+      "name": "popular_female",
+      "value": "Popular entre mulheres"
+    },
+    {
+      "name": "ai_generate",
+      "value": "Gerado por IA"
+    },
+    {
+      "name": "popular_preview_paging_unavailable",
+      "value": "Em contas sem Pixiv Premium, a opção “Popular” mostra apenas uma página de pré-visualização"
+    },
+    {
+      "name": "switch_to_latest",
+      "value": "Mudar para “Mais recente”"
+    },
+    {
+      "name": "start_date",
+      "value": "Data inicial"
+    },
+    {
+      "name": "end_date",
+      "value": "Data final"
     }
   ]
 }

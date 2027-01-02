@@ -247,6 +247,98 @@
     {
       "name": "search_save_failed",
       "value": "検索の変更を保存できませんでした。もう一度お試しください。"
+    },
+    {
+      "name": "users",
+      "value": "ユーザー"
+    },
+    {
+      "name": "id_search",
+      "value": "ID検索"
+    },
+    {
+      "name": "find_for",
+      "value": "お探しですか"
+    },
+    {
+      "name": "delete",
+      "value": "削除"
+    },
+    {
+      "name": "date_range",
+      "value": "期間"
+    },
+    {
+      "name": "bookmark_range",
+      "value": "ブックマーク範囲"
+    },
+    {
+      "name": "filter",
+      "value": "フィルター"
+    },
+    {
+      "name": "label_default",
+      "value": "デフォルト"
+    },
+    {
+      "name": "apply",
+      "value": "適用"
+    },
+    {
+      "name": "back_to_top",
+      "value": "先頭に戻る"
+    },
+    {
+      "name": "tags_partially_match",
+      "value": "タグ部分一致"
+    },
+    {
+      "name": "tags_exact_match",
+      "value": "タグ完全一致"
+    },
+    {
+      "name": "title_and_description",
+      "value": "タイトルと説明"
+    },
+    {
+      "name": "date_desc",
+      "value": "新しい順"
+    },
+    {
+      "name": "date_asc",
+      "value": "古い順"
+    },
+    {
+      "name": "popular_desc",
+      "value": "人気順"
+    },
+    {
+      "name": "popular_male",
+      "value": "男子に人気"
+    },
+    {
+      "name": "popular_female",
+      "value": "女子に人気"
+    },
+    {
+      "name": "ai_generate",
+      "value": "AI生成"
+    },
+    {
+      "name": "popular_preview_paging_unavailable",
+      "value": "Pixiv Premium未加入の場合、人気順は1ページ分のプレビューのみ表示できます"
+    },
+    {
+      "name": "switch_to_latest",
+      "value": "新しい順に切り替え"
+    },
+    {
+      "name": "start_date",
+      "value": "開始日"
+    },
+    {
+      "name": "end_date",
+      "value": "終了日"
     }
   ]
 }

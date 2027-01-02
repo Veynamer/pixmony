@@ -247,6 +247,98 @@
     {
       "name": "search_save_failed",
       "value": "No se pudieron guardar los cambios de búsqueda. Inténtalo de nuevo."
+    },
+    {
+      "name": "users",
+      "value": "Usuarios"
+    },
+    {
+      "name": "id_search",
+      "value": "Búsqueda por ID"
+    },
+    {
+      "name": "find_for",
+      "value": "¿Estás buscando"
+    },
+    {
+      "name": "delete",
+      "value": "Eliminar"
+    },
+    {
+      "name": "date_range",
+      "value": "Rango de fechas"
+    },
+    {
+      "name": "bookmark_range",
+      "value": "Rango de marcadores"
+    },
+    {
+      "name": "filter",
+      "value": "Filtrar"
+    },
+    {
+      "name": "label_default",
+      "value": "Predeterminado"
+    },
+    {
+      "name": "apply",
+      "value": "Aplicar"
+    },
+    {
+      "name": "back_to_top",
+      "value": "Volver arriba"
+    },
+    {
+      "name": "tags_partially_match",
+      "value": "Etiquetas parcialmente coincidentes"
+    },
+    {
+      "name": "tags_exact_match",
+      "value": "Etiquetas coinciden exactamente"
+    },
+    {
+      "name": "title_and_description",
+      "value": "Título y descripción"
+    },
+    {
+      "name": "date_desc",
+      "value": "Más reciente"
+    },
+    {
+      "name": "date_asc",
+      "value": "Más antiguo"
+    },
+    {
+      "name": "popular_desc",
+      "value": "Popular"
+    },
+    {
+      "name": "popular_male",
+      "value": "Popular entre hombres"
+    },
+    {
+      "name": "popular_female",
+      "value": "Popular entre mujeres"
+    },
+    {
+      "name": "ai_generate",
+      "value": "Generado por IA"
+    },
+    {
+      "name": "popular_preview_paging_unavailable",
+      "value": "En las cuentas sin Pixiv Premium, la opción «Popular» solo muestra una página de vista previa"
+    },
+    {
+      "name": "switch_to_latest",
+      "value": "Cambiar a «Más reciente»"
+    },
+    {
+      "name": "start_date",
+      "value": "Fecha de inicio"
+    },
+    {
+      "name": "end_date",
+      "value": "Fecha de fin"
     }
   ]
 }

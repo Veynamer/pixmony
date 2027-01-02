@@ -1,25 +1,25 @@
-import { Artwork, FeedPage, RequestArgs } from './Models';
+import { Artwork, Identified, FeedPage, RequestArgs } from './Models';
 
-export interface FeedState {
-  items: Artwork[];
+export interface FeedState<T extends Identified = Artwork> {
+  items: T[];
   next: string;
   busy: boolean;
   failed: boolean;
 }
 
 // 分页状态独立于组件，重置后旧请求不得覆盖新会话或搜索结果。
-export class FeedModel {
-  private fetch: (operation: string, args: RequestArgs) => Promise<FeedPage>;
-  private changed: (state: FeedState) => void;
+export class FeedModel<T extends Identified = Artwork> {
+  private fetch: (operation: string, args: RequestArgs) => Promise<FeedPage<T>>;
+  private changed: (state: FeedState<T>) => void;
   private operation: string = '';
   private args: RequestArgs = {};
-  private state: FeedState = { items: [], next: '', busy: false, failed: false };
+  private state: FeedState<T> = { items: [], next: '', busy: false, failed: false };
   private generation: number = 0;
   private active: boolean = false;
   private lastVisible: number = -1;
   private cursors: Set<string> = new Set();
 
-  constructor(fetch: (operation: string, args: RequestArgs) => Promise<FeedPage>, changed: (state: FeedState) => void) {
+  constructor(fetch: (operation: string, args: RequestArgs) => Promise<FeedPage<T>>, changed: (state: FeedState<T>) => void) {
     this.fetch = fetch; this.changed = changed;
   }
   reset(operation: string, args: RequestArgs): void {
@@ -52,10 +52,10 @@ export class FeedModel {
     try {
       const page = await this.fetch(append ? 'next' : this.operation, append ? { next: cursor } : this.args);
       if (generation !== this.generation) return;
-      const items: Artwork[] = append ? this.state.items.slice() : [];
+      const items: T[] = append ? this.state.items.slice() : [];
       const ids: Set<string> = new Set();
-      items.forEach((item: Artwork) => ids.add(item.id));
-      page.items.forEach((item: Artwork) => { if (!ids.has(item.id)) { ids.add(item.id); items.push(item); } });
+      items.forEach((item: T) => ids.add(item.id));
+      page.items.forEach((item: T) => { if (!ids.has(item.id)) { ids.add(item.id); items.push(item); } });
       if (!append) { this.cursors.clear(); this.lastVisible = -1; }
       else this.cursors.add(cursor);
       // 服务端重复游标时停止，避免自动滚动触发无限请求。

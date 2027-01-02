@@ -16,14 +16,14 @@ An open-source Pixiv client for HarmonyOS, forked from [PiPixiv](https://github.
 
 ## Features
 
-- **Browse:** recommendations, daily rankings, following feed, illustration search and multi-page artwork.
+- **Browse:** recommendations, daily rankings, following feed, multi-page artwork and manga.
 - **Artwork:** full-resolution viewing, zoom and original-page saving through the system file picker.
 - **Bookmarks:** view public bookmarks and add or remove artwork.
-- **Search:** popular tags with artwork covers, saved tags and account-specific search history.
+- **Search:** tag discovery, autocomplete, illustration/novel/user results, ID lookup, history and filters.
 - **Sign in:** Pixiv web login with PKCE, automatic session renewal and secure token storage.
 - **Native UI:** ArkUI navigation, HDS floating bottom tabs, system styling and 13 languages.
 
-Early port: novels, batch downloads, animated ugoira, comments and multiple accounts are still pending. See [port status](harmony/docs/port-status.md).
+Early port: advanced novel reading, advanced search filters, batch downloads, animated ugoira, comments and multiple accounts are still pending. See [port status](harmony/docs/port-status.md).
 
 ## Download
 

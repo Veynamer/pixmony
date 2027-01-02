@@ -1,23 +1,17 @@
-import { Artwork, TrendingTag } from '../model/Models';
+import { TrendingTag } from '../model/Models';
 import { LengthMetrics } from '@kit.ArkUI';
 import { Client } from '../services/Client';
 import { SearchStore } from '../services/SearchStore';
-import { Feed } from './Feed';
 import { TrendingCard } from './TrendingCard';
-import { GlassIconButton } from './GlassIconButton';
 
 @Component
 export struct SearchPage {
   @Prop @Watch('reset') epoch: number = 0;
   @Prop @Watch('activate') active: boolean = false;
-  @Prop @Watch('remember') query: string = '';
-  @Prop editing: boolean = false;
   @Prop topInset: number = 16;
   onSearch: (word: string) => void = () => {};
-  onOpen: (item: Artwork) => void = () => {};
   @State private trending: TrendingTag[] = [];
   @State private tags: string[] = [];
-  @State private history: string[] = [];
   @State private busy: boolean = false;
   @State private failed: boolean = false;
   @State private storageFailed: boolean = false;
@@ -27,10 +21,8 @@ export struct SearchPage {
   private owner: string = '';
   private sequence: number = 0;
   private loaded: boolean = false;
-  private recorded: string = '';
   private store?: SearchStore;
   private previewScroller: Scroller = new Scroller();
-  private resultsScroller: Scroller = new Scroller();
 
   aboutToAppear(): void {
     const context = this.getUIContext().getHostContext();
@@ -40,13 +32,13 @@ export struct SearchPage {
   aboutToDisappear(): void { ++this.sequence; }
   private reset(): void {
     ++this.sequence; this.loaded = false; this.busy = false; this.failed = false;
-    this.trending = []; this.tags = []; this.history = []; this.owner = ''; this.recorded = ''; this.showTags = false;
+    this.trending = []; this.tags = []; this.owner = ''; this.showTags = false;
     this.activate();
   }
   private activate(): void {
     if (!this.active) { ++this.sequence; this.busy = false; return; }
     if (!this.loaded && !this.busy) this.load();
-    else this.remember();
+    else this.readSaved();
   }
   private async load(): Promise<void> {
     if (!this.active || this.busy || !Client.shared.signedIn()) return;
@@ -55,7 +47,7 @@ export struct SearchPage {
     try {
       const owner = await Client.shared.searchOwner();
       if (sequence !== this.sequence) return;
-      this.owner = owner; this.readSaved(); this.remember();
+      this.owner = owner; this.readSaved();
       const tags = await Client.shared.trending();
       if (sequence !== this.sequence) return;
       this.trending = tags; this.loaded = true;
@@ -66,13 +58,8 @@ export struct SearchPage {
     try {
       if (!this.store || !this.owner) return;
       const data = this.store.load(this.owner);
-      this.tags = data.tags; this.history = data.history;
+      this.tags = data.tags;
     } catch (_) { this.storageFailed = true; }
-  }
-  private remember(): void {
-    if (!this.active || !this.owner || !this.store || !this.query.trim() || this.recorded === this.query) return;
-    this.recorded = this.query;
-    try { this.persist(this.store.remember(this.owner, this.query)); } catch (_) { this.storageFailed = true; }
   }
   private persist(write: Promise<void>): void {
     const sequence = this.sequence;
@@ -82,11 +69,6 @@ export struct SearchPage {
   private toggleTag(word: string): void {
     if (!this.store || !this.owner) return;
     try { this.persist(this.store.toggleTag(this.owner, word)); } catch (_) { this.storageFailed = true; }
-  }
-  private clearHistory(): void {
-    if (!this.store || !this.owner) return;
-    this.recorded = '';
-    try { this.persist(this.store.clearHistory(this.owner)); } catch (_) { this.storageFailed = true; }
   }
   private columns(): number { return Math.max(2, Math.min(6, Math.floor((this.gridWidth + 8) / 112))); }
   private tileSize(): number { return Math.max(1, (this.gridWidth - (this.columns() - 1) * 8) / this.columns()); }
@@ -161,13 +143,6 @@ export struct SearchPage {
       Scroll(this.previewScroller) {
         Column() {
           this.savedTags()
-          if (this.history.length > 0) {
-            Row() {
-              Text($r('app.string.search_history')).fontSize($r('sys.float.ohos_id_text_size_headline6')).layoutWeight(1)
-              Button($r('app.string.clear_history')).buttonStyle(ButtonStyleMode.TEXTUAL).onClick(() => this.clearHistory())
-            }.width('100%').margin({ top: 16, bottom: 8 })
-            this.tagButtons(this.history.slice(0, this.editing ? 30 : 6))
-          }
           Column() {
             this.sectionHeading($r('app.string.popular_tags'))
             if (!Client.shared.signedIn()) { Text($r('app.string.login_required')).padding(16) }
@@ -196,17 +171,7 @@ export struct SearchPage {
       .padding({ left: 16, right: 16 })
   }
   build() {
-    Stack({ alignContent: Alignment.BottomEnd }) {
-      if (!this.query || this.editing) { this.preview() }
-      else {
-        Feed({ scroller: this.resultsScroller, operation: 'search', word: this.query, epoch: this.epoch,
-          active: this.active, topInset: this.topInset, bottomInset: 112, onOpen: this.onOpen })
-        GlassIconButton({ glyph: $r('sys.symbol.bookmark'), label: this.tags.includes(this.query) ?
-          $r('app.string.remove_tag') : $r('app.string.save_tag'), marked: this.tags.includes(this.query),
-          available: this.owner.length > 0, buttonSize: 56, onAction: () => this.toggleTag(this.query) })
-          .margin({ right: 16, bottom: 104 })
-      }
-    }.width('100%').height('100%')
+    Column() { this.preview() }.width('100%').height('100%')
       .bindSheet($$this.showTags, this.savedTagsSheet(), { height: SheetSize.LARGE, showClose: true })
   }
 }

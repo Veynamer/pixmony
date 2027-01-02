@@ -247,6 +247,98 @@
     {
       "name": "search_save_failed",
       "value": "Could not save your search changes. Try again."
+    },
+    {
+      "name": "users",
+      "value": "Users"
+    },
+    {
+      "name": "id_search",
+      "value": "ID Search"
+    },
+    {
+      "name": "find_for",
+      "value": "Are you looking for"
+    },
+    {
+      "name": "delete",
+      "value": "Delete"
+    },
+    {
+      "name": "date_range",
+      "value": "Date Range"
+    },
+    {
+      "name": "bookmark_range",
+      "value": "Bookmark Range"
+    },
+    {
+      "name": "filter",
+      "value": "Filter"
+    },
+    {
+      "name": "label_default",
+      "value": "Default"
+    },
+    {
+      "name": "apply",
+      "value": "Apply"
+    },
+    {
+      "name": "back_to_top",
+      "value": "Back to top"
+    },
+    {
+      "name": "tags_partially_match",
+      "value": "Tags partially match"
+    },
+    {
+      "name": "tags_exact_match",
+      "value": "Tags exact match"
+    },
+    {
+      "name": "title_and_description",
+      "value": "Title and Description"
+    },
+    {
+      "name": "date_desc",
+      "value": "Newer"
+    },
+    {
+      "name": "date_asc",
+      "value": "Older"
+    },
+    {
+      "name": "popular_desc",
+      "value": "Popular"
+    },
+    {
+      "name": "popular_male",
+      "value": "Popular with Men"
+    },
+    {
+      "name": "popular_female",
+      "value": "Popular with Women"
+    },
+    {
+      "name": "ai_generate",
+      "value": "AI Generated"
+    },
+    {
+      "name": "popular_preview_paging_unavailable",
+      "value": "Popular sorting is limited to a single-page preview for non-Premium accounts"
+    },
+    {
+      "name": "switch_to_latest",
+      "value": "Switch to newest"
+    },
+    {
+      "name": "start_date",
+      "value": "Start date"
+    },
+    {
+      "name": "end_date",
+      "value": "End date"
     }
   ]
 }

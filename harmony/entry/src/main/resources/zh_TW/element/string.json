@@ -247,6 +247,98 @@
     {
       "name": "search_save_failed",
       "value": "無法儲存搜尋變更，請重試。"
+    },
+    {
+      "name": "users",
+      "value": "使用者"
+    },
+    {
+      "name": "id_search",
+      "value": "ID 搜尋"
+    },
+    {
+      "name": "find_for",
+      "value": "你是不是要找"
+    },
+    {
+      "name": "delete",
+      "value": "刪除"
+    },
+    {
+      "name": "date_range",
+      "value": "日期範圍"
+    },
+    {
+      "name": "bookmark_range",
+      "value": "收藏範圍"
+    },
+    {
+      "name": "filter",
+      "value": "篩選"
+    },
+    {
+      "name": "label_default",
+      "value": "預設"
+    },
+    {
+      "name": "apply",
+      "value": "應用"
+    },
+    {
+      "name": "back_to_top",
+      "value": "返回頂部"
+    },
+    {
+      "name": "tags_partially_match",
+      "value": "標籤部分一致"
+    },
+    {
+      "name": "tags_exact_match",
+      "value": "標籤完全一致"
+    },
+    {
+      "name": "title_and_description",
+      "value": "標題與簡介"
+    },
+    {
+      "name": "date_desc",
+      "value": "日期降序"
+    },
+    {
+      "name": "date_asc",
+      "value": "日期升序"
+    },
+    {
+      "name": "popular_desc",
+      "value": "人氣降序"
+    },
+    {
+      "name": "popular_male",
+      "value": "男性熱門"
+    },
+    {
+      "name": "popular_female",
+      "value": "女性熱門"
+    },
+    {
+      "name": "ai_generate",
+      "value": "AI 生成"
+    },
+    {
+      "name": "popular_preview_paging_unavailable",
+      "value": "未訂閱 Pixiv Premium 的帳號僅能預覽單頁人氣降序結果"
+    },
+    {
+      "name": "switch_to_latest",
+      "value": "切換到最新"
+    },
+    {
+      "name": "start_date",
+      "value": "開始日期"
+    },
+    {
+      "name": "end_date",
+      "value": "結束日期"
     }
   ]
 }

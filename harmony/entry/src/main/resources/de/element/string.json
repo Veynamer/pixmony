@@ -247,6 +247,98 @@
     {
       "name": "search_save_failed",
       "value": "Die Suchänderungen konnten nicht gespeichert werden. Erneut versuchen."
+    },
+    {
+      "name": "users",
+      "value": "Benutzer"
+    },
+    {
+      "name": "id_search",
+      "value": "ID-Suche"
+    },
+    {
+      "name": "find_for",
+      "value": "Suchen Sie nach"
+    },
+    {
+      "name": "delete",
+      "value": "Löschen"
+    },
+    {
+      "name": "date_range",
+      "value": "Datumsbereich"
+    },
+    {
+      "name": "bookmark_range",
+      "value": "Lesezeichenbereich"
+    },
+    {
+      "name": "filter",
+      "value": "Filter"
+    },
+    {
+      "name": "label_default",
+      "value": "Standard"
+    },
+    {
+      "name": "apply",
+      "value": "Anwenden"
+    },
+    {
+      "name": "back_to_top",
+      "value": "Nach oben"
+    },
+    {
+      "name": "tags_partially_match",
+      "value": "Tags stimmen teilweise überein"
+    },
+    {
+      "name": "tags_exact_match",
+      "value": "Tags stimmen genau überein"
+    },
+    {
+      "name": "title_and_description",
+      "value": "Titel und Beschreibung"
+    },
+    {
+      "name": "date_desc",
+      "value": "Neuere"
+    },
+    {
+      "name": "date_asc",
+      "value": "Ältere"
+    },
+    {
+      "name": "popular_desc",
+      "value": "Beliebt"
+    },
+    {
+      "name": "popular_male",
+      "value": "Beliebt bei Männern"
+    },
+    {
+      "name": "popular_female",
+      "value": "Beliebt bei Frauen"
+    },
+    {
+      "name": "ai_generate",
+      "value": "KI-generiert"
+    },
+    {
+      "name": "popular_preview_paging_unavailable",
+      "value": "Für Konten ohne Pixiv Premium zeigt die Sortierung „Beliebt“ nur eine einzige Vorschauseite an"
+    },
+    {
+      "name": "switch_to_latest",
+      "value": "Zu „Neuere“ wechseln"
+    },
+    {
+      "name": "start_date",
+      "value": "Startdatum"
+    },
+    {
+      "name": "end_date",
+      "value": "Enddatum"
     }
   ]
 }

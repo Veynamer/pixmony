@@ -24,6 +24,9 @@ napi_value Dispatch(napi_env env, napi_callback_info info) {
             op == "decodeFeed" ? pixmony::DecodeFeed(input) :
             op == "decodeProfile" ? pixmony::DecodeProfile(input) :
             op == "decodeTrending" ? pixmony::DecodeTrending(input) :
+            op == "decodeSuggestions" ? pixmony::DecodeSuggestions(input) :
+            op == "decodeSearch" ? pixmony::DecodeSearch(input) :
+            op == "decodeNovelText" ? pixmony::DecodeNovelText(input) :
             op == "decodeSession" ? pixmony::DecodeSession(input) : pixmony::Plan(op, input);
         auto output = result.dump();
         napi_value value;

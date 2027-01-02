@@ -247,6 +247,98 @@
     {
       "name": "search_save_failed",
       "value": "Не удалось сохранить изменения поиска. Повторите попытку."
+    },
+    {
+      "name": "users",
+      "value": "Пользователи"
+    },
+    {
+      "name": "id_search",
+      "value": "Поиск по ID"
+    },
+    {
+      "name": "find_for",
+      "value": "Вы ищете"
+    },
+    {
+      "name": "delete",
+      "value": "Удалить"
+    },
+    {
+      "name": "date_range",
+      "value": "Диапазон дат"
+    },
+    {
+      "name": "bookmark_range",
+      "value": "Диапазон закладок"
+    },
+    {
+      "name": "filter",
+      "value": "Фильтр"
+    },
+    {
+      "name": "label_default",
+      "value": "По умолчанию"
+    },
+    {
+      "name": "apply",
+      "value": "Применить"
+    },
+    {
+      "name": "back_to_top",
+      "value": "Наверх"
+    },
+    {
+      "name": "tags_partially_match",
+      "value": "Теги частично совпадают"
+    },
+    {
+      "name": "tags_exact_match",
+      "value": "Теги полностью совпадают"
+    },
+    {
+      "name": "title_and_description",
+      "value": "Название и описание"
+    },
+    {
+      "name": "date_desc",
+      "value": "Новее"
+    },
+    {
+      "name": "date_asc",
+      "value": "Старее"
+    },
+    {
+      "name": "popular_desc",
+      "value": "Популярное"
+    },
+    {
+      "name": "popular_male",
+      "value": "Популярно у мужчин"
+    },
+    {
+      "name": "popular_female",
+      "value": "Популярно у женщин"
+    },
+    {
+      "name": "ai_generate",
+      "value": "Создано ИИ"
+    },
+    {
+      "name": "popular_preview_paging_unavailable",
+      "value": "Для аккаунтов без Pixiv Premium в сортировке «Популярное» доступна только одна страница предпросмотра"
+    },
+    {
+      "name": "switch_to_latest",
+      "value": "Переключить на «Новее»"
+    },
+    {
+      "name": "start_date",
+      "value": "Начальная дата"
+    },
+    {
+      "name": "end_date",
+      "value": "Конечная дата"
     }
   ]
 }

@@ -24,6 +24,28 @@ int main() {
     assert(DecodeTrending({{"trend_tags", Json::array()}}).empty());
     Reject([] { DecodeTrending({{"error", {{"message", "unavailable"}}}}); });
     assert(search["url"].get<std::string>().find("cat%26sort%3Dpopular") != std::string::npos);
+    const auto filtered = Plan("search", {{"word", "猫"}, {"kind", "novel"}, {"target", "title_and_caption"},
+        {"sort", "date_asc"}, {"hideAi", false}, {"startDate", "2024-02-29"}, {"endDate", "2024-03-01"}, {"bookmarkTag", "100 users入り"}})["url"].get<std::string>();
+    assert(filtered.find("v1/search/novel?") != std::string::npos);
+    assert(filtered.find("search_target=keyword&sort=date_asc") != std::string::npos);
+    assert(filtered.find("search_ai_type=0&start_date=2024-02-29&end_date=2024-03-01") != std::string::npos);
+    assert(filtered.find(Encode("猫 100 users入り")) != std::string::npos);
+    assert(Plan("search", {{"word", "cat"}, {"kind", "user"}})["url"] == "https://app-api.pixiv.net/v1/search/user?filter=for_android&word=cat");
+    assert(Plan("search", {{"word", "cat"}, {"sort", "popular_desc"}})["url"].get<std::string>().find("search/popular-preview/illust?") != std::string::npos);
+    assert(Plan("search", {{"word", "cat"}, {"sort", "popular_desc"}, {"premium", true}})["url"].get<std::string>().find("search/illust?") != std::string::npos);
+    assert(Plan("searchId", {{"word", "42"}, {"kind", "novel"}})["url"] == "https://app-api.pixiv.net/v2/novel/detail?novel_id=42");
+    assert(Plan("searchId", {{"word", "7"}, {"kind", "user"}})["url"] == "https://app-api.pixiv.net/v2/user/detail?filter=for_android&user_id=7");
+    Reject([] { Plan("search", {{"word", "cat"}, {"target", "x&injected=true"}}); });
+    Reject([] { Plan("search", {{"word", "cat"}, {"startDate", "2025-02-29"}}); });
+    Reject([] { Plan("search", {{"word", "cat"}, {"startDate", "2025-03-01"}, {"endDate", "2025-02-28"}}); });
+    Reject([] { Plan("searchId", {{"word", "cat"}}); });
+    assert(Plan("search", {{"word", "cat"}, {"bookmarkMin", 100}, {"bookmarkMax", 299}})["url"].get<std::string>().find("bookmark_num_min=100&bookmark_num_max=299") != std::string::npos);
+    Reject([] { Plan("search", {{"word", "cat"}, {"bookmarkMin", 300}, {"bookmarkMax", 100}}); });
+    assert(Plan("autocomplete", {{"word", "猫 & dog"}})["url"] == "https://app-api.pixiv.net/v2/search/autocomplete?merge_plain_keyword_results=true&word=" + Encode("猫 & dog"));
+    const auto suggestions = DecodeSuggestions({{"tags", Json::array({{{"name", "猫"}, {"translated_name", nullptr}}, {{"name", "猫耳"}, {"translated_name", "cat ears"}}})}});
+    assert(suggestions[0]["translation"] == "" && suggestions[1]["translation"] == "cat ears");
+    assert(DecodeNovelText({{"html", R"(prefix novel: {"text":"猫 } \"quoted\"","extra":{"nested":true}}, isOwnWork: false)"}}) == "猫 } \"quoted\"");
+    Reject([] { DecodeNovelText({{"html", "no novel data"}}); });
     assert(Plan("bookmarkAdd", {{"id", "42"}})["body"] == "illust_id=42&restrict=public");
     assert(Plan("related", {{"id", "42"}})["url"] == "https://app-api.pixiv.net/v2/illust/related?filter=for_android&illust_id=42");
     assert(Plan("profile", {{"userId", "7"}})["url"] == "https://app-api.pixiv.net/v2/user/detail?filter=for_android&user_id=7");
@@ -58,6 +80,15 @@ int main() {
     Json artwork = {{"id", 42}, {"title", "Title"}, {"user", {{"id", 7}, {"name", "Author"}}},
         {"image_urls", {{"medium", "https://i.pximg.net/thumb.jpg"}, {"large", "https://i.pximg.net/large.jpg"}}},
         {"meta_pages", Json::array()}, {"is_bookmarked", true}};
+    const auto searchPage = DecodeSearch({{"illusts", Json::array({artwork})}, {"next_url", "https://app-api.pixiv.net/v1/search/illust?offset=30"}});
+    assert(searchPage["items"][0]["artwork"]["id"] == "42" && !searchPage["next"].get<std::string>().empty());
+    const auto users = DecodeSearch({{"user_previews", Json::array({{{"user", artwork["user"]}}})}});
+    assert(users["items"][0]["user"]["id"] == "7" && users["next"] == "");
+    Json novel = {{"id", 99}, {"title", "Story"}, {"user", artwork["user"]}, {"tags", Json::array({{{"name", "猫"}}})},
+        {"image_urls", {{"medium", "https://evil/cover.jpg"}}}};
+    const auto novels = DecodeSearch({{"novel", novel}});
+    assert(novels["items"][0]["novel"]["preview"] == "" && novels["items"][0]["novel"]["tags"][0] == "猫");
+    Reject([] { DecodeSearch({{"error", {{"message", "unavailable"}}}}); });
     auto page = DecodeFeed({{"illusts", Json::array({artwork})}, {"next_url", nullptr}});
     assert(page["items"][0]["id"] == "42");
     assert(page["items"][0]["pages"][0] == "https://i.pximg.net/large.jpg");

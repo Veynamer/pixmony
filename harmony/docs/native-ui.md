@@ -26,6 +26,16 @@ Huawei отдаёт руководства через JavaScript-приложе�
 
 Системные цвета ohos_id_color_background/text_secondary/component_normal и размеры ohos_id_text_size_body1/body2/headline6 обеспечивают выбор оформления платформой. Стандартные панели навигации, поля, кнопки и вкладки сохраняют поведение ArkUI. Отступы сетки относятся к компоновке содержимого и не выдаются за обязательную спецификацию Huawei.
 
+搜索导航现以用户 2027 年 1 月 2 日提供的 10.4 秒 ADB 视频为准，分为发现、输入、结果三个独立页面。输入和结果使用 HdsNavDestination，底部 HdsTabs 仅保留在根页面；采用原生路由过渡。结果标题显示查询，点击时按 PiPixiv NavigationManager 返回前一个输入页，或打开预填的输入页。标题配置显式清空 mainTitle 与 menu，避免原 Pixmony 标题残留在自定义 stackBuilder 下方。搜索根页只显示发现内容，输入页显示类型、ID 开关、逐项删除的历史或补全，不再将结果塞进根页签。
+
+输入使用官方 [Search](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-search.md) 的 onSubmit/onTextSelectionChange、SearchController.stopEditing/caretPosition，以及 [FocusController](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-universal-attributes-focus.md)。onShown 请求输入焦点，onHidden 清理补全并收起键盘；实际键盘时序仍待设备验证。补全采用 PiPixiv 的 300 ms 防抖、光标词替换并保留排除符号，旧输入或离页后的响应不得覆盖新状态。历史按账号、插画/小说、关键词/ID 分开，用户查询不记历史；既有插画历史键保持兼容。
+
+结果标题下使用与主页相同的 HdsTabs 玻璃页签及 260 ms Swiper 动画；插画/小说可切换到用户结果，用户与 ID 搜索只显示相应页面。结果使用 WaterFlow 与 LazyForEach，共用泛型分页模型；插画采用视频中的正方形封面、页数和覆盖式收藏按钮。返回作品详情后保留结果滚动位置，使用当前会话的收藏状态更新图标。滚动离开首屏后显示原生玻璃返回顶部按钮。日期、收藏量和筛选按钮位于标题右侧，用户页签与 ID 查询隐藏这些操作。
+
+筛选使用原生 Sheet、[Select](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-select.md)、Toggle 与 [DatePicker](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-datepicker.md)。已接通标签部分/完全匹配、标题描述、时间/人气排序、AI 开关、日期范围；Premium 使用数值收藏量范围，其他账号使用原 PiPixiv 的 users入り 标签。热门默认排序按原接口为非 Premium 使用 popular-preview 单页，其他查询自动追加下一页；该接口的日期等能力由 Pixiv 决定，不在本地伪造分页。尚未移植 PiPixiv 的完整高级条件、选项建议、屏蔽规则和筛选偏好持久化，不能称为全部搜索功能逐项等价。
+
+请求规划和插画、用户、小说、补全及小说正文解析均在 C++23；日期与枚举校验也在核心执行。小说正文按上游 NovelContentParser 从 webview/v2/novel 的 novel JSON 数据读取，基础 ArkUI Scroll/Text 阅读保留正文；特殊排版标记、插图、系列导航和阅读设置尚未移植。新增通用文本沿用 PiPixiv 的全部 13 种译文，起止日期文本也补齐 13 种语言。本次只做本地通用测试，编译仅在 GitHub Actions；视频是原应用行为参考，不是新包运行验证。
+
 搜索页以用户手机上的 PiPixiv 截图和 `SearchPreviewScreen.kt`、`TrendingItem.kt`、`SearchScreen.kt`、`BookmarkedTagRepository.kt` 为依据：顶部关键词输入，收藏标签空态/前六项及查看全部，历史记录，热门标签方形封面网格。窄屏按 104 vp 最小卡片宽度与 8 vp 间距计算列数，较宽窗口最多六列；封面显示标签和可用的译名，点击搜索，长按通过原生 Menu 收藏/移除。结果页保存按钮复用原生玻璃按钮；收藏管理用原生 Sheet、List 和 TextInput，支持手动添加。此处移植信息架构，不移植 Compose Material 视觉。
 
 热门标签通过 PiPixiv `PixivApi.trendingTags` 的 `v1/trending-tags/illust?filter=for_android` 获取；请求规划和响应解析在 C++，空译名及受限图片地址在模型层处理。没有硬编码热门标签或使用推荐图伪造标签。请求失败保留已有标签并允许重试，页面失活或会话更新后拒绝旧请求结果。SearchController.stopEditing 结束提交后的输入状态；空词不会提交，清除输入或返回可回到预览，标签路由仍可直接打开结果。

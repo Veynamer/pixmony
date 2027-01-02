@@ -247,6 +247,98 @@
     {
       "name": "search_save_failed",
       "value": "खोज के बदलाव सहेजे नहीं जा सके। फिर से कोशिश करें।"
+    },
+    {
+      "name": "users",
+      "value": "उपयोगकर्ता"
+    },
+    {
+      "name": "id_search",
+      "value": "ID खोज"
+    },
+    {
+      "name": "find_for",
+      "value": "क्या आप ढूंढ रहे हैं"
+    },
+    {
+      "name": "delete",
+      "value": "हटाएं"
+    },
+    {
+      "name": "date_range",
+      "value": "तिथि सीमा"
+    },
+    {
+      "name": "bookmark_range",
+      "value": "बुकमार्क सीमा"
+    },
+    {
+      "name": "filter",
+      "value": "फ़िल्टर"
+    },
+    {
+      "name": "label_default",
+      "value": "डिफ़ॉल्ट"
+    },
+    {
+      "name": "apply",
+      "value": "लागू करें"
+    },
+    {
+      "name": "back_to_top",
+      "value": "शीर्ष पर जाएँ"
+    },
+    {
+      "name": "tags_partially_match",
+      "value": "टैग आंशिक रूप से मेल खाते हैं"
+    },
+    {
+      "name": "tags_exact_match",
+      "value": "टैग पूरी तरह से मेल खाते हैं"
+    },
+    {
+      "name": "title_and_description",
+      "value": "शीर्षक और विवरण"
+    },
+    {
+      "name": "date_desc",
+      "value": "नवीनतम"
+    },
+    {
+      "name": "date_asc",
+      "value": "पुरानी"
+    },
+    {
+      "name": "popular_desc",
+      "value": "लोकप्रिय"
+    },
+    {
+      "name": "popular_male",
+      "value": "पुरुषों में लोकप्रिय"
+    },
+    {
+      "name": "popular_female",
+      "value": "महिलाओं में लोकप्रिय"
+    },
+    {
+      "name": "ai_generate",
+      "value": "AI जनित"
+    },
+    {
+      "name": "popular_preview_paging_unavailable",
+      "value": "Pixiv Premium के बिना खातों में “लोकप्रिय” क्रम केवल एक पेज के पूर्वावलोकन तक सीमित है"
+    },
+    {
+      "name": "switch_to_latest",
+      "value": "“नवीनतम” पर जाएँ"
+    },
+    {
+      "name": "start_date",
+      "value": "आरंभ तिथि"
+    },
+    {
+      "name": "end_date",
+      "value": "समाप्ति तिथि"
     }
   ]
 }

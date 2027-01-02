@@ -1,7 +1,7 @@
 import { HdsTabs, HdsNavigation, HdsNavDestination, HdsNavigationTitleMode, HdsNavigationTitleBarOptions } from '@kit.UIDesignKit';
 import { SymbolGlyphModifier } from '@kit.ArkUI';
 import { WebLogin } from '../components/WebLogin';
-import { Artwork } from '../model/Models';
+import { Artwork, Novel, SearchRoute } from '../model/Models';
 import { Feed } from '../components/Feed';
 import { Account } from '../components/Account';
 import { Detail } from '../components/Detail';
@@ -10,6 +10,9 @@ import { About } from '../components/About';
 import { glassTabs, glassTitle } from '../components/NativeStyle';
 import { GlassIconButton } from '../components/GlassIconButton';
 import { SearchPage } from '../components/SearchPage';
+import { SearchInputPage } from '../components/SearchInputPage';
+import { SearchResultsPage } from '../components/SearchResultsPage';
+import { NovelPage } from '../components/NovelPage';
 
 const TAB_TRANSITION_MS: number = 260;
 
@@ -21,27 +24,23 @@ struct Index {
   private manga: Scroller = new Scroller();
   private ranking: Scroller = new Scroller();
   private following: Scroller = new Scroller();
-  private searchInput: SearchController = new SearchController();
   private account: ListScroller = new ListScroller();
   private sectionSwiper: SwiperController = new SwiperController();
   @State private selected: number = 0;
   @State private section: number = 0;
   @State private epoch: number = 0;
-  @State private input: string = '';
-  @State private query: string = '';
-  @State private searchEditing: boolean = false;
+  @State private rootVisible: boolean = true;
   @State private titleBottom: number = 0;
   @State private sectionsBottom: number = 0;
   @State private contentTop: number = 0;
   private open(item: Artwork): void { this.paths.pushPath({ name: 'artwork', param: item }); }
-  private submitSearch(word: string): void {
-    const query = word.trim();
-    if (!query) return;
-    this.input = query; this.query = query;
-    this.searchInput.stopEditing(); this.searchEditing = false;
+  private search(word: string): void {
+    this.paths.pushPath({ name: 'searchResults', param: { word: word, kind: 'illust', byId: false } as SearchRoute });
   }
-  private leaveSearch(): void {
-    this.searchInput.stopEditing(); this.searchEditing = false; this.input = ''; this.query = '';
+  private editSearch(route: SearchRoute): void {
+    const names = this.paths.getAllPathName();
+    if (names.length > 1 && names[names.length - 2] === 'searchInput') this.paths.pop();
+    else this.paths.pushPath({ name: 'searchInput', param: route });
   }
   private switchSection(index: number): void {
     if (index === this.section) { return; }
@@ -52,7 +51,7 @@ struct Index {
     const options = glassTitle($r('app.string.app_name'));
     options.enableComponentSafeArea = false;
     if (this.selected === 3) {
-      options.content = { stackBuilder: () => { this.searchHeader(); } };
+      options.content = { title: { mainTitle: '' }, menu: { value: [] }, stackBuilder: () => { this.searchHeader(); } };
       return options;
     }
     options.content = {
@@ -78,17 +77,14 @@ struct Index {
   }
   @Builder
   searchHeader() {
-    Row({ space: 8 }) {
-      if (this.query || this.searchEditing) {
-        GlassIconButton({ glyph: $r('sys.symbol.arrow_left'), label: $r('app.string.go_back'),
-          buttonSize: 40, glass: false, onAction: () => this.leaveSearch() })
-      }
-      Search({ value: this.input, placeholder: $r('app.string.enter_keywords'), controller: this.searchInput })
-        .height(48).layoutWeight(1).maxLength(200).searchButton($r('app.string.search_tab'))
-        .backgroundColor(Color.Transparent).backgroundBlurStyle(BlurStyle.COMPONENT_THICK).borderRadius(24)
-        .onChange((value: string) => { this.input = value; if (!value.trim()) this.query = ''; })
-        .onEditChange((editing: boolean) => { this.searchEditing = editing; })
-        .onSubmit((value: string) => this.submitSearch(value))
+    Row() {
+      Button({ type: ButtonType.Capsule }) {
+        Row({ space: 8 }) {
+          SymbolGlyph($r('sys.symbol.magnifyingglass')).fontSize(20).fontColor([$r('sys.color.ohos_id_color_text_secondary')])
+          Text($r('app.string.enter_keywords')).layoutWeight(1).fontColor($r('sys.color.ohos_id_color_text_secondary'))
+        }.width('100%').padding({ left: 16, right: 16 })
+      }.width('100%').height(48).backgroundColor(Color.Transparent).backgroundBlurStyle(BlurStyle.COMPONENT_THICK)
+        .onClick(() => this.paths.pushPath({ name: 'searchInput', param: { word: '', kind: 'illust', byId: false } as SearchRoute }))
     }.width('100%').height('100%').padding({ left: 16, right: 16 })
       .onAreaChange((_old: Area, area: Area) => { this.titleBottom = Number(area.globalPosition.y) + Number(area.height); })
   }
@@ -118,7 +114,7 @@ struct Index {
       Detail({ item: param as Artwork, onBookmarkChanged: () => { ++this.epoch; },
         onBack: () => this.paths.pop(), onHome: () => { this.paths.clear(); this.selected = 0; },
         onAuthor: (id: string, author: string) => this.paths.pushPath({ name: 'user', param: { id: id, name: author } as UserRoute }),
-        onTag: (tag: string) => { this.paths.clear(); this.input = tag; this.query = tag; this.searchEditing = false; this.selected = 3; },
+        onTag: (tag: string) => this.search(tag),
         onRelated: (id: string) => this.paths.pushPath({ name: 'related', param: id }) })
     } else if (name === 'user') {
       UserPage({ route: param as UserRoute, epoch: this.epoch, onOpen: (item: Artwork) => this.open(item) })
@@ -131,7 +127,16 @@ struct Index {
         Feed({ operation: 'related', artworkId: param as string, epoch: this.epoch, bottomInset: 16,
           onOpen: (item: Artwork) => this.open(item) })
       }.titleBar(glassTitle($r('app.string.related_works')))
-    } else if (name === 'about') { About() }
+    } else if (name === 'searchInput') {
+      SearchInputPage({ route: param as SearchRoute, onBack: () => this.paths.pop(),
+        onSearch: (route: SearchRoute) => this.paths.pushPath({ name: 'searchResults', param: route }) })
+    } else if (name === 'searchResults') {
+      SearchResultsPage({ route: param as SearchRoute, epoch: this.epoch, onBack: () => this.paths.pop(),
+        onEdit: (route: SearchRoute) => this.editSearch(route), onOpen: (item: Artwork) => this.open(item),
+        onUser: (id: string, name: string) => this.paths.pushPath({ name: 'user', param: { id: id, name: name } as UserRoute }),
+        onNovel: (novel: Novel) => this.paths.pushPath({ name: 'novel', param: novel }) })
+    } else if (name === 'novel') { NovelPage({ novel: param as Novel }) }
+    else if (name === 'about') { About() }
   }
   build() {
     HdsNavigation(this.paths) {
@@ -158,9 +163,8 @@ struct Index {
               onOpen: (item: Artwork) => this.open(item) })
           }.clip(false).tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.heart')) }, $r('app.string.new_tab')))
           TabContent() {
-            SearchPage({ query: this.query, editing: this.searchEditing, epoch: this.epoch, active: this.selected === 3,
-              topInset: this.headerGap() + 16, onSearch: (word: string) => this.submitSearch(word),
-              onOpen: (item: Artwork) => this.open(item) })
+            SearchPage({ epoch: this.epoch, active: this.selected === 3 && this.rootVisible,
+              topInset: this.headerGap() + 16, onSearch: (word: string) => this.search(word) })
           }.clip(false).tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.magnifyingglass')) }, $r('app.string.search_tab')))
           TabContent() {
             Account({ scroller: this.account, topInset: this.headerGap() + 16, epoch: this.epoch, active: this.selected === 4,
@@ -168,7 +172,7 @@ struct Index {
               onBookmarks: () => this.paths.pushPath({ name: 'bookmarks' }), onFollowing: () => { this.selected = 2; },
               onAbout: () => this.paths.pushPath({ name: 'about' }), onWebLogin: () => this.paths.pushPath({ name: 'login' }),
               onChanged: () => {
-                this.paths.clear(); this.input = ''; this.query = ''; this.searchEditing = false; ++this.epoch;
+                this.paths.clear(); ++this.epoch;
               } })
           }.clip(false).tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.person')) }, $r('app.string.account')))
         }.barOverlap(true).vertical(false).animationDuration(TAB_TRANSITION_MS)
@@ -181,7 +185,7 @@ struct Index {
       }.width('100%').height('100%')
         .onAreaChange((_old: Area, area: Area) => { this.contentTop = Number(area.globalPosition.y); })
     }.titleBar(this.header()).titleMode(HdsNavigationTitleMode.MINI).hideBackButton(true)
-      .mode(NavigationMode.Auto).navDestination(this.destination)
+      .mode(NavigationMode.Auto).navDestination(this.destination).onNavBarStateChange((visible: boolean) => { this.rootVisible = visible; })
       .width('100%').height('100%').backgroundColor($r('sys.color.ohos_id_color_background'))
   }
 }

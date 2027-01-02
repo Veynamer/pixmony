@@ -1,6 +1,8 @@
 #include "core.h"
 #include <stdexcept>
 #include <cctype>
+#include <chrono>
+#include <initializer_list>
 namespace pixmony {
 namespace {
 const std::string origin = "https://app-api.pixiv.net/";
@@ -24,6 +26,27 @@ std::string Next(const Json &v) {
     if (s.find_first_of("\r\n\\#") != std::string::npos)
         throw std::invalid_argument("Invalid pagination URL");
     return s;
+}
+std::string Term(const Json &a) {
+    auto word = a.at("word").get<std::string>();
+    if (word.empty() || word.size() > 1024) throw std::invalid_argument("Invalid search term");
+    return word;
+}
+std::string Choice(const Json &a, const char *key, const char *fallback, std::initializer_list<const char *> values) {
+    const auto value = a.value(key, std::string(fallback));
+    for (const auto *allowed : values) if (value == allowed) return value;
+    throw std::invalid_argument("Invalid search option");
+}
+std::string Date(const Json &a, const char *key) {
+    const auto value = a.value(key, std::string());
+    if (value.empty()) return value;
+    if (value.size() != 10 || value[4] != '-' || value[7] != '-') throw std::invalid_argument("Invalid date");
+    for (size_t i = 0; i < value.size(); ++i)
+        if (i != 4 && i != 7 && !std::isdigit(static_cast<unsigned char>(value[i]))) throw std::invalid_argument("Invalid date");
+    const auto date = std::chrono::year(std::stoi(value.substr(0, 4))) /
+        std::chrono::month(std::stoi(value.substr(5, 2))) / std::chrono::day(std::stoi(value.substr(8, 2)));
+    if (!date.ok()) throw std::invalid_argument("Invalid date");
+    return value;
 }
 }
 std::string Encode(const std::string &value) {
@@ -92,11 +115,45 @@ Json Plan(const std::string &op, const Json &a) {
     else if (op == "trending") path = "v1/trending-tags/illust?filter=for_android";
     else if (op == "following") path = "v2/illust/follow?restrict=public";
     else if (op == "bookmarks") path = "v1/user/bookmarks/illust?restrict=public&user_id=" + Id(a.at("userId"));
-    else if (op == "search") {
-        auto word = a.at("word").get<std::string>();
-        if (word.empty() || word.size() > 1024) throw std::invalid_argument("Invalid search term");
-        path = "v1/search/illust?search_target=partial_match_for_tags&sort=date_desc&filter=for_android&word=" + Encode(word);
-    } else if (op == "detail") path = "v1/illust/detail?illust_id=" + Id(a.at("id"));
+    else if (op == "autocomplete") {
+        path = "v2/search/autocomplete?merge_plain_keyword_results=true&word=" + Encode(Term(a));
+    } else if (op == "searchId") {
+        const auto kind = Choice(a, "kind", "illust", {"illust", "novel", "user"});
+        const auto id = Id(a.at("word"));
+        path = kind == "user" ? "v2/user/detail?filter=for_android&user_id=" + id :
+            kind == "novel" ? "v2/novel/detail?novel_id=" + id : "v1/illust/detail?illust_id=" + id;
+    } else if (op == "search") {
+        auto word = Term(a);
+        const auto kind = Choice(a, "kind", "illust", {"illust", "novel", "user"});
+        const auto tag = a.value("bookmarkTag", std::string());
+        if (!tag.empty()) {
+            const auto number = tag.substr(0, tag.find(' '));
+            if (tag != number + " users入り" || number.empty() || number.size() > 5) throw std::invalid_argument("Invalid bookmark tag");
+            Id(number); word += " " + tag;
+        }
+        const bool preview = kind != "user" && a.value("sort", "date_desc") == "popular_desc" && !a.value("premium", false);
+        path = std::string("v1/search/") + (preview ? "popular-preview/" : "") + kind + "?filter=for_android&word=" + Encode(word);
+        if (kind != "user") {
+            const auto sort = Choice(a, "sort", "date_desc", {"date_desc", "date_asc", "popular_desc", "popular_male_desc", "popular_female_desc"});
+            auto target = Choice(a, "target", "partial_match_for_tags", {"partial_match_for_tags", "exact_match_for_tags", "title_and_caption", "keyword"});
+            if (kind == "novel" && target == "title_and_caption") target = "keyword";
+            path += "&search_target=" + target + "&sort=" + sort +
+                "&include_translated_tag_results=true&merge_plain_keyword_results=true&search_ai_type=" + (a.value("hideAi", true) ? "1" : "0");
+            const auto start = Date(a, "startDate"), end = Date(a, "endDate");
+            if (!start.empty() && !end.empty() && start > end) throw std::invalid_argument("Invalid date range");
+            if (!start.empty()) path += "&start_date=" + start;
+            if (!end.empty()) path += "&end_date=" + end;
+            for (const auto *key : {"bookmarkMin", "bookmarkMax"}) {
+                if (!a.contains(key)) continue;
+                const auto number = a.at(key).get<int>();
+                if (number < 0) throw std::invalid_argument("Invalid bookmark range");
+                path += std::string(key == std::string("bookmarkMin") ? "&bookmark_num_min=" : "&bookmark_num_max=") + std::to_string(number);
+            }
+            if (a.contains("bookmarkMin") && a.contains("bookmarkMax") && a.at("bookmarkMin").get<int>() > a.at("bookmarkMax").get<int>())
+                throw std::invalid_argument("Invalid bookmark range");
+        }
+    } else if (op == "novelText") path = "webview/v2/novel?id=" + Id(a.at("id"));
+    else if (op == "detail") path = "v1/illust/detail?illust_id=" + Id(a.at("id"));
     else if (op == "related") path = "v2/illust/related?filter=for_android&illust_id=" + Id(a.at("id"));
     else if (op == "profile") path = "v2/user/detail?filter=for_android&user_id=" + Id(a.at("userId"));
     else if (op == "user") path = "v1/user/illusts?filter=for_android&type=illust&user_id=" + Id(a.at("userId"));
@@ -184,6 +241,70 @@ Json DecodeTrending(const Json &r) {
     }
     return tags;
 }
+Json DecodeSuggestions(const Json &r) {
+    if (r.contains("error")) throw std::runtime_error("Pixiv API error");
+    Json tags = Json::array();
+    for (const auto &tag : r.at("tags")) {
+        const auto name = tag.value("name", "");
+        if (name.empty()) continue;
+        const auto translation = tag.value("translated_name", Json(nullptr));
+        tags.push_back({{"name", name}, {"translation", translation.is_string() ? translation.get<std::string>() : ""}});
+    }
+    return tags;
+}
+Json DecodeSearch(const Json &r) {
+    if (r.contains("error")) throw std::runtime_error("Pixiv API error");
+    Json items = Json::array();
+    if (r.contains("illusts") || r.contains("illust")) {
+        const auto feed = DecodeFeed(r);
+        for (const auto &artwork : feed.at("items")) items.push_back({{"id", artwork.at("id")}, {"artwork", artwork}});
+    } else if (r.contains("user_previews")) {
+        for (const auto &preview : r.at("user_previews")) {
+            const auto profile = DecodeProfile(preview);
+            items.push_back({{"id", profile.at("id")}, {"user", profile}});
+        }
+    } else if (r.contains("user")) {
+        const auto profile = DecodeProfile(r);
+        items.push_back({{"id", profile.at("id")}, {"user", profile}});
+    } else {
+        const auto list = r.contains("novel") ? Json::array({r.at("novel")}) : r.at("novels");
+        for (const auto &novel : list) {
+            Json tags = Json::array();
+            for (const auto &tag : novel.value("tags", Json::array())) if (!tag.value("name", "").empty()) tags.push_back(tag.at("name"));
+            const auto user = novel.at("user");
+            items.push_back({{"id", Id(novel.at("id"))}, {"novel", {
+                {"id", Id(novel.at("id"))}, {"title", novel.value("title", "")},
+                {"author", user.value("name", "")}, {"userId", Id(user.at("id"))},
+                {"preview", Image(novel.value("image_urls", Json::object()).value("medium", Json("")))},
+                {"caption", novel.value("caption", "")}, {"tags", tags}}}});
+        }
+    }
+    return {{"items", items}, {"next", Next(r.value("next_url", Json(nullptr)))}};
+}
+Json DecodeNovelText(const Json &r) {
+    const auto html = r.at("html").get<std::string>();
+    const auto marker = html.find("novel:");
+    const auto start = marker == std::string::npos ? marker : html.find('{', marker + 6);
+    if (start == std::string::npos) throw std::runtime_error("Novel data unavailable");
+    size_t depth = 0;
+    bool quoted = false, escaped = false;
+    for (size_t i = start; i < html.size(); ++i) {
+        const auto c = html[i];
+        if (quoted) {
+            if (escaped) escaped = false;
+            else if (c == '\\') escaped = true;
+            else if (c == '"') quoted = false;
+        } else if (c == '"') quoted = true;
+        else if (c == '{') ++depth;
+        else if (c == '}' && --depth == 0) {
+            const auto data = Json::parse(html.substr(start, i - start + 1));
+            const auto text = data.at("text").get<std::string>();
+            if (text.empty()) throw std::runtime_error("Novel text unavailable");
+            return text;
+        }
+    }
+    throw std::runtime_error("Novel data unavailable");
+}
 Json DecodeProfile(const Json &r) {
     if (r.contains("error")) throw std::runtime_error("Pixiv API error");
     const auto &user = r.at("user");
@@ -192,7 +313,7 @@ Json DecodeProfile(const Json &r) {
         {"avatar", Image(user.value("profile_image_urls", Json::object()).value("medium", Json("")))},
         {"comment", user.value("comment", "")},
         {"works", profile.value("total_illusts", 0) + profile.value("total_manga", 0)},
-        {"following", profile.value("total_follow_users", 0)}};
+        {"following", profile.value("total_follow_users", 0)}, {"premium", profile.value("is_premium", false)}};
 }
 Json DecodeSession(const Json &r) {
     const auto &v = r.contains("response") ? r.at("response") : r;

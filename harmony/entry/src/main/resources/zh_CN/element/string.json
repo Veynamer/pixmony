@@ -247,6 +247,98 @@
     {
       "name": "search_save_failed",
       "value": "无法保存搜索更改，请重试。"
+    },
+    {
+      "name": "users",
+      "value": "用户"
+    },
+    {
+      "name": "id_search",
+      "value": "ID 搜索"
+    },
+    {
+      "name": "find_for",
+      "value": "你是不是要找"
+    },
+    {
+      "name": "delete",
+      "value": "删除"
+    },
+    {
+      "name": "date_range",
+      "value": "日期范围"
+    },
+    {
+      "name": "bookmark_range",
+      "value": "收藏范围"
+    },
+    {
+      "name": "filter",
+      "value": "筛选"
+    },
+    {
+      "name": "label_default",
+      "value": "默认"
+    },
+    {
+      "name": "apply",
+      "value": "应用"
+    },
+    {
+      "name": "back_to_top",
+      "value": "返回顶部"
+    },
+    {
+      "name": "tags_partially_match",
+      "value": "标签部分一致"
+    },
+    {
+      "name": "tags_exact_match",
+      "value": "标签完全一致"
+    },
+    {
+      "name": "title_and_description",
+      "value": "标题和简介"
+    },
+    {
+      "name": "date_desc",
+      "value": "日期降序"
+    },
+    {
+      "name": "date_asc",
+      "value": "日期升序"
+    },
+    {
+      "name": "popular_desc",
+      "value": "人气降序"
+    },
+    {
+      "name": "popular_male",
+      "value": "男性热门"
+    },
+    {
+      "name": "popular_female",
+      "value": "女性热门"
+    },
+    {
+      "name": "ai_generate",
+      "value": "AI 生成"
+    },
+    {
+      "name": "popular_preview_paging_unavailable",
+      "value": "非会员的人气排序仅提供单页预览"
+    },
+    {
+      "name": "switch_to_latest",
+      "value": "切换到最新"
+    },
+    {
+      "name": "start_date",
+      "value": "开始日期"
+    },
+    {
+      "name": "end_date",
+      "value": "结束日期"
     }
   ]
 }

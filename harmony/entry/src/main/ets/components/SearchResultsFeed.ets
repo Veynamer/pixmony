@@ -1,0 +1,122 @@
+import { Artwork, UserProfile, Novel, SearchHit, SearchRoute, SearchFilter, RequestArgs } from '../model/Models';
+import { ArtworkSource } from '../model/ArtworkSource';
+import { FeedModel, FeedState } from '../model/FeedModel';
+import { Client } from '../services/Client';
+import { ArtworkCard } from './ArtworkCard';
+import { ArtworkImage } from './ArtworkImage';
+import { GlassIconButton } from './GlassIconButton';
+
+@Component
+export struct SearchResultsFeed {
+  route: SearchRoute = { word: '', kind: 'illust', byId: false };
+  @Prop @Watch('reset') filter: SearchFilter;
+  @Prop @Watch('activate') active: boolean = false;
+  @Prop epoch: number = 0;
+  onOpen: (item: Artwork) => void = () => {};
+  onUser: (id: string, name: string) => void = () => {};
+  onNovel: (novel: Novel) => void = () => {};
+  @State private busy: boolean = false;
+  @State private failed: boolean = false;
+  @State private refreshing: boolean = false;
+  @State private count: number = 0;
+  @State private cardWidth: number = 160;
+  @State private columns: string = '1fr 1fr';
+  @State private showTop: boolean = false;
+  private scroller: Scroller = new Scroller();
+  private source: ArtworkSource<SearchHit> = new ArtworkSource<SearchHit>();
+  private rows: SearchHit[] = [];
+  private model: FeedModel<SearchHit> = new FeedModel<SearchHit>(
+    (operation: string, args: RequestArgs) => Client.shared.searchFeed(operation, args),
+    (state: FeedState<SearchHit>) => {
+      this.busy = state.busy; this.failed = state.failed; this.count = state.items.length;
+      if (this.rows !== state.items) { this.rows = state.items; this.source.replace(state.items); }
+      if (!state.busy) this.refreshing = false;
+    });
+  aboutToAppear(): void { this.reset(); }
+  aboutToDisappear(): void { this.model.dispose(); }
+  private activate(): void { this.model.activate(this.active && Client.shared.signedIn()); }
+  private reset(): void {
+    this.model.activate(false);
+    this.model.reset(this.route.byId ? 'searchId' : 'search', {
+      word: this.route.word, kind: this.route.kind, target: this.filter.target, sort: this.filter.sort,
+      hideAi: this.filter.hideAi, startDate: this.filter.startDate, endDate: this.filter.endDate, bookmarkTag: this.filter.bookmarkTag,
+      bookmarkMin: this.filter.bookmarkMin, bookmarkMax: this.filter.bookmarkMax
+    });
+    this.showTop = false;
+    this.scroller.scrollEdge(Edge.Top);
+    this.activate();
+  }
+  @Builder
+  status() {
+    Column({ space: 16 }) {
+      if (!Client.shared.signedIn()) { Text($r('app.string.login_required')) }
+      else if (this.busy) { LoadingProgress().width(40).height(40).accessibilityText($r('app.string.loading')) }
+      else if (this.failed) {
+        Text($r('app.string.request_failed'))
+        Button($r('app.string.retry')).onClick(() => this.model.retry())
+      } else { Text($r('app.string.empty')) }
+    }.width('100%').padding(24)
+  }
+  @Builder
+  userCard(user: UserProfile) {
+    Button({ type: ButtonType.Normal }) {
+      Column({ space: 12 }) {
+        ArtworkImage({ src: user.avatar }).width(64).height(64).borderRadius(32).clip(true)
+        Text(user.name).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
+          .fontColor($r('sys.color.ohos_id_color_text_primary'))
+        Text('ID: ' + user.id).fontSize($r('sys.float.ohos_id_text_size_body2'))
+          .fontColor($r('sys.color.ohos_id_color_text_secondary'))
+      }.width('100%').padding(16)
+    }.width(this.cardWidth).borderRadius(20).onClick(() => this.onUser(user.id, user.name))
+  }
+  @Builder
+  novelCard(novel: Novel) {
+    Button({ type: ButtonType.Normal }) {
+      Column({ space: 8 }) {
+        ArtworkImage({ src: novel.preview }).width(this.cardWidth).height(this.cardWidth)
+        Text(novel.title).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis }).padding({ left: 12, right: 12 })
+          .fontColor($r('sys.color.ohos_id_color_text_primary'))
+        Text(novel.author).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).padding({ left: 12, right: 12, bottom: 12 })
+          .fontSize($r('sys.float.ohos_id_text_size_body2')).fontColor($r('sys.color.ohos_id_color_text_secondary'))
+      }.width(this.cardWidth)
+    }.width(this.cardWidth).borderRadius(20).clip(true).onClick(() => this.onNovel(novel))
+  }
+  build() {
+    Stack({ alignContent: Alignment.Center }) {
+      Refresh({ refreshing: $$this.refreshing }) {
+        WaterFlow({ scroller: this.scroller }) {
+          LazyForEach(this.source, (hit: SearchHit) => {
+            FlowItem() {
+              if (hit.artwork) { ArtworkCard({ item: hit.artwork, cardWidth: this.cardWidth, compact: true, epoch: this.epoch, onOpen: this.onOpen }) }
+              else if (hit.user) { this.userCard(hit.user) }
+              else if (hit.novel) { this.novelCard(hit.novel) }
+            }.width(this.cardWidth)
+          }, (hit: SearchHit) => hit.id)
+        }.columnsTemplate(this.columns).columnsGap(8).rowsGap(8).cachedCount(2, true).clip(false)
+          .contentStartOffset(16).contentEndOffset(80).width('100%').height('100%')
+          .onAreaChange((_old: Area, area: Area) => {
+            const width = Number(area.width);
+            const count = width >= 840 ? 4 : width >= 600 ? 3 : 2;
+            this.columns = '1fr '.repeat(count).trim(); this.cardWidth = Math.max(1, (width - (count - 1) * 8) / count);
+          })
+          .onScrollIndex((first: number, last: number) => { this.showTop = first > 1; this.model.visible(last); })
+          .onReachEnd(() => this.model.visible(this.count - 1))
+      }.width('100%').height('100%').onRefreshing(() => { this.model.refresh(); if (!this.busy) this.refreshing = false; })
+      if (this.count === 0) { this.status() }
+      if (this.count > 0 && this.failed) {
+        Button($r('app.string.retry')).onClick(() => this.model.retry()).margin({ bottom: 16 }).layoutGravity(LocalizedAlignment.BOTTOM)
+      }
+      if (this.count > 0 && this.busy && !this.refreshing) {
+        LoadingProgress().width(24).height(24).margin({ bottom: 16 }).layoutGravity(LocalizedAlignment.BOTTOM)
+      }
+      if (this.showTop) {
+        Row() {
+          Blank()
+          GlassIconButton({ glyph: $r('sys.symbol.arrow_up'), label: $r('app.string.back_to_top'), buttonSize: 48,
+            onAction: () => this.scroller.scrollEdge(Edge.Top, { velocity: 6000 }) })
+        }.width('100%').margin({ bottom: 16 }).layoutGravity(LocalizedAlignment.BOTTOM)
+          .transition(TransitionEffect.OPACITY.animation({ duration: 220 }))
+      }
+    }.width('100%').height('100%').padding({ left: 16, right: 16 })
+  }
+}

@@ -247,6 +247,98 @@
     {
       "name": "search_save_failed",
       "value": "검색 변경 사항을 저장하지 못했습니다. 다시 시도해 주세요."
+    },
+    {
+      "name": "users",
+      "value": "사용자"
+    },
+    {
+      "name": "id_search",
+      "value": "ID 검색"
+    },
+    {
+      "name": "find_for",
+      "value": "찾으시는 것이"
+    },
+    {
+      "name": "delete",
+      "value": "삭제"
+    },
+    {
+      "name": "date_range",
+      "value": "날짜 범위"
+    },
+    {
+      "name": "bookmark_range",
+      "value": "북마크 범위"
+    },
+    {
+      "name": "filter",
+      "value": "필터"
+    },
+    {
+      "name": "label_default",
+      "value": "기본"
+    },
+    {
+      "name": "apply",
+      "value": "적용"
+    },
+    {
+      "name": "back_to_top",
+      "value": "맨 위로"
+    },
+    {
+      "name": "tags_partially_match",
+      "value": "태그 부분 일치"
+    },
+    {
+      "name": "tags_exact_match",
+      "value": "태그 완전 일치"
+    },
+    {
+      "name": "title_and_description",
+      "value": "제목과 설명"
+    },
+    {
+      "name": "date_desc",
+      "value": "날짜 내림차순"
+    },
+    {
+      "name": "date_asc",
+      "value": "날짜 오름차순"
+    },
+    {
+      "name": "popular_desc",
+      "value": "인기 내림차순"
+    },
+    {
+      "name": "popular_male",
+      "value": "남성 인기"
+    },
+    {
+      "name": "popular_female",
+      "value": "여성 인기"
+    },
+    {
+      "name": "ai_generate",
+      "value": "AI 생성"
+    },
+    {
+      "name": "popular_preview_paging_unavailable",
+      "value": "Pixiv Premium 미가입 계정에서는 인기 내림차순 결과를 한 페이지만 미리 볼 수 있습니다"
+    },
+    {
+      "name": "switch_to_latest",
+      "value": "날짜 내림차순으로 전환"
+    },
+    {
+      "name": "start_date",
+      "value": "시작일"
+    },
+    {
+      "name": "end_date",
+      "value": "종료일"
     }
   ]
 }

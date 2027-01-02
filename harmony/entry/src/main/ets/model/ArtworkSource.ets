@@ -1,10 +1,10 @@
-import { Artwork } from './Models';
-export class ArtworkSource implements IDataSource {
+import { Artwork, Identified } from './Models';
+export class ArtworkSource<T extends Identified = Artwork> implements IDataSource {
   private listeners: DataChangeListener[] = [];
-  private rows: Artwork[] = [];
+  private rows: T[] = [];
   totalCount(): number { return this.rows.length; }
-  getData(index: number): Artwork { return this.rows[index]; }
-  replace(rows: Artwork[]): void {
+  getData(index: number): T { return this.rows[index]; }
+  replace(rows: T[]): void {
     this.rows = rows;
     this.listeners.forEach((listener: DataChangeListener) => listener.onDataReloaded());
   }

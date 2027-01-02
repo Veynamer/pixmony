@@ -247,6 +247,98 @@
     {
       "name": "search_save_failed",
       "value": "تعذر حفظ تغييرات البحث. حاول مجددًا."
+    },
+    {
+      "name": "users",
+      "value": "المستخدمون"
+    },
+    {
+      "name": "id_search",
+      "value": "البحث بالمعرف (ID)"
+    },
+    {
+      "name": "find_for",
+      "value": "هل تبحث عن"
+    },
+    {
+      "name": "delete",
+      "value": "حذف"
+    },
+    {
+      "name": "date_range",
+      "value": "النطاق الزمني"
+    },
+    {
+      "name": "bookmark_range",
+      "value": "نطاق الإشارات المرجعية"
+    },
+    {
+      "name": "filter",
+      "value": "تصفية"
+    },
+    {
+      "name": "label_default",
+      "value": "افتراضي"
+    },
+    {
+      "name": "apply",
+      "value": "تطبيق"
+    },
+    {
+      "name": "back_to_top",
+      "value": "العودة إلى الأعلى"
+    },
+    {
+      "name": "tags_partially_match",
+      "value": "العلامات متطابقة جزئياً"
+    },
+    {
+      "name": "tags_exact_match",
+      "value": "العلامات متطابقة تماماً"
+    },
+    {
+      "name": "title_and_description",
+      "value": "العنوان والوصف"
+    },
+    {
+      "name": "date_desc",
+      "value": "الأحدث"
+    },
+    {
+      "name": "date_asc",
+      "value": "الأقدم"
+    },
+    {
+      "name": "popular_desc",
+      "value": "شائع"
+    },
+    {
+      "name": "popular_male",
+      "value": "شائع بين الرجال"
+    },
+    {
+      "name": "popular_female",
+      "value": "شائع بين النساء"
+    },
+    {
+      "name": "ai_generate",
+      "value": "توليد بالذكاء الاصطناعي"
+    },
+    {
+      "name": "popular_preview_paging_unavailable",
+      "value": "يقتصر الترتيب حسب الشعبية على معاينة من صفحة واحدة للحسابات غير المشتركة في Pixiv Premium"
+    },
+    {
+      "name": "switch_to_latest",
+      "value": "التبديل إلى الأحدث"
+    },
+    {
+      "name": "start_date",
+      "value": "تاريخ البدء"
+    },
+    {
+      "name": "end_date",
+      "value": "تاريخ الانتهاء"
     }
   ]
 }

@@ -11,4 +11,7 @@ Json DecodeFeed(const Json &response);
 Json DecodeSession(const Json &response);
 Json DecodeProfile(const Json &response);
 Json DecodeTrending(const Json &response);
+Json DecodeSuggestions(const Json &response);
+Json DecodeSearch(const Json &response);
+Json DecodeNovelText(const Json &response);
 }

@@ -247,6 +247,98 @@
     {
       "name": "search_save_failed",
       "value": "Arama değişiklikleri kaydedilemedi. Tekrar deneyin."
+    },
+    {
+      "name": "users",
+      "value": "Kullanıcılar"
+    },
+    {
+      "name": "id_search",
+      "value": "ID Arama"
+    },
+    {
+      "name": "find_for",
+      "value": "Şunu mu arıyorsunuz"
+    },
+    {
+      "name": "delete",
+      "value": "Sil"
+    },
+    {
+      "name": "date_range",
+      "value": "Tarih aralığı"
+    },
+    {
+      "name": "bookmark_range",
+      "value": "Yer İşareti Aralığı"
+    },
+    {
+      "name": "filter",
+      "value": "Filtrele"
+    },
+    {
+      "name": "label_default",
+      "value": "Varsayılan"
+    },
+    {
+      "name": "apply",
+      "value": "Uygula"
+    },
+    {
+      "name": "back_to_top",
+      "value": "Başa dön"
+    },
+    {
+      "name": "tags_partially_match",
+      "value": "Kısmen eşleşen etiketler"
+    },
+    {
+      "name": "tags_exact_match",
+      "value": "Tam eşleşen etiketler"
+    },
+    {
+      "name": "title_and_description",
+      "value": "Başlık ve Açıklama"
+    },
+    {
+      "name": "date_desc",
+      "value": "Daha Yeni"
+    },
+    {
+      "name": "date_asc",
+      "value": "Daha Eski"
+    },
+    {
+      "name": "popular_desc",
+      "value": "Popüler"
+    },
+    {
+      "name": "popular_male",
+      "value": "Erkekler Arasında Popüler"
+    },
+    {
+      "name": "popular_female",
+      "value": "Kadınlar Arasında Popüler"
+    },
+    {
+      "name": "ai_generate",
+      "value": "AI Üretimi"
+    },
+    {
+      "name": "popular_preview_paging_unavailable",
+      "value": "Pixiv Premium üyeliği olmayan hesaplarda “Popüler” sıralaması yalnızca tek bir önizleme sayfası gösterir"
+    },
+    {
+      "name": "switch_to_latest",
+      "value": "“Daha Yeni”ye geç"
+    },
+    {
+      "name": "start_date",
+      "value": "Başlangıç tarihi"
+    },
+    {
+      "name": "end_date",
+      "value": "Bitiş tarihi"
     }
   ]
 }

@@ -25,8 +25,10 @@ export interface UserProfile {
   comment: string;
   works: number;
   following: number;
+  premium: boolean;
 }
-export interface FeedPage { items: Artwork[]; next: string; }
+export interface Identified { id: string; }
+export interface FeedPage<T extends Identified = Artwork> { items: T[]; next: string; }
 export interface TrendingTag { name: string; translation: string; preview: string; }
 export interface Session {
   accessToken: string;
@@ -36,4 +38,16 @@ export interface Session {
   name: string;
 }
 export interface RequestPlan { url: string; method: string; body: string; authenticated: boolean; }
-export interface RequestArgs { userId?: string; id?: string; word?: string; next?: string; refreshToken?: string; code?: string; verifier?: string; }
+export interface SearchRoute { word: string; kind: string; byId: boolean; }
+export interface SearchFilter {
+  target: string; sort: string; hideAi: boolean; startDate: string; endDate: string; bookmarkTag: string;
+  bookmarkMin?: number; bookmarkMax?: number;
+}
+export interface SearchSuggestion { name: string; translation: string; }
+export interface Novel { id: string; title: string; author: string; userId: string; preview: string; caption: string; tags: string[]; }
+export interface SearchHit extends Identified { artwork?: Artwork; user?: UserProfile; novel?: Novel; }
+export interface RequestArgs {
+  userId?: string; id?: string; word?: string; next?: string; refreshToken?: string; code?: string; verifier?: string;
+  kind?: string; target?: string; sort?: string; hideAi?: boolean; startDate?: string; endDate?: string; bookmarkTag?: string; premium?: boolean;
+  bookmarkMin?: number; bookmarkMax?: number;
+}
