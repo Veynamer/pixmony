@@ -32,7 +32,7 @@ def prepare(root=ROOT, env=os.environ):
         f'Version: {version} ({app["versionCode"]})',
         f'Build: {run}',
         f'Source: {source}/tree/{env.get("GITHUB_SHA", "local")}',
-        'Toolchain: HarmonyOS SDK 26.0.1.130 (API 26); Command Line Tools 26.0.1.470; Hvigor 6.26.24',
+        'Toolchain: HarmonyOS SDK 26.0.0.105 (API 26); Command Line Tools 26.0.0.865; Hvigor 6.26.9',
         f'Tools archive SHA256: {env.get("HARMONY_API26_TOOLS_SHA256", "local")}',
         'Language: C++23; standard required; compiler extensions disabled',
         'Architectures: arm64-v8a, x86_64',

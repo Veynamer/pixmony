@@ -45,31 +45,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - name: Validate API 26 toolchain configuration
+      - name: Download pinned API 26.0.0 tools directly from Huawei
         env:
-          TOOLS_URL: ${{ secrets.HARMONY_API26_TOOLS_URL }}
-          TOOLS_SHA256: ${{ vars.HARMONY_API26_TOOLS_SHA256 }}
-        run: |
-          python3 - <<'PYTHON'
-          import os, re
-          from urllib.parse import urlsplit
-          if urlsplit(os.environ['TOOLS_URL']).scheme != 'https' or not re.fullmatch(r'[0-9a-fA-F]{64}', os.environ['TOOLS_SHA256']):
-              raise SystemExit('Configure the HARMONY_API26_TOOLS_URL repository secret and HARMONY_API26_TOOLS_SHA256 variable for the official Linux API 26 Command Line Tools archive.')
-          PYTHON
-      - name: Cache API 26 Command Line Tools archive
-        id: tools-cache
-        uses: actions/cache@v5
-        with:
-          path: ${{ runner.temp }}/pixmony-api26-tools.zip
-          key: harmony-api26-linux-x64-${{ vars.HARMONY_API26_TOOLS_SHA256 }}
-      - name: Download API 26 Command Line Tools
-        if: steps.tools-cache.outputs.cache-hit != 'true'
-        env:
-          TOOLS_URL: ${{ secrets.HARMONY_API26_TOOLS_URL }}
-        run: curl --fail --location --retry 3 --output "${RUNNER_TEMP}/pixmony-api26-tools.zip" "${TOOLS_URL}"
+          HUAWEI_DEVELOPER_COOKIE: ${{ secrets.HUAWEI_DEVELOPER_COOKIE }}
+        run: python3 scripts/fetch_sdk.py "${RUNNER_TEMP}/pixmony-api26-tools.zip"
       - name: Verify and install API 26 toolchain
         env:
-          TOOLS_SHA256: ${{ vars.HARMONY_API26_TOOLS_SHA256 }}
+          TOOLS_SHA256: e5fda7d37eef11263588203d724d1b72380273d3c07535bb7d361a1d0e95cf34
         run: |
           python3 - <<'PYTHON'
           import hashlib, os

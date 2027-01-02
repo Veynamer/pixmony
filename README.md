@@ -40,7 +40,7 @@ Sign the HAP before installing. Target: HarmonyOS 7; device compatibility and li
 
 Source: [harmony/](harmony/). ArkUI/ArkTS handles the interface and platform services; C++23 handles request planning and data models through Node-API.
 
-Builds run in GitHub Actions using SDK 26.0.1.130 (API 26), Command Line Tools 26.0.1.470 and Hvigor 6.26.24. Local checks require Python 3 and Node.js 24+; no local compilation:
+Builds run in GitHub Actions with SDK 26.0.0 (API 26). Set `HUAWEI_DEVELOPER_COOKIE` to a signed-in Huawei developer session; each run requests a fresh official download link and verifies the pinned archive. Refresh the Secret when the session expires. Local checks require Python 3 and Node.js 24+; no local compilation:
 
     cd harmony
     python3 scripts/check_project.py
