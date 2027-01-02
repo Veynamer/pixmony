@@ -5,6 +5,7 @@ import { FeedModel, FeedState } from '../model/FeedModel';
 import { Client } from '../services/Client';
 import { ArtworkShare } from '../services/ArtworkShare';
 import { ArtworkImage } from './ArtworkImage';
+import { CommentBody } from './CommentBody';
 import { glassTitle } from './NativeStyle';
 
 @Component
@@ -96,7 +97,7 @@ export struct ArtworkComments {
   }
   @Builder
   content(comment: ArtworkComment) {
-    Text(comment.text).width('100%').copyOption(CopyOptions.InApp)
+    CommentBody({ value: comment.text, emojis: this.emojis })
     if (comment.stamp) { ArtworkImage({ src: comment.stamp }).width(100).height(100) }
   }
   @Builder

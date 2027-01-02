@@ -137,4 +137,4 @@ Huawei отдаёт руководства через JavaScript-приложе�
 
 控件采用官方 [List](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-container-list.md)、[Swiper](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-container-swiper.md)、[ImageAnimator](https://github.com/openharmony/docs/blob/master/en/application-dev/reference/apis-arkui/arkui-ts/ts-basic-components-imageanimator.md)、bindSheet、Menu、Toggle、TextInput、TextArea 与 Share Kit；类型以实际 API 26 SDK 声明为准。ImageAnimator 使用 fixedSize(true)，各帧 duration 来自 Pixiv 元数据；文件流式下载至缓存，解压后仅引用文件，离开组件清理。普通预览按解码后的图片尺寸计算独立比例；全屏原图不缩放解码尺寸，并可临时切换原图/高/中画质。
 
-顶部控件在图片区三秒后淡出；隐藏后的首次点击只显示控件，信息区或操作面板打开时暂停隐藏。标签、系列、作者、相关推荐保留内部路由；长按图片打开当前页原图保存、图片分享、另存为与链接操作。收藏长按编辑公开/私密及最多十个标签。评论支持分页、回复、表情选择、贴图、本人删除、本地屏蔽与举报。宽屏使用双列布局；本次未实现上游可调整三窗格及漫画 OCR 翻译叠层。这里的业务顺序来自 PiPixiv，非 Huawei 强制布局；尚待最终 HAP 的设备交互与视觉复核。
+顶部控件在图片区三秒后淡出；隐藏后的首次点击只显示控件，信息区或操作面板打开时暂停隐藏。标签、系列、作者、相关推荐保留内部路由；长按图片打开当前页原图保存、图片分享、另存为与链接操作。收藏长按编辑公开/私密及最多十个标签。评论支持分页、回复、表情选择和 ImageSpan 行内显示、贴图、本人删除、本地屏蔽与举报。宽屏使用双列布局；本次未实现上游可调整三窗格及漫画 OCR 翻译叠层。这里的业务顺序来自 PiPixiv，非 Huawei 强制布局；尚待最终 HAP 的设备交互与视觉复核。

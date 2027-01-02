@@ -262,7 +262,7 @@ export struct Detail {
   @Builder
   imageItems() {
     if (!this.visible) {
-      ListItem() { Blank().width('100%').aspectRatio(1) }
+      ListItem() { Column() {}.width('100%').aspectRatio(1) }
     } else if (this.artwork?.type === 'ugoira') {
       ListItem() { UgoiraPlayer({ artwork: this.artwork, active: this.visible && !this.fullscreen && !this.sheetVisible, onActions: () => { this.openSheet('image', 0); } }) }
     } else if (this.artwork) {

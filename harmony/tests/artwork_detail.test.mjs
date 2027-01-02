@@ -15,6 +15,7 @@ async function load(name) {
 }
 const { ArtworkDetailModel, PreviewControls } = await load('ArtworkDetailModel');
 const { ArtworkNavigation } = await load('ArtworkNavigation');
+const { commentParts } = await load('CommentText');
 await rm(directory, { recursive: true, force: true });
 const artwork = id => ({ id, userId: 'author-' + id });
 const deferred = () => { let resolve, reject; const promise = new Promise((r, j) => { resolve = r; reject = j; }); return { promise, resolve, reject }; };
@@ -71,4 +72,14 @@ test('artwork navigation snapshots source order and consumes it for one navigati
   const fresh = { ...artwork('2'), title: 'fresh' }; const route = ArtworkNavigation.route(fresh);
   assert.equal(route.index, 1); assert.equal(route.items.length, 3); assert.strictEqual(route.items[1], fresh);
   assert.deepEqual(ArtworkNavigation.route(artwork('4')), { items: [artwork('4')], index: 0 });
+});
+
+test('comment emoji parsing preserves whitespace, repeated emoji and unknown markers', () => {
+  const emoji = { id: 1, slug: 'smile', url: 'https://s.pximg.net/common/images/emoji/101.png' };
+  const text = '猫 (unknown) (smile)\n(smile) end';
+  const parts = commentParts(text, [emoji]);
+  assert.equal(parts.map(part => part.text).join(''), text);
+  assert.equal(parts.filter(part => part.url).length, 2);
+  assert.equal(new Set(parts.map(part => part.offset)).size, parts.length);
+  assert.deepEqual(commentParts('(smile)', [{ ...emoji, url: 'https://evil/emoji.png' }]), [{ offset: 0, text: '(smile)', url: '' }]);
 });
