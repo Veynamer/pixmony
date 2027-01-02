@@ -385,7 +385,7 @@ Json DecodeWebProfile(const Json &input) {
     const auto &response = input.at("response");
     if (response.value("error", false)) throw std::runtime_error("Web profile unavailable");
     const auto &web = response.at("body");
-    if (!web.is_object() || Id(web.at("userId")) != profile.at("id")) throw std::runtime_error("Mismatched profile");
+    if (!web.is_object() || Id(web.at("userId")) != Id(profile.at("id"))) throw std::runtime_error("Mismatched profile");
     if (TextValue(profile, "comment").empty()) {
         auto comment = TextValue(web, "comment");
         if (comment.empty()) comment = TextValue(web, "commentHtml");
