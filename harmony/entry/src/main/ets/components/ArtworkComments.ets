@@ -100,14 +100,14 @@ export struct ArtworkComments {
     if (comment.stamp) { ArtworkImage({ src: comment.stamp }).width(100).height(100) }
   }
   @Builder
-  comment(comment: ArtworkComment, parent: boolean = false) {
+  comment(comment: ArtworkComment, isParent: boolean = false) {
     Row({ space: 12 }) {
       ArtworkImage({ src: comment.avatar }).width(40).height(40).borderRadius(20).clip(true)
         .onClick(() => this.onAuthor(comment.userId, comment.name))
       Column({ space: 8 }) {
         Row() {
           Text(comment.name).fontWeight(FontWeight.Medium).layoutWeight(1).maxLines(2).onClick(() => this.onAuthor(comment.userId, comment.name))
-          if (!parent) {
+          if (!isParent) {
             Button({ type: ButtonType.Circle }) { SymbolGlyph($r('sys.symbol.more')).fontSize(20) }
               .width(32).height(32).backgroundColor(Color.Transparent)
               .bindMenu(this.commentMenu(comment))
@@ -125,9 +125,9 @@ export struct ArtworkComments {
         Row({ space: 12 }) {
           Text(comment.date.replace('T', ' ').substring(0, 16)).fontSize($r('sys.float.ohos_id_text_size_body2'))
             .fontColor($r('sys.color.ohos_id_color_text_secondary')).layoutWeight(1)
-          if (!parent) { Button($r('app.string.reply')).buttonStyle(ButtonStyleMode.TEXTUAL).onClick(() => { this.reply = comment; }) }
+          if (!isParent) { Button($r('app.string.reply')).buttonStyle(ButtonStyleMode.TEXTUAL).onClick(() => { this.reply = comment; }) }
         }.width('100%')
-        if (comment.hasReplies && !this.route.parent && !parent) {
+        if (comment.hasReplies && !this.route.parent && !isParent) {
           Button($r('app.string.view_replies')).buttonStyle(ButtonStyleMode.TEXTUAL)
             .onClick(() => this.onReplies({ artworkId: this.route.artworkId, parent: comment }))
         }

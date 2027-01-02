@@ -6,7 +6,7 @@ import { ArtworkImage } from './ArtworkImage';
 export struct ArtworkAuthor {
   @Prop artwork: Artwork;
   @Prop works: Artwork[] = [];
-  @Prop width: number = 360;
+  @Prop contentWidth: number = 360;
   @Prop compact: boolean = false;
   @Prop @Watch('sync') epoch: number = 0;
   onAuthor: (id: string, name: string) => void = () => {};
@@ -39,6 +39,12 @@ export struct ArtworkAuthor {
     }.width('100%').onClick(() => this.onAuthor(this.artwork.userId, this.artwork.author)).focusable(true).accessibilityGroup(true)
   }
   @Builder
+  followMenu() {
+    Menu() {
+      MenuItem({ content: $r('app.string.private_follow') }).enabled(!this.followed).onClick(() => { this.follow('private'); })
+    }
+  }
+  @Builder
   followButton() {
     Button(this.followed ? $r('app.string.followed') : $r('app.string.follow'))
       .buttonStyle(this.followed ? ButtonStyleMode.NORMAL : ButtonStyleMode.EMPHASIZED).enabled(!this.busy)
@@ -48,11 +54,11 @@ export struct ArtworkAuthor {
           primaryButton: { value: $r('app.string.cancel'), action: () => {} },
           secondaryButton: { value: $r('app.string.unfollow'), action: () => { this.follow(); } } });
       })
-      .bindMenu([{ value: $r('app.string.private_follow'), action: () => { if (!this.followed) this.follow('private'); } }], { responseType: ResponseType.LongPress })
+      .bindContextMenu(this.followMenu, ResponseType.LongPress)
   }
   build() {
     Column({ space: 2 }) {
-      if (this.compact || this.width < 340) {
+      if (this.compact || this.contentWidth < 340) {
         Column({ space: 12 }) { this.identity(); this.followButton() }.width('100%').padding(16)
           .backgroundColor($r('sys.color.ohos_id_color_component_normal'))
       } else {
@@ -63,7 +69,7 @@ export struct ArtworkAuthor {
       }
       if (!this.compact && this.works.length) {
         Row({ space: 0 }) {
-          ForEach(this.works.slice(0, Math.max(2, Math.floor(this.width / 100))), (item: Artwork) => {
+          ForEach(this.works.slice(0, Math.max(2, Math.floor(this.contentWidth / 100))), (item: Artwork) => {
             ArtworkImage({ src: item.preview }).layoutWeight(1).aspectRatio(1).onClick(() => this.onOpen(item)).accessibilityText(item.title)
           }, (item: Artwork) => item.id)
         }.width('100%')

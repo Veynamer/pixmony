@@ -56,7 +56,7 @@ export struct Detail {
   @State private relatedBusy: boolean = false;
   @State private relatedFailed: boolean = false;
   @State private relatedCount: number = 0;
-  @State private width: number = 360;
+  @State private viewportWidth: number = 360;
   @State private wide: boolean = false;
   @State private epoch: number = 0;
   @State private visible: boolean = false;
@@ -115,7 +115,7 @@ export struct Detail {
     }
     this.relatedSource.replace(rows);
   }
-  private panelWidth(): number { return this.wide ? this.width * 0.45 : this.width; }
+  private panelWidth(): number { return this.wide ? this.viewportWidth * 0.45 : this.viewportWidth; }
   private pageCount(): number { return this.artwork?.type === 'ugoira' ? 1 : this.artwork?.pages.length ?? 1; }
   private async toggleBlock(): Promise<void> {
     const generation = this.lifetime;
@@ -261,7 +261,9 @@ export struct Detail {
   }
   @Builder
   imageItems() {
-    if (this.artwork?.type === 'ugoira') {
+    if (!this.visible) {
+      ListItem() { Blank().width('100%').aspectRatio(1) }
+    } else if (this.artwork?.type === 'ugoira') {
       ListItem() { UgoiraPlayer({ artwork: this.artwork, active: this.visible && !this.fullscreen && !this.sheetVisible, onActions: () => { this.openSheet('image', 0); } }) }
     } else if (this.artwork) {
       ForEach(this.artwork.pages, (_src: string, index: number) => {
@@ -278,7 +280,7 @@ export struct Detail {
         ListItem() { ArtworkSeries({ artwork: this.artwork, onSeries: this.onSeries, onOpen: (item: Artwork) => this.open(item) }).padding({ left: 16, right: 16, top: 12 }) }
       }
       ListItem() {
-        ArtworkAuthor({ artwork: this.artwork, works: this.works, width: this.panelWidth() - 32, epoch: this.epoch,
+        ArtworkAuthor({ artwork: this.artwork, works: this.works, contentWidth: this.panelWidth() - 32, epoch: this.epoch,
           onAuthor: this.onAuthor, onOpen: (item: Artwork) => this.open(item, true) }).padding({ left: 16, right: 16, top: 12 })
       }
       if (this.worksFailed) { ListItem() { Button($r('app.string.retry')).onClick(() => this.model.load(this.artwork as Artwork)).margin(16) } }
@@ -341,8 +343,8 @@ export struct Detail {
         if (!this.blocked) { this.actionBar() }
       }.width('100%').height('100%').backgroundColor($r('sys.color.ohos_id_color_background'))
         .onAreaChange((_old: Area, area: Area) => {
-          const width = Number(area.width); if (width === this.width) return;
-          this.width = width; this.wide = width >= 840; this.layoutRelated();
+          const width = Number(area.width); if (width === this.viewportWidth) return;
+          this.viewportWidth = width; this.wide = width >= 840; this.layoutRelated();
         })
         .bindContentCover($$this.fullscreen, this.viewer, { onDisappear: () => {
           this.fullscreen = false; this.controls.setOverlay(this.sheetVisible); this.onInteraction(this.sheetVisible); this.scroller.scrollToIndex(this.selected, false);

@@ -116,8 +116,7 @@ export struct ArtworkViewer {
             .padding(12).borderRadius(24).backgroundBlurStyle(BlurStyle.COMPONENT_THICK)
             .accessibilityDescription($r('app.string.pages'))
           Blank()
-          Button($r('app.string.preview_image_quality')).backgroundColor(Color.Transparent).backgroundBlurStyle(BlurStyle.COMPONENT_THICK)
-            .accessibilityText($r('app.string.fullscreen_switch_image_quality'))
+          GlassIconButton({ glyph: $r('sys.symbol.photo'), label: $r('app.string.fullscreen_switch_image_quality') })
             .bindMenu([
               { value: $r('app.string.preview_image_quality_original'), action: () => { this.quality = 'original'; this.showControls(); } },
               { value: $r('app.string.preview_image_quality_high'), action: () => { this.quality = 'high'; this.showControls(); } },

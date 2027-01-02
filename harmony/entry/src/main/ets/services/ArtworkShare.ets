@@ -51,7 +51,8 @@ export class ArtworkShare {
         const data = new systemShare.SharedData({ utd: 'general.image', uri: fileUri.getUriFromPath(path), title: artwork.title });
         const controller = new systemShare.ShareController(data);
         const sharedPath = path;
-        controller.on('dismiss', () => { OriginalFile.remove(sharedPath); controller.off('dismiss'); });
+        const dismissed: () => void = () => { OriginalFile.remove(sharedPath); controller.off('dismiss', dismissed); };
+        controller.on('dismiss', dismissed);
         await controller.show(context, {}); path = '';
       }
     } finally { OriginalFile.remove(path); }
