@@ -2,15 +2,17 @@
 
 日期：2027 年 1 月 2 日。仓库：Veynamer/pixmony，分支：harmonyos。
 
-- [第 24 次 GitHub Actions](https://github.com/Veynamer/pixmony/actions/runs/53278912410) 的 checks 和 hap 均通过。
-- HAP 源码提交：`7d2b70892d2bb96e381243b62c105fb5a81c9ece`。
+- [第 27 次 GitHub Actions](https://github.com/Veynamer/pixmony/actions/runs/53283167791) 的 checks 和 hap 均通过。
+- HAP 源码提交：`58c7f23d5ad8285de89a975ae71823f4bb9a4e6b`。
 - 工具链沿用 HeliBoard：HarmonyOS SDK 6.1.1 (24)、Command Line Tools 6.1.1.280、Hvigor 6.24.2。
 - C++23 为必需标准，禁用编译器扩展；主机核心测试、ArkTS 编译和两种原生架构编译仅在 CI 执行。
-- 本地未编译；项目/资源/导入校验、7 项 Python 测试、16 项 Node 测试及 git diff --check 通过。
+- 本地未编译；项目/资源/导入校验、7 项 Python 测试、20 项 Node 测试及 git diff --check 通过。
 
-本次按手机上的 PiPixiv 搜索截图及 SearchPreviewScreen、TrendingItem、SearchScreen、BookmarkedTagRepository 重做搜索页。原生 Search 替代该页 Pixmony 标题；预览包含收藏标签/管理 Sheet、历史记录及真实热门标签封面网格。C++ 规划热门标签请求并解析标签、可空译名和图片地址；ArkData 按账号保存收藏标签和最近 30 条去重历史。点击标签或历史、提交关键词进入已有自动分页结果；支持长按标签收藏、结果页收藏按钮、添加/删除标签和清空历史。退出账号清除当前查询。11 项新文案覆盖 13 种语言。自动补全、用户/小说搜索及高级筛选仍待移植。
+本次以用户录制的原 PiPixiv 搜索视频（10.4 秒）及 SearchScreen、SearchResultsScreen、SearchResultAppBar、NavigationManager 和搜索数据源为参考，将发现、输入和结果拆分为独立导航页面。输入与结果不含根底栏；明确清空标题和菜单，避免 Pixmony 与输入框叠加。输入包含插画/小说/用户类型、ID 开关、逐项删除的分区历史、300 ms 防抖及光标词补全。结果标题可返回编辑，插画/小说与用户页签使用原生玻璃和动画，正方形作品卡片、收藏反馈、自动追加和返回顶部入口；进入作品再返回时保留结果滚动位置。
 
-新增 C++ 热门标签路由与响应测试已在 CI 通过。Node 直接执行 SearchStore，覆盖账号隔离、重新打开、去重与历史上限、快速连续写入和 flush 失败后的恢复。第 23 次 CI 发现 SearchPage.width 与原生组件属性冲突，改为 gridWidth 后，第 24 次重新编译通过。
+C++ 新增类型搜索、ID 详情、补全、用户/小说响应与小说正文 JSON 解析；基本筛选已接通搜索目标、排序、AI、日期和收藏量。非 Premium 热门查询按上游使用 popular-preview 单页，末尾提供说明与切换最新排序；Premium 使用正常搜索及数值收藏范围，其他账号使用 users入り 标签。用户结果不受作品筛选影响。高级条件、内容屏蔽、筛选偏好持久化与完整小说阅读仍待移植；基础小说正文以 ArkUI Text 显示，未完成系列、插图及特殊排版。
+
+第 25 次 CI 的通用检查和 C++ 核心测试通过，ArkTS 发现普通字段初始化、回调返回类型及 LengthMetrics 参数问题。修复后第 26 次被后续提交取消，第 27 次全部重新验证通过，包含 ArkTS 与两种原生架构。Node 直接执行存储、补全和泛型分页模块，覆盖分区历史及逐项删除、光标词与排除符号、快速输入防抖、旧响应失效、单页限制及换查询清理；C++ 路由、日期/枚举/范围校验、用户筛选隔离及各类解析测试仅在 CI 编译执行。
 
 此前第 22 次构建已将顶部 HdsTabs 的背景与渐变遮罩设为透明，保留 ADAPTIVE 胶囊材质及底栏默认遮罩；插画/漫画切换使用 260 ms 的 SwiperController 显式动画。暗色区域和动画的实际改善尚待设备验证。
 
@@ -24,17 +26,17 @@
 
 | 文件 | 大小 |
 | --- | ---: |
-| Pixmony-0.1.0-build24-unsigned.hap | 4,713,480 字节 |
+| Pixmony-0.1.0-build27-unsigned.hap | 5,066,279 字节 |
 | BUILD-INFO.txt | 511 字节 |
 
 HAP SHA-256：
 
 ```text
-f37bab78b780d42beb24fe59d70c1955a6a56549d318a905c8f3ee13b38ca88a
+22089b5c47aab4c86cbbce276e6f583fcbdc63413660e6931305696ca98e9b7a
 ```
 
 下载后已核对 BUILD-INFO.txt 的源码版本、C++23 标记和哈希；包完整性、module.json、resources.index、PANDA 字节码及 arm64-v8a/x86_64 两种 ELF 头均验证通过。HAP 格式自身是 ZIP 容器，下载文件中没有再次嵌套 HAP。
 
-本地副本：`/home/vehans/pixmony-artifacts/run-24/`。
+本地副本：`/home/vehans/pixmony-artifacts/run-27/`。
 
-第 24 次构建尚未安装到设备进行视觉复核；优先检查搜索栏安全区、键盘/清空/返回、三列封面与大字体、热门标签真实加载、失败保留与下拉刷新、收藏管理面板、重启持久化及账号隔离。底栏避让、主页顶部暗色区域和动画、快速滚动模糊，以及书签、关于、作品原图查看/保存仍需回归。编译成功不等于 HarmonyOS 7 运行验证通过；HAP 未签名，安装前需签名。功能范围与剩余项见 README 和 harmony/docs/port-status.md。
+第 27 次构建尚未安装到设备复核。原应用视频只用于确认参考行为，不视为新包运行验证。优先检查搜索根页标题、输入焦点与键盘、前后返回栈、三种类型及 ID、补全/删除历史、页签点击与滑动、筛选 Sheet、热门单页提示和最新排序分页、真实用户及小说请求、收藏反馈、从详情返回的滚动位置、账号隔离与持久化。主页暗色区域和动画、快速滚动模糊，以及书签、关于、原图查看/保存仍需回归。编译成功不等于 HarmonyOS 7 运行验证通过；HAP 未签名，安装前需签名。功能范围与剩余项见 README 和 harmony/docs/port-status.md。
