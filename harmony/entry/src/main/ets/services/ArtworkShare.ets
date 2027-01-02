@@ -40,7 +40,7 @@ export class ArtworkShare {
       const targets = await new picker.DocumentViewPicker(context).save(options);
       if (!targets.length) return; target = targets[0];
     }
-    // 已确认的导出独立于页面生命周期完成；共享文件在面板关闭时释放。
+    // 已确认的导出独立于页面生命周期完成；共享缓存由现有过期清理释放，避免接收方尚未读取文件就删除。
     let path = await new OriginalFile().fetch(context.cacheDir, url);
     try {
       if (saveAs) {
@@ -50,9 +50,6 @@ export class ArtworkShare {
         const named = path + '.' + extension; await fileIo.rename(path, named); path = named;
         const data = new systemShare.SharedData({ utd: 'general.image', uri: fileUri.getUriFromPath(path), title: artwork.title });
         const controller = new systemShare.ShareController(data);
-        const sharedPath = path;
-        const dismissed: () => void = () => { OriginalFile.remove(sharedPath); controller.off('dismiss', dismissed); };
-        controller.on('dismiss', dismissed);
         await controller.show(context, {}); path = '';
       }
     } finally { OriginalFile.remove(path); }
