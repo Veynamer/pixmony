@@ -1,18 +1,18 @@
 export interface SettingOption { value: string; label: ResourceStr; }
 export interface SettingItem {
-  key: string; title: ResourceStr; type: string; fallback: string;
+  key: string; title: Resource; type: string; fallback: string;
   options?: SettingOption[]; min?: number; max?: number; description?: ResourceStr;
 }
-function toggle(key: string, title: ResourceStr, fallback: boolean, description?: ResourceStr): SettingItem {
+function toggle(key: string, title: Resource, fallback: boolean, description?: ResourceStr): SettingItem {
   return { key: key, title: title, type: 'toggle', fallback: fallback ? 'true' : 'false', description: description };
 }
-function choice(key: string, title: ResourceStr, fallback: string, options: SettingOption[]): SettingItem {
+function choice(key: string, title: Resource, fallback: string, options: SettingOption[]): SettingItem {
   return { key: key, title: title, type: 'choice', fallback: fallback, options: options };
 }
-function text(key: string, title: ResourceStr, fallback: string = '', description?: ResourceStr): SettingItem {
+function text(key: string, title: Resource, fallback: string = '', description?: ResourceStr): SettingItem {
   return { key: key, title: title, type: 'text', fallback: fallback, description: description };
 }
-function number(key: string, title: ResourceStr, fallback: number, min: number, max: number): SettingItem {
+function number(key: string, title: Resource, fallback: number, min: number, max: number): SettingItem {
   return { key: key, title: title, type: 'number', fallback: fallback.toString(), min: min, max: max };
 }
 export function qualityOptions(): SettingOption[] {

@@ -7,11 +7,8 @@ export struct SettingControl {
   onValue: (value: string) => void = () => {};
   onEdit: () => void = () => {};
   private options: SelectOption[] = [];
-  private accessibleTitle: string = '';
   aboutToAppear(): void {
     this.options = (this.item.options ?? []).map((option: SettingOption): SelectOption => { return { value: option.label }; });
-    this.accessibleTitle = typeof this.item.title === 'string' ? this.item.title :
-      this.getUIContext().getHostContext()?.resourceManager.getStringSync(this.item.title.id) ?? '';
   }
   private select(value: string): void { if (value !== this.value) this.onValue(value); }
   build() {
@@ -28,12 +25,12 @@ export struct SettingControl {
         }
       }.layoutWeight(1).alignItems(HorizontalAlign.Start).renderGroup(true)
       if (this.item.type === 'toggle') {
-        Toggle({ type: ToggleType.Switch, isOn: this.value === 'true' }).accessibilityText(this.accessibleTitle)
+        Toggle({ type: ToggleType.Switch, isOn: this.value === 'true' }).accessibilityText(this.item.title)
           .onChange((value: boolean) => this.select(value ? 'true' : 'false'))
       } else if (this.item.type === 'choice') {
         Select(this.options).selected((this.item.options ?? []).findIndex((option: SettingOption) => option.value === this.value))
           .value(this.item.options?.find((option: SettingOption) => option.value === this.value)?.label ?? '')
-          .constraintSize({ maxWidth: '52%' }).accessibilityText(this.accessibleTitle)
+          .constraintSize({ maxWidth: '52%' }).accessibilityText(this.item.title)
           .onSelect((index: number) => { const option = this.item.options?.[index]; if (option) this.select(option.value); })
       } else { SymbolGlyph($r('sys.symbol.chevron_right')).fontSize(14) }
     }.padding(20).width('100%').onClick(() => { if (this.item.type === 'text' || this.item.type === 'number') this.onEdit(); })

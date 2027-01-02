@@ -14,7 +14,7 @@ export struct SettingsPage {
   @State private values: Record<string, string> = {};
   @State private editing: boolean = false;
   @State private edited: string = '';
-  @State private field: SettingItem = { key: '', title: '', type: 'text', fallback: '' };
+  @State private field: SettingItem = { key: '', title: $r('app.string.setting'), type: 'text', fallback: '' };
   @State private busy: boolean = false;
   private items: SettingItem[] = [];
   private sections: string[] = ['browsing', 'search', 'history', 'privacy', 'block', 'reader', 'ai'];
