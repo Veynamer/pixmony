@@ -11,6 +11,7 @@ import { NovelPreviewCard } from './NovelPreviewCard';
 export struct SearchResultsFeed {
   route: SearchRoute = { word: '', kind: 'illust', byId: false };
   collection?: CollectionRoute;
+  @Prop edgeToEdge: boolean = false;
   @Prop @Watch('reset') filter: SearchFilter;
   @Prop @Watch('activate') active: boolean = false;
   @Prop @Watch('syncVisibility') epoch: number = 0;
@@ -149,7 +150,8 @@ export struct SearchResultsFeed {
           })
           .onScrollIndex((first: number, last: number) => { this.showTop = first > 1; this.model.visible(last); })
           .onReachEnd(() => this.model.visible(this.count - 1))
-      }.width('100%').height('100%').onRefreshing(() => { this.model.refresh(); if (!this.busy) this.refreshing = false; })
+      }.width('100%').height('100%').clip(!this.edgeToEdge)
+        .onRefreshing(() => { this.model.refresh(); if (!this.busy) this.refreshing = false; })
       if (this.count === 0) { this.status() }
       if (this.count > 0 && this.failed) {
         Button($r('app.string.retry')).onClick(() => this.model.retry()).margin({ bottom: 16 }).layoutGravity(LocalizedAlignment.BOTTOM)
@@ -165,6 +167,6 @@ export struct SearchResultsFeed {
         }.width('100%').margin({ bottom: 16 }).layoutGravity(LocalizedAlignment.BOTTOM)
           .transition(TransitionEffect.OPACITY.animation({ duration: 220 }))
       }
-    }.width('100%').height('100%').padding({ left: 16, right: 16 })
+    }.width('100%').height('100%').padding({ left: 16, right: 16 }).clip(false)
   }
 }

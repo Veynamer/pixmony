@@ -39,6 +39,8 @@ export struct UserPage {
   @State private imageUrl: string = '';
   @State private collapse: number = 0;
   @State private wide: boolean = false;
+  @State private titleTop: number = 0;
+  @State private contentTop: number = 0;
   private scroller: ListScroller = new ListScroller();
   private sequence: number = 0;
   private model: ProfileModel = new ProfileModel((id: string) => Client.shared.profile(id),
@@ -86,6 +88,7 @@ export struct UserPage {
   }
   private header(): HdsNavigationTitleBarOptions {
     const options = glassTitle('');
+    options.enableComponentSafeArea = this.wide || this.blocked;
     options.content = { title: { mainTitle: '' }, menu: { value: [] }, stackBuilder: () => { this.titleControls(); } };
     return options;
   }
@@ -114,6 +117,7 @@ export struct UserPage {
           .bindMenu(this.menu).accessibilityText($r('app.string.more_actions'))
       }
     }.width('100%').height('100%').padding({ left: 12, right: 12 })
+      .onAreaChange((_old: Area, area: Area) => { this.titleTop = Number(area.globalPosition.y); })
   }
   @Builder
   followButton() {
@@ -209,17 +213,22 @@ export struct UserPage {
   }
   build() {
     HdsNavDestination() {
-      if (this.blocked) {
-        Column({ space: 16 }) {
-          Text($r('app.string.user_blocked'))
-          Button($r('app.string.cancel_user_blocked')).onClick(() => this.block(false))
-        }.width('100%').height('100%').justifyContent(FlexAlign.Center)
-      } else if (this.wide) {
-        Row({ space: 24 }) {
-          Scroll() { this.identity() }.width(320).height('100%')
-          Column() { this.works() }.layoutWeight(1).height('100%')
-        }.width('100%').height('100%')
-      } else { this.works() }
+      Column() {
+        Column() {
+          if (this.blocked) {
+            Column({ space: 16 }) {
+              Text($r('app.string.user_blocked'))
+              Button($r('app.string.cancel_user_blocked')).onClick(() => this.block(false))
+            }.width('100%').height('100%').justifyContent(FlexAlign.Center)
+          } else if (this.wide) {
+            Row({ space: 24 }) {
+              Scroll() { this.identity() }.width(320).height('100%')
+              Column() { this.works() }.layoutWeight(1).height('100%')
+            }.width('100%').height('100%')
+          } else { this.works() }
+        }.width('100%').layoutWeight(1).clip(!this.wide)
+      }.width('100%').height('100%').padding({ top: Math.max(0, this.titleTop - this.contentTop) })
+        .onAreaChange((_old: Area, area: Area) => { this.contentTop = Number(area.globalPosition.y); })
     }.titleBar(this.header()).hideBackButton(true)
       .onShown(() => { this.blocked = Client.shared.blocked(this.route.id); if (this.profile) this.following = Client.shared.followed(this.profile); })
       .onAreaChange((_old: Area, area: Area) => { this.wide = Number(area.width) >= 840; })

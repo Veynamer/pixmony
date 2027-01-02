@@ -12,10 +12,14 @@ export struct UserCollectionPage {
   onNovel: (novel: Novel) => void = () => {};
   onSeries: (series: WorkSeries) => void = () => {};
   @State private active: boolean = false;
+  private edgeToEdge(): boolean {
+    return ['user', 'bookmarks', 'relatedUsers'].includes(this.route.operation);
+  }
   build() {
     HdsNavDestination() {
       SearchResultsFeed({ collection: this.route, filter: { target: '', sort: '', hideAi: false, startDate: '', endDate: '', bookmarkTag: '' },
-        active: this.active, epoch: this.epoch, onOpen: this.onOpen, onUser: this.onUser, onNovel: this.onNovel, onSeries: this.onSeries })
+        active: this.active, epoch: this.epoch, edgeToEdge: this.edgeToEdge(),
+        onOpen: this.onOpen, onUser: this.onUser, onNovel: this.onNovel, onSeries: this.onSeries })
     }.titleBar(glassTitle(this.route.title)).onShown(() => { this.active = true; }).onHidden(() => { this.active = false; })
   }
 }
