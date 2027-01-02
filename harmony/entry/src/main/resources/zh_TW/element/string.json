@@ -339,6 +339,198 @@
     {
       "name": "end_date",
       "value": "結束日期"
+    },
+    {
+      "name": "follow",
+      "value": "追蹤"
+    },
+    {
+      "name": "followed",
+      "value": "已追蹤"
+    },
+    {
+      "name": "private_follow",
+      "value": "悄悄追蹤"
+    },
+    {
+      "name": "block_user",
+      "value": "封鎖用戶"
+    },
+    {
+      "name": "report_user",
+      "value": "檢舉用戶"
+    },
+    {
+      "name": "user_blocked",
+      "value": "用戶已被封鎖"
+    },
+    {
+      "name": "cancel_user_blocked",
+      "value": "取消封鎖用戶"
+    },
+    {
+      "name": "profile_details",
+      "value": "個人資料"
+    },
+    {
+      "name": "profile_more_info",
+      "value": "詳細資料"
+    },
+    {
+      "name": "profile_introduction",
+      "value": "簡介"
+    },
+    {
+      "name": "profile_account",
+      "value": "帳號"
+    },
+    {
+      "name": "profile_webpage",
+      "value": "網站"
+    },
+    {
+      "name": "profile_birthday",
+      "value": "生日"
+    },
+    {
+      "name": "profile_region",
+      "value": "地區"
+    },
+    {
+      "name": "profile_job",
+      "value": "職業"
+    },
+    {
+      "name": "profile_twitter",
+      "value": "Twitter"
+    },
+    {
+      "name": "profile_twitter_url",
+      "value": "Twitter 連結"
+    },
+    {
+      "name": "profile_pawoo",
+      "value": "Pawoo"
+    },
+    {
+      "name": "profile_workspace",
+      "value": "工作環境"
+    },
+    {
+      "name": "profile_pc",
+      "value": "電腦"
+    },
+    {
+      "name": "profile_monitor",
+      "value": "顯示器"
+    },
+    {
+      "name": "profile_tool",
+      "value": "工具"
+    },
+    {
+      "name": "profile_scanner",
+      "value": "掃描器"
+    },
+    {
+      "name": "profile_tablet",
+      "value": "數位板"
+    },
+    {
+      "name": "profile_mouse",
+      "value": "滑鼠"
+    },
+    {
+      "name": "profile_printer",
+      "value": "印表機"
+    },
+    {
+      "name": "profile_desktop",
+      "value": "桌面"
+    },
+    {
+      "name": "profile_music",
+      "value": "音樂"
+    },
+    {
+      "name": "profile_desk",
+      "value": "書桌"
+    },
+    {
+      "name": "profile_chair",
+      "value": "椅子"
+    },
+    {
+      "name": "profile_workspace_comment",
+      "value": "備註"
+    },
+    {
+      "name": "profile_gender",
+      "value": "性別"
+    },
+    {
+      "name": "profile_age",
+      "value": "年齡"
+    },
+    {
+      "name": "profile_expand",
+      "value": "展開"
+    },
+    {
+      "name": "profile_collapse",
+      "value": "收合"
+    },
+    {
+      "name": "reading_manga_user_series",
+      "value": "作者的漫畫系列"
+    },
+    {
+      "name": "community_related_users",
+      "value": "相似作者"
+    },
+    {
+      "name": "illust_and_manga_liked",
+      "value": "插畫·漫畫收藏"
+    },
+    {
+      "name": "novel_collection",
+      "value": "小說收藏"
+    },
+    {
+      "name": "report",
+      "value": "檢舉"
+    },
+    {
+      "name": "report_reason",
+      "value": "檢舉原因"
+    },
+    {
+      "name": "report_detail",
+      "value": "檢舉詳情"
+    },
+    {
+      "name": "report_detail_hint",
+      "value": "詳細理由"
+    },
+    {
+      "name": "report_success",
+      "value": "檢舉成功"
+    },
+    {
+      "name": "select_report_reason",
+      "value": "選擇檢舉原因"
+    },
+    {
+      "name": "send",
+      "value": "發送"
+    },
+    {
+      "name": "illustration_works",
+      "value": "插畫作品"
+    },
+    {
+      "name": "copy_to_clipboard",
+      "value": "複製到剪貼簿"
     }
   ]
 }

@@ -339,6 +339,198 @@
     {
       "name": "end_date",
       "value": "종료일"
+    },
+    {
+      "name": "follow",
+      "value": "팔로우"
+    },
+    {
+      "name": "followed",
+      "value": "팔로우 중"
+    },
+    {
+      "name": "private_follow",
+      "value": "비공개 팔로우"
+    },
+    {
+      "name": "block_user",
+      "value": "사용자 차단"
+    },
+    {
+      "name": "report_user",
+      "value": "사용자 신고"
+    },
+    {
+      "name": "user_blocked",
+      "value": "사용자 차단됨"
+    },
+    {
+      "name": "cancel_user_blocked",
+      "value": "사용자 차단 해제"
+    },
+    {
+      "name": "profile_details",
+      "value": "프로필 정보"
+    },
+    {
+      "name": "profile_more_info",
+      "value": "상세 정보"
+    },
+    {
+      "name": "profile_introduction",
+      "value": "자기소개"
+    },
+    {
+      "name": "profile_account",
+      "value": "계정"
+    },
+    {
+      "name": "profile_webpage",
+      "value": "웹사이트"
+    },
+    {
+      "name": "profile_birthday",
+      "value": "생일"
+    },
+    {
+      "name": "profile_region",
+      "value": "지역"
+    },
+    {
+      "name": "profile_job",
+      "value": "직업"
+    },
+    {
+      "name": "profile_twitter",
+      "value": "Twitter"
+    },
+    {
+      "name": "profile_twitter_url",
+      "value": "Twitter 링크"
+    },
+    {
+      "name": "profile_pawoo",
+      "value": "Pawoo"
+    },
+    {
+      "name": "profile_workspace",
+      "value": "작업 환경"
+    },
+    {
+      "name": "profile_pc",
+      "value": "컴퓨터"
+    },
+    {
+      "name": "profile_monitor",
+      "value": "모니터"
+    },
+    {
+      "name": "profile_tool",
+      "value": "도구"
+    },
+    {
+      "name": "profile_scanner",
+      "value": "스캐너"
+    },
+    {
+      "name": "profile_tablet",
+      "value": "그래픽 태블릿"
+    },
+    {
+      "name": "profile_mouse",
+      "value": "마우스"
+    },
+    {
+      "name": "profile_printer",
+      "value": "프린터"
+    },
+    {
+      "name": "profile_desktop",
+      "value": "데스크톱"
+    },
+    {
+      "name": "profile_music",
+      "value": "음악"
+    },
+    {
+      "name": "profile_desk",
+      "value": "책상"
+    },
+    {
+      "name": "profile_chair",
+      "value": "의자"
+    },
+    {
+      "name": "profile_workspace_comment",
+      "value": "메모"
+    },
+    {
+      "name": "profile_gender",
+      "value": "성별"
+    },
+    {
+      "name": "profile_age",
+      "value": "나이"
+    },
+    {
+      "name": "profile_expand",
+      "value": "더보기"
+    },
+    {
+      "name": "profile_collapse",
+      "value": "접기"
+    },
+    {
+      "name": "reading_manga_user_series",
+      "value": "이 작가의 만화 시리즈"
+    },
+    {
+      "name": "community_related_users",
+      "value": "비슷한 작가"
+    },
+    {
+      "name": "illust_and_manga_liked",
+      "value": "일러스트·만화 북마크"
+    },
+    {
+      "name": "novel_collection",
+      "value": "소설 컬렉션"
+    },
+    {
+      "name": "report",
+      "value": "신고"
+    },
+    {
+      "name": "report_reason",
+      "value": "신고 사유"
+    },
+    {
+      "name": "report_detail",
+      "value": "신고 상세 내용"
+    },
+    {
+      "name": "report_detail_hint",
+      "value": "상세 사유"
+    },
+    {
+      "name": "report_success",
+      "value": "신고 성공"
+    },
+    {
+      "name": "select_report_reason",
+      "value": "신고 사유 선택"
+    },
+    {
+      "name": "send",
+      "value": "보내기"
+    },
+    {
+      "name": "illustration_works",
+      "value": "일러스트 작품"
+    },
+    {
+      "name": "copy_to_clipboard",
+      "value": "클립보드에 복사"
     }
   ]
 }

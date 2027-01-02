@@ -10,6 +10,8 @@ Json Plan(const std::string &operation, const Json &args);
 Json DecodeFeed(const Json &response);
 Json DecodeSession(const Json &response);
 Json DecodeProfile(const Json &response);
+Json DecodeWebProfile(const Json &response);
+Json DecodeReportTopics(const Json &response);
 Json DecodeTrending(const Json &response);
 Json DecodeSuggestions(const Json &response);
 Json DecodeSearch(const Json &response);

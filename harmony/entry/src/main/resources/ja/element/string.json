@@ -339,6 +339,198 @@
     {
       "name": "end_date",
       "value": "終了日"
+    },
+    {
+      "name": "follow",
+      "value": "フォロー"
+    },
+    {
+      "name": "followed",
+      "value": "フォロー中"
+    },
+    {
+      "name": "private_follow",
+      "value": "こっそりフォロー"
+    },
+    {
+      "name": "block_user",
+      "value": "ユーザーをブロック"
+    },
+    {
+      "name": "report_user",
+      "value": "ユーザーを報告"
+    },
+    {
+      "name": "user_blocked",
+      "value": "ユーザーはブロックされています"
+    },
+    {
+      "name": "cancel_user_blocked",
+      "value": "ユーザーのブロックを解除"
+    },
+    {
+      "name": "profile_details",
+      "value": "プロフィール"
+    },
+    {
+      "name": "profile_more_info",
+      "value": "詳細情報"
+    },
+    {
+      "name": "profile_introduction",
+      "value": "自己紹介"
+    },
+    {
+      "name": "profile_account",
+      "value": "アカウント"
+    },
+    {
+      "name": "profile_webpage",
+      "value": "ウェブサイト"
+    },
+    {
+      "name": "profile_birthday",
+      "value": "誕生日"
+    },
+    {
+      "name": "profile_region",
+      "value": "地域"
+    },
+    {
+      "name": "profile_job",
+      "value": "職業"
+    },
+    {
+      "name": "profile_twitter",
+      "value": "Twitter"
+    },
+    {
+      "name": "profile_twitter_url",
+      "value": "Twitterリンク"
+    },
+    {
+      "name": "profile_pawoo",
+      "value": "Pawoo"
+    },
+    {
+      "name": "profile_workspace",
+      "value": "作業環境"
+    },
+    {
+      "name": "profile_pc",
+      "value": "パソコン"
+    },
+    {
+      "name": "profile_monitor",
+      "value": "モニター"
+    },
+    {
+      "name": "profile_tool",
+      "value": "ツール"
+    },
+    {
+      "name": "profile_scanner",
+      "value": "スキャナー"
+    },
+    {
+      "name": "profile_tablet",
+      "value": "ペンタブレット"
+    },
+    {
+      "name": "profile_mouse",
+      "value": "マウス"
+    },
+    {
+      "name": "profile_printer",
+      "value": "プリンター"
+    },
+    {
+      "name": "profile_desktop",
+      "value": "デスクトップ"
+    },
+    {
+      "name": "profile_music",
+      "value": "音楽"
+    },
+    {
+      "name": "profile_desk",
+      "value": "机"
+    },
+    {
+      "name": "profile_chair",
+      "value": "椅子"
+    },
+    {
+      "name": "profile_workspace_comment",
+      "value": "備考"
+    },
+    {
+      "name": "profile_gender",
+      "value": "性別"
+    },
+    {
+      "name": "profile_age",
+      "value": "年齢"
+    },
+    {
+      "name": "profile_expand",
+      "value": "もっと見る"
+    },
+    {
+      "name": "profile_collapse",
+      "value": "閉じる"
+    },
+    {
+      "name": "reading_manga_user_series",
+      "value": "この作者のマンガシリーズ"
+    },
+    {
+      "name": "community_related_users",
+      "value": "関連する作者"
+    },
+    {
+      "name": "illust_and_manga_liked",
+      "value": "イラスト・マンガのブックマーク"
+    },
+    {
+      "name": "novel_collection",
+      "value": "小説コレクション"
+    },
+    {
+      "name": "report",
+      "value": "報告"
+    },
+    {
+      "name": "report_reason",
+      "value": "報告理由"
+    },
+    {
+      "name": "report_detail",
+      "value": "報告内容の詳細"
+    },
+    {
+      "name": "report_detail_hint",
+      "value": "詳細な理由"
+    },
+    {
+      "name": "report_success",
+      "value": "報告が完了しました"
+    },
+    {
+      "name": "select_report_reason",
+      "value": "報告理由を選択"
+    },
+    {
+      "name": "send",
+      "value": "送信"
+    },
+    {
+      "name": "illustration_works",
+      "value": "イラスト作品"
+    },
+    {
+      "name": "copy_to_clipboard",
+      "value": "クリップボードにコピー"
     }
   ]
 }

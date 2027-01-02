@@ -339,6 +339,198 @@
     {
       "name": "end_date",
       "value": "Enddatum"
+    },
+    {
+      "name": "follow",
+      "value": "Folgen"
+    },
+    {
+      "name": "followed",
+      "value": "Gefolgt"
+    },
+    {
+      "name": "private_follow",
+      "value": "Privat folgen"
+    },
+    {
+      "name": "block_user",
+      "value": "Benutzer blockieren"
+    },
+    {
+      "name": "report_user",
+      "value": "Benutzer melden"
+    },
+    {
+      "name": "user_blocked",
+      "value": "Benutzer blockiert"
+    },
+    {
+      "name": "cancel_user_blocked",
+      "value": "Benutzer freigeben"
+    },
+    {
+      "name": "profile_details",
+      "value": "Profildetails"
+    },
+    {
+      "name": "profile_more_info",
+      "value": "Details"
+    },
+    {
+      "name": "profile_introduction",
+      "value": "Über mich"
+    },
+    {
+      "name": "profile_account",
+      "value": "Konto"
+    },
+    {
+      "name": "profile_webpage",
+      "value": "Webseite"
+    },
+    {
+      "name": "profile_birthday",
+      "value": "Geburtstag"
+    },
+    {
+      "name": "profile_region",
+      "value": "Region"
+    },
+    {
+      "name": "profile_job",
+      "value": "Beruf"
+    },
+    {
+      "name": "profile_twitter",
+      "value": "Twitter"
+    },
+    {
+      "name": "profile_twitter_url",
+      "value": "Twitter-Link"
+    },
+    {
+      "name": "profile_pawoo",
+      "value": "Pawoo"
+    },
+    {
+      "name": "profile_workspace",
+      "value": "Arbeitsplatz"
+    },
+    {
+      "name": "profile_pc",
+      "value": "Computer"
+    },
+    {
+      "name": "profile_monitor",
+      "value": "Monitor"
+    },
+    {
+      "name": "profile_tool",
+      "value": "Werkzeuge"
+    },
+    {
+      "name": "profile_scanner",
+      "value": "Scanner"
+    },
+    {
+      "name": "profile_tablet",
+      "value": "Grafiktablett"
+    },
+    {
+      "name": "profile_mouse",
+      "value": "Maus"
+    },
+    {
+      "name": "profile_printer",
+      "value": "Drucker"
+    },
+    {
+      "name": "profile_desktop",
+      "value": "Desktop"
+    },
+    {
+      "name": "profile_music",
+      "value": "Musik"
+    },
+    {
+      "name": "profile_desk",
+      "value": "Schreibtisch"
+    },
+    {
+      "name": "profile_chair",
+      "value": "Stuhl"
+    },
+    {
+      "name": "profile_workspace_comment",
+      "value": "Notizen"
+    },
+    {
+      "name": "profile_gender",
+      "value": "Geschlecht"
+    },
+    {
+      "name": "profile_age",
+      "value": "Alter"
+    },
+    {
+      "name": "profile_expand",
+      "value": "Mehr anzeigen"
+    },
+    {
+      "name": "profile_collapse",
+      "value": "Weniger anzeigen"
+    },
+    {
+      "name": "reading_manga_user_series",
+      "value": "Manga-Serien dieses Autors"
+    },
+    {
+      "name": "community_related_users",
+      "value": "Ähnliche Künstler"
+    },
+    {
+      "name": "illust_and_manga_liked",
+      "value": "Illustrationen & Manga-Lesezeichen"
+    },
+    {
+      "name": "novel_collection",
+      "value": "Romansammlung"
+    },
+    {
+      "name": "report",
+      "value": "Melden"
+    },
+    {
+      "name": "report_reason",
+      "value": "Grund für die Meldung"
+    },
+    {
+      "name": "report_detail",
+      "value": "Details zur Meldung"
+    },
+    {
+      "name": "report_detail_hint",
+      "value": "Detaillierter Grund"
+    },
+    {
+      "name": "report_success",
+      "value": "Meldung erfolgreich gesendet"
+    },
+    {
+      "name": "select_report_reason",
+      "value": "Grund für die Meldung auswählen"
+    },
+    {
+      "name": "send",
+      "value": "Senden"
+    },
+    {
+      "name": "illustration_works",
+      "value": "Illustrationswerke"
+    },
+    {
+      "name": "copy_to_clipboard",
+      "value": "In Zwischenablage kopieren"
     }
   ]
 }

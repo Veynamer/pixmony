@@ -339,6 +339,198 @@
     {
       "name": "end_date",
       "value": "تاريخ الانتهاء"
+    },
+    {
+      "name": "follow",
+      "value": "متابعة"
+    },
+    {
+      "name": "followed",
+      "value": "متابَع"
+    },
+    {
+      "name": "private_follow",
+      "value": "متابعة خاصة"
+    },
+    {
+      "name": "block_user",
+      "value": "حظر المستخدم"
+    },
+    {
+      "name": "report_user",
+      "value": "الإبلاغ عن مستخدم"
+    },
+    {
+      "name": "user_blocked",
+      "value": "تم حظر المستخدم"
+    },
+    {
+      "name": "cancel_user_blocked",
+      "value": "إلغاء حظر المستخدم"
+    },
+    {
+      "name": "profile_details",
+      "value": "تفاصيل الملف الشخصي"
+    },
+    {
+      "name": "profile_more_info",
+      "value": "التفاصيل"
+    },
+    {
+      "name": "profile_introduction",
+      "value": "نبذة"
+    },
+    {
+      "name": "profile_account",
+      "value": "الحساب"
+    },
+    {
+      "name": "profile_webpage",
+      "value": "الموقع الإلكتروني"
+    },
+    {
+      "name": "profile_birthday",
+      "value": "تاريخ الميلاد"
+    },
+    {
+      "name": "profile_region",
+      "value": "المنطقة"
+    },
+    {
+      "name": "profile_job",
+      "value": "المهنة"
+    },
+    {
+      "name": "profile_twitter",
+      "value": "Twitter"
+    },
+    {
+      "name": "profile_twitter_url",
+      "value": "رابط Twitter"
+    },
+    {
+      "name": "profile_pawoo",
+      "value": "Pawoo"
+    },
+    {
+      "name": "profile_workspace",
+      "value": "مساحة العمل"
+    },
+    {
+      "name": "profile_pc",
+      "value": "الكمبيوتر"
+    },
+    {
+      "name": "profile_monitor",
+      "value": "الشاشة"
+    },
+    {
+      "name": "profile_tool",
+      "value": "الأدوات"
+    },
+    {
+      "name": "profile_scanner",
+      "value": "الماسح الضوئي"
+    },
+    {
+      "name": "profile_tablet",
+      "value": "لوح الرسم"
+    },
+    {
+      "name": "profile_mouse",
+      "value": "الفأرة"
+    },
+    {
+      "name": "profile_printer",
+      "value": "الطابعة"
+    },
+    {
+      "name": "profile_desktop",
+      "value": "سطح المكتب"
+    },
+    {
+      "name": "profile_music",
+      "value": "الموسيقى"
+    },
+    {
+      "name": "profile_desk",
+      "value": "المكتب"
+    },
+    {
+      "name": "profile_chair",
+      "value": "الكرسي"
+    },
+    {
+      "name": "profile_workspace_comment",
+      "value": "ملاحظات"
+    },
+    {
+      "name": "profile_gender",
+      "value": "الجنس"
+    },
+    {
+      "name": "profile_age",
+      "value": "العمر"
+    },
+    {
+      "name": "profile_expand",
+      "value": "عرض المزيد"
+    },
+    {
+      "name": "profile_collapse",
+      "value": "عرض أقل"
+    },
+    {
+      "name": "reading_manga_user_series",
+      "value": "سلاسل المانغا لهذا المؤلف"
+    },
+    {
+      "name": "community_related_users",
+      "value": "فنانون مشابهون"
+    },
+    {
+      "name": "illust_and_manga_liked",
+      "value": "إشارات مرجعية للرسوم التوضيحية والمانجا"
+    },
+    {
+      "name": "novel_collection",
+      "value": "مجموعة الروايات"
+    },
+    {
+      "name": "report",
+      "value": "إبلاغ"
+    },
+    {
+      "name": "report_reason",
+      "value": "سبب الإبلاغ"
+    },
+    {
+      "name": "report_detail",
+      "value": "تفاصيل البلاغ"
+    },
+    {
+      "name": "report_detail_hint",
+      "value": "السبب بالتفصيل"
+    },
+    {
+      "name": "report_success",
+      "value": "تم الإبلاغ بنجاح"
+    },
+    {
+      "name": "select_report_reason",
+      "value": "اختر سبب الإبلاغ"
+    },
+    {
+      "name": "send",
+      "value": "إرسال"
+    },
+    {
+      "name": "illustration_works",
+      "value": "أعمال توضيحية"
+    },
+    {
+      "name": "copy_to_clipboard",
+      "value": "نسخ إلى الحافظة"
     }
   ]
 }

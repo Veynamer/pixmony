@@ -156,7 +156,35 @@ Json Plan(const std::string &op, const Json &a) {
     else if (op == "detail") path = "v1/illust/detail?illust_id=" + Id(a.at("id"));
     else if (op == "related") path = "v2/illust/related?filter=for_android&illust_id=" + Id(a.at("id"));
     else if (op == "profile") path = "v2/user/detail?filter=for_android&user_id=" + Id(a.at("userId"));
-    else if (op == "user") path = "v1/user/illusts?filter=for_android&type=illust&user_id=" + Id(a.at("userId"));
+    else if (op == "user") path = "v1/user/illusts?filter=for_android&type=" +
+        Choice(a, "kind", "illust", {"illust", "manga"}) + "&user_id=" + Id(a.at("userId"));
+    else if (op == "userNovels") path = "v1/user/novels?filter=for_android&user_id=" + Id(a.at("userId"));
+    else if (op == "novelBookmarks") path = "v1/user/bookmarks/novel?restrict=public&user_id=" + Id(a.at("userId"));
+    else if (op == "userFollowing") path = "v1/user/following?filter=for_android&restrict=public&user_id=" + Id(a.at("userId"));
+    else if (op == "relatedUsers") path = "v1/user/related?filter=for_android&seed_user_id=" + Id(a.at("userId"));
+    else if (op == "userSeries") path = "v1/user/illust-series?user_id=" + Id(a.at("userId"));
+    else if (op == "mangaSeries") path = "v1/illust/series?filter=for_android&illust_series_id=" + Id(a.at("id"));
+    else if (op == "novelSeries") path = "v2/novel/series?filter=for_android&series_id=" + Id(a.at("id"));
+    else if (op == "webProfile") {
+        const auto language = Choice(a, "language", "en", {"en", "ja", "ko", "zh", "zh_tw"});
+        return {{"url", "https://www.pixiv.net/ajax/user/" + Id(a.at("userId")) + "?full=1&lang=" + language},
+            {"method", "GET"}, {"body", ""}, {"authenticated", false}};
+    } else if (op == "follow" || op == "unfollow") {
+        path = op == "follow" ? "v1/user/follow/add" : "v1/user/follow/delete";
+        method = "POST"; body = "user_id=" + Id(a.at("userId"));
+        if (op == "follow") body += "&restrict=" + Choice(a, "restrict", "public", {"public", "private"});
+    } else if (op == "novelBookmarkAdd" || op == "novelBookmarkDelete") {
+        path = op == "novelBookmarkAdd" ? "v2/novel/bookmark/add" : "v1/novel/bookmark/delete";
+        method = "POST"; body = "novel_id=" + Id(a.at("id"));
+        if (op == "novelBookmarkAdd") body += "&restrict=public";
+    } else if (op == "reportTopics") path = "v1/user/report/topic-list";
+    else if (op == "reportUser") {
+        const auto topic = a.at("topicId").get<int>();
+        const auto description = a.at("description").get<std::string>();
+        if (topic < 0 || description.empty() || description.size() > 16000) throw std::invalid_argument("Invalid report");
+        path = "v2/user/report"; method = "POST";
+        body = "user_id=" + Id(a.at("userId")) + "&topic_id=" + std::to_string(topic) + "&description=" + Encode(description);
+    }
     else if (op == "bookmarkAdd" || op == "bookmarkDelete") {
         path = op == "bookmarkAdd" ? "v2/illust/bookmark/add" : "v1/illust/bookmark/delete";
         method = "POST"; body = "illust_id=" + Id(a.at("id"));
@@ -258,6 +286,14 @@ Json DecodeSearch(const Json &r) {
     if (r.contains("illusts") || r.contains("illust")) {
         const auto feed = DecodeFeed(r);
         for (const auto &artwork : feed.at("items")) items.push_back({{"id", artwork.at("id")}, {"artwork", artwork}});
+    } else if (r.contains("illust_series_details")) {
+        for (const auto &series : r.at("illust_series_details")) {
+            const auto cover = series.value("cover_image_urls", Json::object());
+            items.push_back({{"id", Id(series.at("id"))}, {"series", {
+                {"id", Id(series.at("id"))}, {"title", series.value("title", "")}, {"caption", series.value("caption", "")},
+                {"preview", Image(cover.value("medium", cover.value("large", Json(""))))},
+                {"count", series.value("series_work_count", 0)}, {"kind", "manga"}}}});
+        }
     } else if (r.contains("user_previews")) {
         for (const auto &preview : r.at("user_previews")) {
             const auto profile = DecodeProfile(preview);
@@ -276,9 +312,13 @@ Json DecodeSearch(const Json &r) {
                 {"id", Id(novel.at("id"))}, {"title", novel.value("title", "")},
                 {"author", user.value("name", "")}, {"userId", Id(user.at("id"))},
                 {"preview", Image(novel.value("image_urls", Json::object()).value("medium", Json("")))},
-                {"caption", novel.value("caption", "")}, {"tags", tags}}}});
+                {"caption", novel.value("caption", "")}, {"tags", tags}, {"bookmarked", novel.value("is_bookmarked", false)},
+                {"series", novel.contains("series") && novel.at("series").is_object() ? Json({
+                    {"id", Id(novel.at("series").at("id"))}, {"title", novel.at("series").value("title", "")},
+                    {"kind", "novel"}, {"preview", ""}, {"caption", ""}, {"count", 0}}) : Json(nullptr)}}}});
         }
     }
+    for (auto &item : items) if (item.contains("novel") && item["novel"]["series"].is_null()) item["novel"].erase("series");
     return {{"items", items}, {"next", Next(r.value("next_url", Json(nullptr)))}};
 }
 Json DecodeNovelText(const Json &r) {
@@ -305,15 +345,80 @@ Json DecodeNovelText(const Json &r) {
     }
     throw std::runtime_error("Novel data unavailable");
 }
+namespace {
+std::string TextValue(const Json &object, const std::string &key) {
+    if (!object.is_object() || !object.contains(key) || !object.at(key).is_string()) return "";
+    return object.at(key).get<std::string>();
+}
+void Field(Json &fields, const std::string &key, const std::string &value, const std::string &action = "") {
+    if (value.empty()) return;
+    for (const auto &field : fields) if (field.at("key") == key || (action == "link" && field.at("value") == value)) return;
+    fields.push_back({{"key", key}, {"value", value}, {"action", action}});
+}
+const std::initializer_list<const char *> workspaceKeys = {"pc", "monitor", "tool", "scanner", "tablet", "mouse", "printer", "desktop", "music", "desk", "chair", "comment"};
+}
 Json DecodeProfile(const Json &r) {
     if (r.contains("error")) throw std::runtime_error("Pixiv API error");
     const auto &user = r.at("user");
-    auto profile = r.value("profile", Json::object());
-    return {{"id", Id(user.at("id"))}, {"name", user.value("name", "")},
+    const auto profile = r.value("profile", Json::object());
+    const auto workspace = r.value("workspace", Json::object());
+    Json fields = Json::array(), workspaceFields = Json::array();
+    Field(fields, "account", TextValue(user, "account"), "copy");
+    for (const auto *key : {"webpage", "twitter_url", "pawoo_url"}) Field(fields, key, TextValue(profile, key), "link");
+    Field(fields, "twitter_account", TextValue(profile, "twitter_account"), "copy");
+    auto birthday = TextValue(profile, "birth");
+    if (birthday.empty()) birthday = TextValue(profile, "birth_day");
+    Field(fields, "birthday", birthday);
+    for (const auto *key : {"region", "job"}) Field(fields, key, TextValue(profile, key));
+    for (const auto *key : workspaceKeys) Field(workspaceFields, key, TextValue(workspace, key));
+    return {{"id", Id(user.at("id"))}, {"name", TextValue(user, "name")}, {"account", TextValue(user, "account")},
         {"avatar", Image(user.value("profile_image_urls", Json::object()).value("medium", Json("")))},
-        {"comment", user.value("comment", "")},
+        {"comment", TextValue(user, "comment")}, {"background", Image(TextValue(profile, "background_image_url"))},
+        {"followed", user.value("is_followed", false)}, {"illustrations", profile.value("total_illusts", 0)},
+        {"mangaCount", profile.value("total_manga", 0)}, {"novelCount", profile.value("total_novels", 0)},
         {"works", profile.value("total_illusts", 0) + profile.value("total_manga", 0)},
-        {"following", profile.value("total_follow_users", 0)}, {"premium", profile.value("is_premium", false)}};
+        {"following", profile.value("total_follow_users", 0)}, {"premium", profile.value("is_premium", false)},
+        {"fields", fields}, {"workspace", workspaceFields}, {"workspaceImage", Image(TextValue(workspace, "workspace_image_url"))}};
+}
+Json DecodeWebProfile(const Json &input) {
+    auto profile = input.at("profile");
+    const auto &response = input.at("response");
+    if (response.value("error", false)) throw std::runtime_error("Web profile unavailable");
+    const auto &web = response.at("body");
+    if (!web.is_object() || Id(web.at("userId")) != profile.at("id")) throw std::runtime_error("Mismatched profile");
+    if (TextValue(profile, "comment").empty()) {
+        auto comment = TextValue(web, "comment");
+        if (comment.empty()) comment = TextValue(web, "commentHtml");
+        profile["comment"] = comment;
+    }
+    auto &fields = profile["fields"];
+    Field(fields, "webpage", TextValue(web, "webpage"), "link");
+    const auto social = web.value("social", Json::object());
+    if (social.is_object()) for (auto it = social.begin(); it != social.end(); ++it) {
+        const auto key = it.key() == "twitter" ? "twitter_url" : it.key() == "pawoo" ? "pawoo_url" : it.key();
+        Field(fields, key, TextValue(it.value(), "url"), "link");
+    }
+    for (const auto *key : {"gender", "age", "birthDay", "region", "job"}) {
+        const auto value = web.value(key, Json::object());
+        Field(fields, std::string(key) == "birthDay" ? "birthday" : key, TextValue(value, "name"));
+    }
+    const auto workspace = web.value("workspace", Json::object());
+    for (const auto *key : workspaceKeys) {
+        std::string suffix(key); suffix[0] = static_cast<char>(std::toupper(static_cast<unsigned char>(suffix[0])));
+        Field(profile["workspace"], key, TextValue(workspace, "userWorkspace" + suffix));
+    }
+    if (TextValue(profile, "workspaceImage").empty()) {
+        auto url = TextValue(workspace, "wsBigUrl");
+        if (url.empty()) url = TextValue(workspace, "wsUrl");
+        profile["workspaceImage"] = Image(url);
+    }
+    return profile;
+}
+Json DecodeReportTopics(const Json &r) {
+    if (r.contains("error")) throw std::runtime_error("Pixiv API error");
+    Json topics = Json::array();
+    for (const auto &topic : r.at("topic_list")) topics.push_back({{"id", topic.at("topic_id")}, {"title", topic.at("topic_title")}});
+    return topics;
 }
 Json DecodeSession(const Json &r) {
     const auto &v = r.contains("response") ? r.at("response") : r;

@@ -339,6 +339,198 @@
     {
       "name": "end_date",
       "value": "Bitiş tarihi"
+    },
+    {
+      "name": "follow",
+      "value": "Takip Et"
+    },
+    {
+      "name": "followed",
+      "value": "Takip Edilenler"
+    },
+    {
+      "name": "private_follow",
+      "value": "Gizlice Takip Et"
+    },
+    {
+      "name": "block_user",
+      "value": "Kullanıcıyı Engelle"
+    },
+    {
+      "name": "report_user",
+      "value": "Kullanıcıyı Raporla"
+    },
+    {
+      "name": "user_blocked",
+      "value": "Kullanıcı Engellendi"
+    },
+    {
+      "name": "cancel_user_blocked",
+      "value": "Kullanıcının Engelini Kaldır"
+    },
+    {
+      "name": "profile_details",
+      "value": "Profil ayrıntıları"
+    },
+    {
+      "name": "profile_more_info",
+      "value": "Ayrıntılar"
+    },
+    {
+      "name": "profile_introduction",
+      "value": "Hakkında"
+    },
+    {
+      "name": "profile_account",
+      "value": "Hesap"
+    },
+    {
+      "name": "profile_webpage",
+      "value": "Web sitesi"
+    },
+    {
+      "name": "profile_birthday",
+      "value": "Doğum günü"
+    },
+    {
+      "name": "profile_region",
+      "value": "Bölge"
+    },
+    {
+      "name": "profile_job",
+      "value": "Meslek"
+    },
+    {
+      "name": "profile_twitter",
+      "value": "Twitter"
+    },
+    {
+      "name": "profile_twitter_url",
+      "value": "Twitter bağlantısı"
+    },
+    {
+      "name": "profile_pawoo",
+      "value": "Pawoo"
+    },
+    {
+      "name": "profile_workspace",
+      "value": "Çalışma alanı"
+    },
+    {
+      "name": "profile_pc",
+      "value": "Bilgisayar"
+    },
+    {
+      "name": "profile_monitor",
+      "value": "Monitör"
+    },
+    {
+      "name": "profile_tool",
+      "value": "Araçlar"
+    },
+    {
+      "name": "profile_scanner",
+      "value": "Tarayıcı"
+    },
+    {
+      "name": "profile_tablet",
+      "value": "Çizim tableti"
+    },
+    {
+      "name": "profile_mouse",
+      "value": "Fare"
+    },
+    {
+      "name": "profile_printer",
+      "value": "Yazıcı"
+    },
+    {
+      "name": "profile_desktop",
+      "value": "Masaüstü"
+    },
+    {
+      "name": "profile_music",
+      "value": "Müzik"
+    },
+    {
+      "name": "profile_desk",
+      "value": "Masa"
+    },
+    {
+      "name": "profile_chair",
+      "value": "Sandalye"
+    },
+    {
+      "name": "profile_workspace_comment",
+      "value": "Notlar"
+    },
+    {
+      "name": "profile_gender",
+      "value": "Cinsiyet"
+    },
+    {
+      "name": "profile_age",
+      "value": "Yaş"
+    },
+    {
+      "name": "profile_expand",
+      "value": "Daha fazla göster"
+    },
+    {
+      "name": "profile_collapse",
+      "value": "Daha az göster"
+    },
+    {
+      "name": "reading_manga_user_series",
+      "value": "Bu yazarın manga serileri"
+    },
+    {
+      "name": "community_related_users",
+      "value": "Benzer sanatçılar"
+    },
+    {
+      "name": "illust_and_manga_liked",
+      "value": "İllüstrasyon ve manga yer işaretleri"
+    },
+    {
+      "name": "novel_collection",
+      "value": "Roman Koleksiyonu"
+    },
+    {
+      "name": "report",
+      "value": "Rapor"
+    },
+    {
+      "name": "report_reason",
+      "value": "Rapor nedeni"
+    },
+    {
+      "name": "report_detail",
+      "value": "Rapor detayları"
+    },
+    {
+      "name": "report_detail_hint",
+      "value": "Detaylı rapor"
+    },
+    {
+      "name": "report_success",
+      "value": "Başarıyla raporlandı"
+    },
+    {
+      "name": "select_report_reason",
+      "value": "Rapor nedenini seçin"
+    },
+    {
+      "name": "send",
+      "value": "Gönder"
+    },
+    {
+      "name": "illustration_works",
+      "value": "İllüstrasyon Eserleri"
+    },
+    {
+      "name": "copy_to_clipboard",
+      "value": "Panoya kopyala"
     }
   ]
 }

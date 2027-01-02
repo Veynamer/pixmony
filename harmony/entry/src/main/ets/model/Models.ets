@@ -26,7 +26,20 @@ export interface UserProfile {
   works: number;
   following: number;
   premium: boolean;
+  account?: string;
+  background?: string;
+  followed?: boolean;
+  illustrations?: number;
+  mangaCount?: number;
+  novelCount?: number;
+  fields?: ProfileField[];
+  workspace?: ProfileField[];
+  workspaceImage?: string;
 }
+export interface ProfileField { key: string; value: string; action: string; }
+export interface WorkSeries { id: string; title: string; caption: string; preview: string; count: number; kind: string; }
+export interface CollectionRoute { operation: string; args: RequestArgs; title: ResourceStr; }
+export interface ReportTopic { id: number; title: string; }
 export interface Identified { id: string; }
 export interface FeedPage<T extends Identified = Artwork> { items: T[]; next: string; singlePage?: boolean; }
 export interface TrendingTag { name: string; translation: string; preview: string; }
@@ -44,10 +57,11 @@ export interface SearchFilter {
   bookmarkMin?: number; bookmarkMax?: number;
 }
 export interface SearchSuggestion { name: string; translation: string; }
-export interface Novel { id: string; title: string; author: string; userId: string; preview: string; caption: string; tags: string[]; }
-export interface SearchHit extends Identified { artwork?: Artwork; user?: UserProfile; novel?: Novel; }
+export interface Novel { id: string; title: string; author: string; userId: string; preview: string; caption: string; tags: string[]; bookmarked?: boolean; series?: WorkSeries; }
+export interface SearchHit extends Identified { artwork?: Artwork; user?: UserProfile; novel?: Novel; series?: WorkSeries; }
 export interface RequestArgs {
   userId?: string; id?: string; word?: string; next?: string; refreshToken?: string; code?: string; verifier?: string;
   kind?: string; target?: string; sort?: string; hideAi?: boolean; startDate?: string; endDate?: string; bookmarkTag?: string; premium?: boolean;
   bookmarkMin?: number; bookmarkMax?: number;
+  restrict?: string; language?: string; topicId?: number; description?: string;
 }

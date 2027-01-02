@@ -339,6 +339,198 @@
     {
       "name": "end_date",
       "value": "结束日期"
+    },
+    {
+      "name": "follow",
+      "value": "关注"
+    },
+    {
+      "name": "followed",
+      "value": "已关注"
+    },
+    {
+      "name": "private_follow",
+      "value": "悄悄关注"
+    },
+    {
+      "name": "block_user",
+      "value": "屏蔽用户"
+    },
+    {
+      "name": "report_user",
+      "value": "举报用户"
+    },
+    {
+      "name": "user_blocked",
+      "value": "用户已被屏蔽"
+    },
+    {
+      "name": "cancel_user_blocked",
+      "value": "取消屏蔽用户"
+    },
+    {
+      "name": "profile_details",
+      "value": "个人资料"
+    },
+    {
+      "name": "profile_more_info",
+      "value": "详细资料"
+    },
+    {
+      "name": "profile_introduction",
+      "value": "简介"
+    },
+    {
+      "name": "profile_account",
+      "value": "账号"
+    },
+    {
+      "name": "profile_webpage",
+      "value": "网站"
+    },
+    {
+      "name": "profile_birthday",
+      "value": "生日"
+    },
+    {
+      "name": "profile_region",
+      "value": "地区"
+    },
+    {
+      "name": "profile_job",
+      "value": "职业"
+    },
+    {
+      "name": "profile_twitter",
+      "value": "Twitter"
+    },
+    {
+      "name": "profile_twitter_url",
+      "value": "Twitter 链接"
+    },
+    {
+      "name": "profile_pawoo",
+      "value": "Pawoo"
+    },
+    {
+      "name": "profile_workspace",
+      "value": "工作环境"
+    },
+    {
+      "name": "profile_pc",
+      "value": "电脑"
+    },
+    {
+      "name": "profile_monitor",
+      "value": "显示器"
+    },
+    {
+      "name": "profile_tool",
+      "value": "工具"
+    },
+    {
+      "name": "profile_scanner",
+      "value": "扫描仪"
+    },
+    {
+      "name": "profile_tablet",
+      "value": "数位板"
+    },
+    {
+      "name": "profile_mouse",
+      "value": "鼠标"
+    },
+    {
+      "name": "profile_printer",
+      "value": "打印机"
+    },
+    {
+      "name": "profile_desktop",
+      "value": "桌面"
+    },
+    {
+      "name": "profile_music",
+      "value": "音乐"
+    },
+    {
+      "name": "profile_desk",
+      "value": "书桌"
+    },
+    {
+      "name": "profile_chair",
+      "value": "椅子"
+    },
+    {
+      "name": "profile_workspace_comment",
+      "value": "备注"
+    },
+    {
+      "name": "profile_gender",
+      "value": "性别"
+    },
+    {
+      "name": "profile_age",
+      "value": "年龄"
+    },
+    {
+      "name": "profile_expand",
+      "value": "展开"
+    },
+    {
+      "name": "profile_collapse",
+      "value": "收起"
+    },
+    {
+      "name": "reading_manga_user_series",
+      "value": "作者的漫画系列"
+    },
+    {
+      "name": "community_related_users",
+      "value": "相似作者"
+    },
+    {
+      "name": "illust_and_manga_liked",
+      "value": "插画·漫画收藏"
+    },
+    {
+      "name": "novel_collection",
+      "value": "小说收藏"
+    },
+    {
+      "name": "report",
+      "value": "举报"
+    },
+    {
+      "name": "report_reason",
+      "value": "举报原因"
+    },
+    {
+      "name": "report_detail",
+      "value": "报告详情"
+    },
+    {
+      "name": "report_detail_hint",
+      "value": "详细理由"
+    },
+    {
+      "name": "report_success",
+      "value": "举报成功"
+    },
+    {
+      "name": "select_report_reason",
+      "value": "选择举报原因"
+    },
+    {
+      "name": "send",
+      "value": "发送"
+    },
+    {
+      "name": "illustration_works",
+      "value": "插画作品"
+    },
+    {
+      "name": "copy_to_clipboard",
+      "value": "复制到剪切板"
     }
   ]
 }

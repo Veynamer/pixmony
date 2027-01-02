@@ -339,6 +339,198 @@
     {
       "name": "end_date",
       "value": "End date"
+    },
+    {
+      "name": "follow",
+      "value": "Follow"
+    },
+    {
+      "name": "followed",
+      "value": "Followed"
+    },
+    {
+      "name": "private_follow",
+      "value": "Private Follow"
+    },
+    {
+      "name": "block_user",
+      "value": "Block User"
+    },
+    {
+      "name": "report_user",
+      "value": "Report User"
+    },
+    {
+      "name": "user_blocked",
+      "value": "User Blocked"
+    },
+    {
+      "name": "cancel_user_blocked",
+      "value": "Unblock User"
+    },
+    {
+      "name": "profile_details",
+      "value": "Profile details"
+    },
+    {
+      "name": "profile_more_info",
+      "value": "Details"
+    },
+    {
+      "name": "profile_introduction",
+      "value": "Bio"
+    },
+    {
+      "name": "profile_account",
+      "value": "Account"
+    },
+    {
+      "name": "profile_webpage",
+      "value": "Website"
+    },
+    {
+      "name": "profile_birthday",
+      "value": "Birthday"
+    },
+    {
+      "name": "profile_region",
+      "value": "Region"
+    },
+    {
+      "name": "profile_job",
+      "value": "Occupation"
+    },
+    {
+      "name": "profile_twitter",
+      "value": "Twitter"
+    },
+    {
+      "name": "profile_twitter_url",
+      "value": "Twitter link"
+    },
+    {
+      "name": "profile_pawoo",
+      "value": "Pawoo"
+    },
+    {
+      "name": "profile_workspace",
+      "value": "Workspace"
+    },
+    {
+      "name": "profile_pc",
+      "value": "Computer"
+    },
+    {
+      "name": "profile_monitor",
+      "value": "Monitor"
+    },
+    {
+      "name": "profile_tool",
+      "value": "Tools"
+    },
+    {
+      "name": "profile_scanner",
+      "value": "Scanner"
+    },
+    {
+      "name": "profile_tablet",
+      "value": "Drawing tablet"
+    },
+    {
+      "name": "profile_mouse",
+      "value": "Mouse"
+    },
+    {
+      "name": "profile_printer",
+      "value": "Printer"
+    },
+    {
+      "name": "profile_desktop",
+      "value": "Desktop"
+    },
+    {
+      "name": "profile_music",
+      "value": "Music"
+    },
+    {
+      "name": "profile_desk",
+      "value": "Desk"
+    },
+    {
+      "name": "profile_chair",
+      "value": "Chair"
+    },
+    {
+      "name": "profile_workspace_comment",
+      "value": "Notes"
+    },
+    {
+      "name": "profile_gender",
+      "value": "Gender"
+    },
+    {
+      "name": "profile_age",
+      "value": "Age"
+    },
+    {
+      "name": "profile_expand",
+      "value": "Show more"
+    },
+    {
+      "name": "profile_collapse",
+      "value": "Show less"
+    },
+    {
+      "name": "reading_manga_user_series",
+      "value": "Manga series by this author"
+    },
+    {
+      "name": "community_related_users",
+      "value": "Similar artists"
+    },
+    {
+      "name": "illust_and_manga_liked",
+      "value": "Illust & Manga Bookmarks"
+    },
+    {
+      "name": "novel_collection",
+      "value": "Novel Collection"
+    },
+    {
+      "name": "report",
+      "value": "Report"
+    },
+    {
+      "name": "report_reason",
+      "value": "Reason for report"
+    },
+    {
+      "name": "report_detail",
+      "value": "Report detail"
+    },
+    {
+      "name": "report_detail_hint",
+      "value": "Detailed reason"
+    },
+    {
+      "name": "report_success",
+      "value": "Reported successfully"
+    },
+    {
+      "name": "select_report_reason",
+      "value": "Select a reason for reporting"
+    },
+    {
+      "name": "send",
+      "value": "Send"
+    },
+    {
+      "name": "illustration_works",
+      "value": "Illustration Works"
+    },
+    {
+      "name": "copy_to_clipboard",
+      "value": "Copy to clipboard"
     }
   ]
 }

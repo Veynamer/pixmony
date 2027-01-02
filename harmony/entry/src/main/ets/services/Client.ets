@@ -3,8 +3,9 @@ import { http } from '@kit.NetworkKit';
 import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 import { util } from '@kit.ArkTS';
 import { common } from '@kit.AbilityKit';
-import { Artwork, FeedPage, UserProfile, Session, RequestArgs, RequestPlan, TrendingTag, SearchHit, SearchSuggestion } from '../model/Models';
+import { Artwork, FeedPage, UserProfile, Session, RequestArgs, RequestPlan, TrendingTag, SearchHit, SearchSuggestion, Novel, ReportTopic } from '../model/Models';
 import { Vault } from './Vault';
+import { UserStore } from './UserStore';
 
 export class Client {
   static readonly shared: Client = new Client();
@@ -15,9 +16,13 @@ export class Client {
   private authFlight?: Promise<void>;
   private premium?: boolean;
   private bookmarks: Map<string, boolean> = new Map();
+  private follows: Map<string, boolean> = new Map();
+  private followFlights: Map<string, Promise<void>> = new Map();
+  private users?: UserStore;
   private requests: Set<http.HttpRequest> = new Set();
 
   async init(_context: common.UIAbilityContext): Promise<void> {
+    this.users = new UserStore(_context);
     this.savedToken = await Vault.read();
   }
   signedIn(): boolean { return this.savedToken.length > 0; }
@@ -42,7 +47,8 @@ export class Client {
     return result;
   }
   private async send(plan: RequestPlan, token: string): Promise<string> {
-    const headers = await this.headers(token);
+    const headers: Record<string, string> = plan.url.startsWith('https://www.pixiv.net/ajax/user/') ?
+      { 'User-Agent': 'Mozilla/5.0 Pixmony', 'Referer': 'https://www.pixiv.net/' } : await this.headers(token);
     const req = http.createHttp();
     this.requests.add(req);
     try {
@@ -96,7 +102,7 @@ export class Client {
     this.requests.clear();
     if (this.authFlight) await this.authFlight.catch(() => {});
     await Vault.clear();
-    this.session = undefined; this.savedToken = ''; this.deadline = 0; this.premium = undefined; this.bookmarks.clear();
+    this.session = undefined; this.savedToken = ''; this.deadline = 0; this.premium = undefined; this.bookmarks.clear(); this.follows.clear(); this.followFlights.clear();
   }
   private async call(operation: string, args: RequestArgs): Promise<string> {
     const generation = this.generation;
@@ -105,7 +111,8 @@ export class Client {
       userId: args.userId ?? this.session?.userId, id: args.id, word: args.word, next: args.next,
       kind: args.kind, target: args.target, sort: args.sort, hideAi: args.hideAi,
       startDate: args.startDate, endDate: args.endDate, bookmarkTag: args.bookmarkTag, premium: args.premium,
-      bookmarkMin: args.bookmarkMin, bookmarkMax: args.bookmarkMax
+      bookmarkMin: args.bookmarkMin, bookmarkMax: args.bookmarkMax, restrict: args.restrict, language: args.language,
+      topicId: args.topicId, description: args.description
     };
     const plan = this.plan(operation, actual);
     let raw: string;
@@ -121,7 +128,9 @@ export class Client {
   }
   async feed(operation: string, args: RequestArgs): Promise<FeedPage> {
     const raw = await this.call(operation, args);
-    return JSON.parse(core.dispatch('decodeFeed', raw)) as FeedPage;
+    const page = JSON.parse(core.dispatch('decodeFeed', raw)) as FeedPage;
+    page.items = page.items.filter((item: Artwork) => !this.blocked(item.userId));
+    return page;
   }
   async searchFeed(operation: string, args: RequestArgs): Promise<FeedPage<SearchHit>> {
     const generation = this.generation;
@@ -135,6 +144,7 @@ export class Client {
     if (operation === 'search' && args.kind !== 'user' && args.sort === 'popular_desc' && !args.premium) {
       page.next = ''; page.singlePage = true;
     }
+    page.items = page.items.filter((hit: SearchHit) => !this.blocked(hit.user?.id ?? hit.artwork?.userId ?? hit.novel?.userId ?? ''));
     return page;
   }
   async searchPremium(): Promise<boolean> {
@@ -163,6 +173,40 @@ export class Client {
   async trending(): Promise<TrendingTag[]> {
     const raw = await this.call('trending', {});
     return JSON.parse(core.dispatch('decodeTrending', raw)) as TrendingTag[];
+  }
+  followed(profile: UserProfile): boolean { return this.follows.get(profile.id) ?? profile.followed ?? false; }
+  followingBusy(id: string): boolean { return this.followFlights.has(id); }
+  follow(profile: UserProfile, restrict: string = 'public'): Promise<void> {
+    const existing = this.followFlights.get(profile.id);
+    if (existing) return existing;
+    const followed = this.followed(profile);
+    const request = this.call(followed ? 'unfollow' : 'follow', { userId: profile.id, restrict: restrict }).then(() => {
+      this.follows.set(profile.id, !followed);
+    }).finally(() => { if (this.followFlights.get(profile.id) === request) this.followFlights.delete(profile.id); });
+    this.followFlights.set(profile.id, request);
+    return request;
+  }
+  blocked(id: string): boolean { return this.users?.blocked(this.userId()).includes(id) ?? false; }
+  async block(id: string, blocked: boolean): Promise<void> {
+    await this.ensureSession();
+    if (!this.users) throw new Error('NO_STORAGE');
+    await this.users.block(this.userId(), id, blocked);
+  }
+  novelBookmarked(novel: Novel): boolean { return this.bookmarks.get('novel:' + novel.id) ?? novel.bookmarked ?? false; }
+  async bookmarkNovel(novel: Novel): Promise<void> {
+    const bookmarked = this.novelBookmarked(novel);
+    await this.call(bookmarked ? 'novelBookmarkDelete' : 'novelBookmarkAdd', { id: novel.id });
+    this.bookmarks.set('novel:' + novel.id, !bookmarked);
+  }
+  async webProfile(profile: UserProfile, language: string): Promise<UserProfile> {
+    const raw = await this.send(this.plan('webProfile', { userId: profile.id, language: language }), '');
+    return JSON.parse(core.dispatch('decodeWebProfile', JSON.stringify({ profile: profile, response: JSON.parse(raw) }))) as UserProfile;
+  }
+  async reportTopics(): Promise<ReportTopic[]> {
+    return JSON.parse(core.dispatch('decodeReportTopics', await this.call('reportTopics', {}))) as ReportTopic[];
+  }
+  async reportUser(id: string, topicId: number, description: string): Promise<void> {
+    await this.call('reportUser', { userId: id, topicId: topicId, description: description });
   }
   async profile(userId?: string): Promise<UserProfile> {
     const raw = await this.call('profile', { userId: userId });

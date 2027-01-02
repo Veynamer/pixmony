@@ -339,6 +339,198 @@
     {
       "name": "end_date",
       "value": "Конечная дата"
+    },
+    {
+      "name": "follow",
+      "value": "Подписаться"
+    },
+    {
+      "name": "followed",
+      "value": "Подписан"
+    },
+    {
+      "name": "private_follow",
+      "value": "Скрытая подписка"
+    },
+    {
+      "name": "block_user",
+      "value": "Заблокировать пользователя"
+    },
+    {
+      "name": "report_user",
+      "value": "Пожаловаться на пользователя"
+    },
+    {
+      "name": "user_blocked",
+      "value": "Пользователь заблокирован"
+    },
+    {
+      "name": "cancel_user_blocked",
+      "value": "Разблокировать пользователя"
+    },
+    {
+      "name": "profile_details",
+      "value": "Данные профиля"
+    },
+    {
+      "name": "profile_more_info",
+      "value": "Подробности"
+    },
+    {
+      "name": "profile_introduction",
+      "value": "О себе"
+    },
+    {
+      "name": "profile_account",
+      "value": "Аккаунт"
+    },
+    {
+      "name": "profile_webpage",
+      "value": "Веб-сайт"
+    },
+    {
+      "name": "profile_birthday",
+      "value": "День рождения"
+    },
+    {
+      "name": "profile_region",
+      "value": "Регион"
+    },
+    {
+      "name": "profile_job",
+      "value": "Профессия"
+    },
+    {
+      "name": "profile_twitter",
+      "value": "Twitter"
+    },
+    {
+      "name": "profile_twitter_url",
+      "value": "Ссылка на Twitter"
+    },
+    {
+      "name": "profile_pawoo",
+      "value": "Pawoo"
+    },
+    {
+      "name": "profile_workspace",
+      "value": "Рабочее место"
+    },
+    {
+      "name": "profile_pc",
+      "value": "Компьютер"
+    },
+    {
+      "name": "profile_monitor",
+      "value": "Монитор"
+    },
+    {
+      "name": "profile_tool",
+      "value": "Инструменты"
+    },
+    {
+      "name": "profile_scanner",
+      "value": "Сканер"
+    },
+    {
+      "name": "profile_tablet",
+      "value": "Графический планшет"
+    },
+    {
+      "name": "profile_mouse",
+      "value": "Мышь"
+    },
+    {
+      "name": "profile_printer",
+      "value": "Принтер"
+    },
+    {
+      "name": "profile_desktop",
+      "value": "Рабочий стол"
+    },
+    {
+      "name": "profile_music",
+      "value": "Музыка"
+    },
+    {
+      "name": "profile_desk",
+      "value": "Стол"
+    },
+    {
+      "name": "profile_chair",
+      "value": "Кресло"
+    },
+    {
+      "name": "profile_workspace_comment",
+      "value": "Примечания"
+    },
+    {
+      "name": "profile_gender",
+      "value": "Пол"
+    },
+    {
+      "name": "profile_age",
+      "value": "Возраст"
+    },
+    {
+      "name": "profile_expand",
+      "value": "Развернуть"
+    },
+    {
+      "name": "profile_collapse",
+      "value": "Свернуть"
+    },
+    {
+      "name": "reading_manga_user_series",
+      "value": "Серии манги этого автора"
+    },
+    {
+      "name": "community_related_users",
+      "value": "Похожие авторы"
+    },
+    {
+      "name": "illust_and_manga_liked",
+      "value": "Закладки иллюстраций и манги"
+    },
+    {
+      "name": "novel_collection",
+      "value": "Коллекция новелл"
+    },
+    {
+      "name": "report",
+      "value": "Пожаловаться"
+    },
+    {
+      "name": "report_reason",
+      "value": "Причина жалобы"
+    },
+    {
+      "name": "report_detail",
+      "value": "Подробности жалобы"
+    },
+    {
+      "name": "report_detail_hint",
+      "value": "Подробная причина"
+    },
+    {
+      "name": "report_success",
+      "value": "Жалоба успешно отправлена"
+    },
+    {
+      "name": "select_report_reason",
+      "value": "Выберите причину жалобы"
+    },
+    {
+      "name": "send",
+      "value": "Отправить"
+    },
+    {
+      "name": "illustration_works",
+      "value": "Работы иллюстрации"
+    },
+    {
+      "name": "copy_to_clipboard",
+      "value": "Скопировать в буфер обмена"
     }
   ]
 }

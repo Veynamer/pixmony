@@ -1,7 +1,7 @@
 import { HdsTabs, HdsNavigation, HdsNavDestination, HdsNavigationTitleMode, HdsNavigationTitleBarOptions } from '@kit.UIDesignKit';
 import { SymbolGlyphModifier } from '@kit.ArkUI';
 import { WebLogin } from '../components/WebLogin';
-import { Artwork, Novel, SearchRoute } from '../model/Models';
+import { Artwork, Novel, SearchRoute, CollectionRoute, WorkSeries } from '../model/Models';
 import { Feed } from '../components/Feed';
 import { Account } from '../components/Account';
 import { Detail } from '../components/Detail';
@@ -13,6 +13,10 @@ import { SearchPage } from '../components/SearchPage';
 import { SearchInputPage } from '../components/SearchInputPage';
 import { SearchResultsPage } from '../components/SearchResultsPage';
 import { NovelPage } from '../components/NovelPage';
+import { UserCollectionPage } from '../components/UserCollectionPage';
+import { UserReportPage } from '../components/UserReportPage';
+import { profileLink } from '../components/ProfileText';
+import { common } from '@kit.AbilityKit';
 
 const TAB_TRANSITION_MS: number = 260;
 
@@ -35,12 +39,29 @@ struct Index {
   @State private contentTop: number = 0;
   private open(item: Artwork): void { this.paths.pushPath({ name: 'artwork', param: item }); }
   private search(word: string): void {
-    this.paths.pushPath({ name: 'searchResults', param: { word: word, kind: 'illust', byId: false } as SearchRoute });
+    this.paths.pushPath({ name: 'searchResults', param: { word: word, kind: 'illust', byId: false } as SearchRoute, CollectionRoute, WorkSeries });
   }
   private editSearch(route: SearchRoute): void {
     const names = this.paths.getAllPathName();
     if (names.length > 1 && names[names.length - 2] === 'searchInput') this.paths.pop();
     else this.paths.pushPath({ name: 'searchInput', param: route });
+  }
+  private user(id: string, name: string): void { this.paths.pushPath({ name: 'user', param: { id: id, name: name } as UserRoute }); }
+  private series(series: WorkSeries): void {
+    this.paths.pushPath({ name: 'userCollection', param: { operation: series.kind === 'novel' ? 'novelSeries' : 'mangaSeries',
+      args: { id: series.id }, title: series.title } as CollectionRoute });
+  }
+  private async link(value: string): Promise<void> {
+    const url = profileLink(value);
+    if (!url) return;
+    const local = /^https:\/\/(?:www\.)?pixiv\.net\/(?:[a-z]{2}\/)?(users|artworks|novels?)(?:\/|\/show\.php\?id=)(\d+)/.exec(url);
+    if (local && local[1] === 'users') { this.user(local[2], ''); return; }
+    if (local && local[1] !== 'users') {
+      this.paths.pushPath({ name: 'searchResults', param: { word: local[2], kind: local[1] === 'artworks' ? 'illust' : 'novel', byId: true } as SearchRoute }); return;
+    }
+    const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    try { await context.startAbility({ action: 'ohos.want.action.viewData', uri: url, entities: ['entity.system.browsable'] }); }
+    catch (_) { this.getUIContext().getPromptAction().showToast({ message: $r('app.string.request_failed') }); }
   }
   private switchSection(index: number): void {
     if (index === this.section) { return; }
@@ -84,7 +105,7 @@ struct Index {
           Text($r('app.string.enter_keywords')).layoutWeight(1).fontColor($r('sys.color.ohos_id_color_text_secondary'))
         }.width('100%').padding({ left: 16, right: 16 })
       }.width('100%').height(48).backgroundColor(Color.Transparent).backgroundBlurStyle(BlurStyle.COMPONENT_THICK)
-        .onClick(() => this.paths.pushPath({ name: 'searchInput', param: { word: '', kind: 'illust', byId: false } as SearchRoute }))
+        .onClick(() => this.paths.pushPath({ name: 'searchInput', param: { word: '', kind: 'illust', byId: false } as SearchRoute, CollectionRoute, WorkSeries }))
     }.width('100%').height('100%').padding({ left: 16, right: 16 })
       .onAreaChange((_old: Area, area: Area) => { this.titleBottom = Number(area.globalPosition.y) + Number(area.height); })
   }
@@ -117,7 +138,17 @@ struct Index {
         onTag: (tag: string) => this.search(tag),
         onRelated: (id: string) => this.paths.pushPath({ name: 'related', param: id }) })
     } else if (name === 'user') {
-      UserPage({ route: param as UserRoute, epoch: this.epoch, onOpen: (item: Artwork) => this.open(item) })
+      UserPage({ route: param as UserRoute, epoch: this.epoch, onOpen: (item: Artwork) => this.open(item),
+        onBack: () => this.paths.pop(), onNovel: (novel: Novel) => this.paths.pushPath({ name: 'novel', param: novel }),
+        onCollection: (route: CollectionRoute) => this.paths.pushPath({ name: 'userCollection', param: route }),
+        onSeries: (series: WorkSeries) => this.series(series), onReport: (id: string) => this.paths.pushPath({ name: 'userReport', param: id }),
+        onLink: (url: string) => this.link(url), onChanged: () => { ++this.epoch; } })
+    } else if (name === 'userCollection') {
+      UserCollectionPage({ route: param as CollectionRoute, epoch: this.epoch, onOpen: (item: Artwork) => this.open(item),
+        onUser: (id: string, name: string) => this.user(id, name), onNovel: (novel: Novel) => this.paths.pushPath({ name: 'novel', param: novel }),
+        onSeries: (series: WorkSeries) => this.series(series) })
+    } else if (name === 'userReport') {
+      UserReportPage({ userId: param as string, onComplete: () => this.paths.pop() })
     } else if (name === 'bookmarks') {
       HdsNavDestination() {
         Feed({ operation: 'bookmarks', epoch: this.epoch, bottomInset: 16, onOpen: (item: Artwork) => this.open(item) })

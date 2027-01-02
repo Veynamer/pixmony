@@ -121,6 +121,28 @@ int main() {
     auto profile = DecodeProfile(user);
     assert(profile["id"] == "7" && profile["name"] == "Author");
     assert(profile["works"] == 10 && profile["following"] == 12);
+    // 网页公开资料只能补齐同一作者，不能覆盖 App 字段或关注状态。
+    user["user"]["is_followed"] = true;
+    user["profile"]["webpage"] = "https://artist.example/";
+    user["workspace"] = {{"tool", "App tool"}};
+    auto appProfile = DecodeProfile(user);
+    auto merged = DecodeWebProfile({{"profile", appProfile}, {"response", {{"body", {
+        {"userId", "7"}, {"comment", "Public bio"}, {"webpage", "https://web.example/"},
+        {"social", Json::array()}, {"age", {{"name", "30"}}}, {"gender", nullptr},
+        {"workspace", {{"userWorkspaceTool", "Web tool"}, {"userWorkspacePc", "PC"}}}
+    }}}}});
+    assert(merged["comment"] == "Public bio" && merged["followed"] == true);
+    assert(merged["fields"][0]["value"] == "https://artist.example/");
+    assert(merged["workspace"][0]["value"] == "App tool" && merged["workspace"][1]["value"] == "PC");
+    Reject([&] { DecodeWebProfile({{"profile", appProfile}, {"response", {{"body", {{"userId", "8"}}}}}}); });
+    assert(Plan("user", {{"userId", "7"}, {"kind", "manga"}})["url"].get<std::string>().find("type=manga&user_id=7") != std::string::npos);
+    assert(Plan("follow", {{"userId", "7"}, {"restrict", "private"}})["body"] == "user_id=7&restrict=private");
+    assert(Plan("unfollow", {{"userId", "7"}})["method"] == "POST");
+    Reject([] { Plan("follow", {{"userId", "7"}, {"restrict", "private&x=1"}}); });
+    assert(Plan("webProfile", {{"userId", "7"}, {"language", "zh_tw"}})["authenticated"] == false);
+    assert(Plan("reportUser", {{"userId", "7"}, {"topicId", 1}, {"description", "a&b"}})["body"] == "user_id=7&topic_id=1&description=a%26b");
+    const auto series = DecodeSearch({{"illust_series_details", Json::array({{{"id", 3}, {"title", "Series"}, {"series_work_count", 4}}})}});
+    assert(series["items"][0]["series"]["id"] == "3" && series["items"][0]["series"]["count"] == 4);
     user["user"]["profile_image_urls"]["medium"] = "https://evil/avatar.jpg";
     assert(DecodeProfile(user)["avatar"] == "");
     Reject([] { DecodeProfile({{"error", {{"message", "unavailable"}}}}); });

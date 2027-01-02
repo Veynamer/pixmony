@@ -1,20 +1,23 @@
-import { Artwork, UserProfile, Novel, SearchHit, SearchRoute, SearchFilter, RequestArgs } from '../model/Models';
+import { Artwork, UserProfile, Novel, SearchHit, SearchRoute, SearchFilter, RequestArgs, CollectionRoute, WorkSeries } from '../model/Models';
 import { ArtworkSource } from '../model/ArtworkSource';
 import { FeedModel, FeedState } from '../model/FeedModel';
 import { Client } from '../services/Client';
 import { ArtworkCard } from './ArtworkCard';
 import { ArtworkImage } from './ArtworkImage';
 import { GlassIconButton } from './GlassIconButton';
+import { NovelPreviewCard } from './NovelPreviewCard';
 
 @Component
 export struct SearchResultsFeed {
   route: SearchRoute = { word: '', kind: 'illust', byId: false };
+  collection?: CollectionRoute;
   @Prop @Watch('reset') filter: SearchFilter;
   @Prop @Watch('activate') active: boolean = false;
   @Prop epoch: number = 0;
   onOpen: (item: Artwork) => void = () => {};
   onUser: (id: string, name: string) => void = () => {};
   onNovel: (novel: Novel) => void = () => {};
+  onSeries: (series: WorkSeries) => void = () => {};
   onLatest: () => void = () => {};
   @State private busy: boolean = false;
   @State private failed: boolean = false;
@@ -40,6 +43,13 @@ export struct SearchResultsFeed {
   aboutToDisappear(): void { this.model.dispose(); }
   private activate(): void { this.model.activate(this.active && Client.shared.signedIn()); }
   private reset(): void {
+    if (this.collection) {
+      const key = this.collection.operation + ':' + JSON.stringify(this.collection.args);
+      if (this.planned !== key) {
+        this.planned = key; this.model.activate(false); this.model.reset(this.collection.operation, this.collection.args);
+      }
+      this.activate(); return;
+    }
     const args: RequestArgs = { word: this.route.word, kind: this.route.kind };
     if (this.route.kind !== 'user') {
       args.target = this.filter.target; args.sort = this.filter.sort; args.hideAi = this.filter.hideAi;
@@ -78,16 +88,16 @@ export struct SearchResultsFeed {
     }.width(this.cardWidth).borderRadius(20).onClick(() => this.onUser(user.id, user.name))
   }
   @Builder
-  novelCard(novel: Novel) {
+  seriesCard(series: WorkSeries) {
     Button({ type: ButtonType.Normal }) {
-      Column({ space: 8 }) {
-        ArtworkImage({ src: novel.preview }).width(this.cardWidth).height(this.cardWidth)
-        Text(novel.title).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis }).padding({ left: 12, right: 12 })
-          .fontColor($r('sys.color.ohos_id_color_text_primary'))
-        Text(novel.author).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).padding({ left: 12, right: 12, bottom: 12 })
-          .fontSize($r('sys.float.ohos_id_text_size_body2')).fontColor($r('sys.color.ohos_id_color_text_secondary'))
-      }.width(this.cardWidth)
-    }.width(this.cardWidth).borderRadius(20).clip(true).onClick(() => this.onNovel(novel))
+      Row({ space: 12 }) {
+        ArtworkImage({ src: series.preview }).width(96).height(96).borderRadius(16).clip(true)
+        Column({ space: 8 }) {
+          Text(series.title).fontWeight(FontWeight.Medium).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
+          Text($r('app.string.works_count', series.count)).fontColor($r('sys.color.ohos_id_color_text_secondary'))
+        }.layoutWeight(1).alignItems(HorizontalAlign.Start)
+      }.width('100%').padding(12)
+    }.width(this.cardWidth).borderRadius(20).onClick(() => this.onSeries(series))
   }
   @Builder
   limitNotice() {
@@ -107,7 +117,9 @@ export struct SearchResultsFeed {
             FlowItem() {
               if (hit.artwork) { ArtworkCard({ item: hit.artwork, cardWidth: this.cardWidth, compact: true, epoch: this.epoch, onOpen: this.onOpen }) }
               else if (hit.user) { this.userCard(hit.user) }
-              else if (hit.novel) { this.novelCard(hit.novel) }
+              else if (hit.novel) {
+                NovelPreviewCard({ novel: hit.novel, epoch: this.epoch, onOpen: this.onNovel, onSeries: this.onSeries })
+              } else if (hit.series) { this.seriesCard(hit.series) }
             }.width(this.cardWidth)
           }, (hit: SearchHit) => hit.id)
         }.columnsTemplate(this.columns).columnsGap(8).rowsGap(8).cachedCount(2, true).clip(false)
@@ -115,7 +127,9 @@ export struct SearchResultsFeed {
           .onAreaChange((_old: Area, area: Area) => {
             const width = Number(area.width);
             const count = width >= 840 ? 4 : width >= 600 ? 3 : 2;
-            this.columns = '1fr '.repeat(count).trim(); this.cardWidth = Math.max(1, (width - (count - 1) * 8) / count);
+            const single = this.collection && ['userNovels', 'novelBookmarks', 'novelSeries', 'userSeries'].includes(this.collection.operation);
+            this.columns = single ? '1fr' : '1fr '.repeat(count).trim();
+            this.cardWidth = single ? width : Math.max(1, (width - (count - 1) * 8) / count);
           })
           .onScrollIndex((first: number, last: number) => { this.showTop = first > 1; this.model.visible(last); })
           .onReachEnd(() => this.model.visible(this.count - 1))

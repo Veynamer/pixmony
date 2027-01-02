@@ -339,6 +339,198 @@
     {
       "name": "end_date",
       "value": "समाप्ति तिथि"
+    },
+    {
+      "name": "follow",
+      "value": "फॉलो करें"
+    },
+    {
+      "name": "followed",
+      "value": "फॉलो किया गया"
+    },
+    {
+      "name": "private_follow",
+      "value": "निजी फॉलो"
+    },
+    {
+      "name": "block_user",
+      "value": "उपयोगकर्ता को ब्लॉक करें"
+    },
+    {
+      "name": "report_user",
+      "value": "उपयोगकर्ता की रिपोर्ट करें"
+    },
+    {
+      "name": "user_blocked",
+      "value": "उपयोगकर्ता ब्लॉक किया गया"
+    },
+    {
+      "name": "cancel_user_blocked",
+      "value": "उपयोगकर्ता को अनब्लॉक करें"
+    },
+    {
+      "name": "profile_details",
+      "value": "प्रोफ़ाइल विवरण"
+    },
+    {
+      "name": "profile_more_info",
+      "value": "विवरण"
+    },
+    {
+      "name": "profile_introduction",
+      "value": "परिचय"
+    },
+    {
+      "name": "profile_account",
+      "value": "खाता"
+    },
+    {
+      "name": "profile_webpage",
+      "value": "वेबसाइट"
+    },
+    {
+      "name": "profile_birthday",
+      "value": "जन्मदिन"
+    },
+    {
+      "name": "profile_region",
+      "value": "क्षेत्र"
+    },
+    {
+      "name": "profile_job",
+      "value": "पेशा"
+    },
+    {
+      "name": "profile_twitter",
+      "value": "Twitter"
+    },
+    {
+      "name": "profile_twitter_url",
+      "value": "Twitter लिंक"
+    },
+    {
+      "name": "profile_pawoo",
+      "value": "Pawoo"
+    },
+    {
+      "name": "profile_workspace",
+      "value": "कार्यस्थान"
+    },
+    {
+      "name": "profile_pc",
+      "value": "कंप्यूटर"
+    },
+    {
+      "name": "profile_monitor",
+      "value": "मॉनिटर"
+    },
+    {
+      "name": "profile_tool",
+      "value": "उपकरण"
+    },
+    {
+      "name": "profile_scanner",
+      "value": "स्कैनर"
+    },
+    {
+      "name": "profile_tablet",
+      "value": "ड्रॉइंग टैबलेट"
+    },
+    {
+      "name": "profile_mouse",
+      "value": "माउस"
+    },
+    {
+      "name": "profile_printer",
+      "value": "प्रिंटर"
+    },
+    {
+      "name": "profile_desktop",
+      "value": "डेस्कटॉप"
+    },
+    {
+      "name": "profile_music",
+      "value": "संगीत"
+    },
+    {
+      "name": "profile_desk",
+      "value": "मेज़"
+    },
+    {
+      "name": "profile_chair",
+      "value": "कुर्सी"
+    },
+    {
+      "name": "profile_workspace_comment",
+      "value": "टिप्पणियाँ"
+    },
+    {
+      "name": "profile_gender",
+      "value": "लिंग"
+    },
+    {
+      "name": "profile_age",
+      "value": "आयु"
+    },
+    {
+      "name": "profile_expand",
+      "value": "और दिखाएँ"
+    },
+    {
+      "name": "profile_collapse",
+      "value": "कम दिखाएँ"
+    },
+    {
+      "name": "reading_manga_user_series",
+      "value": "इस लेखक की मंगा शृंखलाएँ"
+    },
+    {
+      "name": "community_related_users",
+      "value": "मिलते-जुलते कलाकार"
+    },
+    {
+      "name": "illust_and_manga_liked",
+      "value": "चित्रण और मंगा बुकमार्क"
+    },
+    {
+      "name": "novel_collection",
+      "value": "उपन्यास संग्रह"
+    },
+    {
+      "name": "report",
+      "value": "रिपोर्ट करें"
+    },
+    {
+      "name": "report_reason",
+      "value": "रिपोर्ट का कारण"
+    },
+    {
+      "name": "report_detail",
+      "value": "रिपोर्ट का विवरण"
+    },
+    {
+      "name": "report_detail_hint",
+      "value": "विस्तृत कारण"
+    },
+    {
+      "name": "report_success",
+      "value": "रिपोर्ट सफलतापूर्वक की गई"
+    },
+    {
+      "name": "select_report_reason",
+      "value": "रिपोर्ट का कारण चुनें"
+    },
+    {
+      "name": "send",
+      "value": "भेजें"
+    },
+    {
+      "name": "illustration_works",
+      "value": "चित्रण कार्य"
+    },
+    {
+      "name": "copy_to_clipboard",
+      "value": "क्लिपबोर्ड पर कॉपी करें"
     }
   ]
 }
