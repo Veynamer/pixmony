@@ -3,6 +3,8 @@
 #include <cctype>
 #include <chrono>
 #include <initializer_list>
+#include <algorithm>
+#include <vector>
 namespace pixmony {
 namespace {
 const std::string origin = "https://app-api.pixiv.net/";
@@ -113,6 +115,12 @@ Json Plan(const std::string &op, const Json &a) {
     else if (op == "manga") path = "v1/manga/recommended?filter=for_android";
     else if (op == "ranking") path = "v1/illust/ranking?mode=day&filter=for_android";
     else if (op == "trending") path = "v1/trending-tags/illust?filter=for_android";
+    else if (op == "history" || op == "novelHistory") path = "v1/user/browsing-history/" + std::string(op == "history" ? "illusts" : "novels");
+    else if (op == "historyAdd" || op == "novelHistoryAdd") {
+        method = "POST";
+        const std::string kind = op == "historyAdd" ? "illust" : "novel";
+        path = "v2/user/browsing-history/" + kind + "/add"; body = kind + "_ids%5B%5D=" + Id(a.at("id"));
+    }
     else if (op == "following") path = "v2/illust/follow?restrict=public";
     else if (op == "bookmarks") path = "v1/user/bookmarks/illust?restrict=public&user_id=" + Id(a.at("userId"));
     else if (op == "autocomplete") {
@@ -176,7 +184,7 @@ Json Plan(const std::string &op, const Json &a) {
     } else if (op == "novelBookmarkAdd" || op == "novelBookmarkDelete") {
         path = op == "novelBookmarkAdd" ? "v2/novel/bookmark/add" : "v1/novel/bookmark/delete";
         method = "POST"; body = "novel_id=" + Id(a.at("id"));
-        if (op == "novelBookmarkAdd") body += "&restrict=public";
+        if (op == "novelBookmarkAdd") body += "&restrict=" + Choice(a, "restrict", "public", {"public", "private"});
     } else if (op == "reportTopics") path = "v1/user/report/topic-list";
     else if (op == "reportUser") {
         const auto topic = a.at("topicId").get<int>();
@@ -188,7 +196,7 @@ Json Plan(const std::string &op, const Json &a) {
     else if (op == "bookmarkAdd" || op == "bookmarkDelete") {
         path = op == "bookmarkAdd" ? "v2/illust/bookmark/add" : "v1/illust/bookmark/delete";
         method = "POST"; body = "illust_id=" + Id(a.at("id"));
-        if (op == "bookmarkAdd") body += "&restrict=public";
+        if (op == "bookmarkAdd") body += "&restrict=" + Choice(a, "restrict", "public", {"public", "private"});
     } else if (op == "next") {
         auto url = Next(a.at("next"));
         if (url.empty()) throw std::invalid_argument("No next page");
@@ -221,12 +229,13 @@ Json DecodeFeed(const Json &r) {
     Json list = r.contains("illust") ? Json::array({r.at("illust")}) : r.at("illusts");
     for (const auto &i : list) {
         if (!i.contains("id") || Id(i.at("id")) == "0" || i.value("visible", Json(true)) == false || i.value("is_muted", Json(false)) == true) continue;
-        Json pages = Json::array(), originals = Json::array();
+        Json pages = Json::array(), originals = Json::array(), mediums = Json::array();
         if (i.contains("meta_pages")) for (const auto &p : i.at("meta_pages")) {
             auto url = Image(p.at("image_urls").value("large", Json("")));
             auto original = Image(p.at("image_urls").value("original", Json("")));
             pages.push_back(url.empty() ? original : url);
             originals.push_back(original);
+            mediums.push_back(Image(p.at("image_urls").value("medium", Json(""))));
         }
         auto urls = i.value("image_urls", Json::object());
         auto preview = Image(urls.value("medium", Json("")));
@@ -235,7 +244,7 @@ Json DecodeFeed(const Json &r) {
             auto original = Image(i.value("meta_single_page", Json::object()).value("original_image_url", Json("")));
             if (!large.empty() || !original.empty()) {
                 pages.push_back(large.empty() ? original : large);
-                originals.push_back(original);
+                originals.push_back(original); mediums.push_back(preview);
             }
         }
         auto user = i.value("user", Json::object());
@@ -246,15 +255,64 @@ Json DecodeFeed(const Json &r) {
         }
         items.push_back({{"id", Id(i.at("id"))}, {"title", i.value("title", "")},
             {"author", user.value("name", "")}, {"userId", Id(user.at("id"))},
-            {"preview", preview}, {"pages", pages}, {"originalPages", originals}, {"bookmarked", i.value("is_bookmarked", false)},
+            {"preview", preview}, {"pages", pages}, {"originalPages", originals}, {"mediumPages", mediums}, {"bookmarked", i.value("is_bookmarked", false)},
             {"type", i.value("type", "illust")}, {"pageCount", i.value("page_count", 1)},
             {"avatar", Image(user.value("profile_image_urls", Json::object()).value("medium", Json("")))},
             {"caption", i.value("caption", "")}, {"tags", tags}, {"views", i.value("total_view", 0)},
             {"bookmarks", i.value("total_bookmarks", 0)}, {"created", i.value("create_date", "")},
-            {"width", i.value("width", 0)}, {"height", i.value("height", 0)}});
+            {"xRestrict", i.value("x_restrict", 0)}, {"width", i.value("width", 0)}, {"height", i.value("height", 0)}});
     }
     return {{"items", items}, {"next", Next(r.value("next_url", Json(nullptr)))}};
 }
+// 下载仅使用 API 的原图字段，空页保留页码；绝不回退到缩略图或 master1200。
+Json DownloadPages(const Json &input) {
+    const auto &art = input.at("artwork");
+    const auto id = Id(art.at("id"));
+    const auto user = Id(art.at("userId"));
+    auto format = input.value("format", std::string("{illust_id}_p{index}"));
+    if (format.empty() || format.size() > 1024) throw std::invalid_argument("Invalid file name format");
+    auto sanitize = [](std::string name) {
+        for (auto &c : name) if (static_cast<unsigned char>(c) < 32 || std::string("/\\:*?\"<>|").find(c) != std::string::npos) c = '_';
+        while (!name.empty() && (name.back() == '.' || name.back() == ' ')) name.pop_back();
+        if (name.empty() || name == "." || name == "..") name = "Pixmony";
+        // 按 UTF-8 边界截断，为扩展名和冲突后缀保留空间。
+        if (name.size() > 180) { size_t end = 180; while ((static_cast<unsigned char>(name[end]) & 0xc0) == 0x80) --end; name.resize(end); }
+        return name;
+    };
+    auto replace = [](std::string &value, const std::string &token, const std::string &replacement) {
+        size_t pos = 0;
+        while ((pos = value.find(token, pos)) != std::string::npos) { value.replace(pos, token.size(), replacement); pos += replacement.size(); }
+    };
+    std::vector<int> indices = input.at("indices").get<std::vector<int>>();
+    std::sort(indices.begin(), indices.end());
+    indices.erase(std::unique(indices.begin(), indices.end()), indices.end());
+    Json result = Json::array();
+    std::vector<std::string> names;
+    const auto &originals = art.at("originalPages");
+    for (int index : indices) {
+        if (index < 0 || static_cast<size_t>(index) >= originals.size()) throw std::invalid_argument("Original page unavailable");
+        auto url = Image(originals.at(index));
+        if (url.empty() || url.find("/img-master/") != std::string::npos || url.find("/c/") != std::string::npos)
+            throw std::invalid_argument("Original page unavailable");
+        const auto path = url.substr(0, url.find('?'));
+        const auto dot = path.find_last_of('.');
+        auto extension = dot == std::string::npos ? std::string() : path.substr(dot + 1);
+        for (auto &c : extension) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+        if (extension != "jpg" && extension != "jpeg" && extension != "png" && extension != "gif" && extension != "webp")
+            throw std::invalid_argument("Unsupported original image");
+        auto name = format;
+        replace(name, "{illust_id}", id); replace(name, "{title}", art.value("title", ""));
+        replace(name, "{user_id}", user); replace(name, "{user_name}", art.value("author", ""));
+        replace(name, "{index}", std::to_string(index));
+        name = sanitize(name);
+        if (std::find(names.begin(), names.end(), name) != names.end()) name += "_p" + std::to_string(index);
+        names.push_back(name);
+        result.push_back({{"index", index}, {"url", url}, {"fileName", name + "." + extension}, {"userId", user}, {"expectedWidth", index == 0 ? art.value("width", 0) : 0}, {"expectedHeight", index == 0 ? art.value("height", 0) : 0}});
+    }
+    if (result.empty()) throw std::invalid_argument("No original pages");
+    return result;
+}
+
 Json DecodeTrending(const Json &r) {
     if (r.contains("error")) throw std::runtime_error("Pixiv API error");
     Json tags = Json::array();
@@ -314,7 +372,7 @@ Json DecodeSearch(const Json &r) {
                 {"id", Id(novel.at("id"))}, {"title", novel.value("title", "")},
                 {"author", user.value("name", "")}, {"userId", Id(user.at("id"))},
                 {"preview", Image(novel.value("image_urls", Json::object()).value("medium", Json("")))},
-                {"caption", novel.value("caption", "")}, {"tags", tags}, {"bookmarked", novel.value("is_bookmarked", false)},
+                {"xRestrict", novel.value("x_restrict", 0)}, {"caption", novel.value("caption", "")}, {"tags", tags}, {"bookmarked", novel.value("is_bookmarked", false)},
                 {"series", novel.contains("series") && novel.at("series").is_object() && novel.at("series").contains("id") && Id(novel.at("series").at("id")) != "0" ? Json({
                     {"id", Id(novel.at("series").at("id"))}, {"title", novel.at("series").value("title", "")},
                     {"kind", "novel"}, {"preview", ""}, {"caption", ""}, {"count", 0}}) : Json(nullptr)}}}});

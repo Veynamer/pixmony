@@ -531,6 +531,522 @@
     {
       "name": "copy_to_clipboard",
       "value": "Copy to clipboard"
+    },
+    {
+      "name": "add",
+      "value": "Add"
+    },
+    {
+      "name": "add_account",
+      "value": "Add account"
+    },
+    {
+      "name": "ai_allow_empty_api_key",
+      "value": "Allow empty API key"
+    },
+    {
+      "name": "ai_allow_empty_api_key_desc",
+      "value": "For local or LAN model gateways that do not require authentication"
+    },
+    {
+      "name": "ai_api_key",
+      "value": "API Key"
+    },
+    {
+      "name": "ai_endpoint",
+      "value": "Endpoint"
+    },
+    {
+      "name": "ai_extra_body",
+      "value": "Extra request parameters (JSON)"
+    },
+    {
+      "name": "ai_generation_timeout",
+      "value": "Generation timeout"
+    },
+    {
+      "name": "ai_max_concurrent_requests",
+      "value": "Maximum concurrent requests"
+    },
+    {
+      "name": "ai_model",
+      "value": "Model"
+    },
+    {
+      "name": "ai_not_set",
+      "value": "Not set"
+    },
+    {
+      "name": "ai_openai_use_response_api",
+      "value": "Use Response API"
+    },
+    {
+      "name": "ai_provider",
+      "value": "AI Provider"
+    },
+    {
+      "name": "ai_provider_claude",
+      "value": "Claude"
+    },
+    {
+      "name": "ai_provider_gemini",
+      "value": "Gemini"
+    },
+    {
+      "name": "ai_provider_openai",
+      "value": "OpenAI"
+    },
+    {
+      "name": "ai_refresh_models",
+      "value": "Refresh model list"
+    },
+    {
+      "name": "ai_translation_data_title",
+      "value": "Translation data & usage"
+    },
+    {
+      "name": "ai_translation_setting",
+      "value": "AI Translation"
+    },
+    {
+      "name": "app_api_proxy_address",
+      "value": "Proxy domain"
+    },
+    {
+      "name": "app_api_proxy_credentials",
+      "value": "The proxy can read App API access tokens. Use a service you control."
+    },
+    {
+      "name": "app_language",
+      "value": "App Language"
+    },
+    {
+      "name": "appearance_setting",
+      "value": "Appearance"
+    },
+    {
+      "name": "artwork_download_all_originals",
+      "value": "Download all originals"
+    },
+    {
+      "name": "artwork_download_clear_selection",
+      "value": "Deselect all"
+    },
+    {
+      "name": "artwork_download_pages",
+      "value": "Select pages to download"
+    },
+    {
+      "name": "artwork_download_selected",
+      "value": "Download selected originals"
+    },
+    {
+      "name": "auto_hide_preview_controls",
+      "value": "Auto-hide preview controls"
+    },
+    {
+      "name": "block_illust",
+      "value": "Block illustrations"
+    },
+    {
+      "name": "block_novel",
+      "value": "Block novels"
+    },
+    {
+      "name": "block_settings",
+      "value": "Blocking"
+    },
+    {
+      "name": "block_tags",
+      "value": "Block Tags"
+    },
+    {
+      "name": "browsing_setting",
+      "value": "Browsing"
+    },
+    {
+      "name": "clear",
+      "value": "Clear"
+    },
+    {
+      "name": "clear_cache",
+      "value": "Clear cache (%1$s)"
+    },
+    {
+      "name": "clear_completed_downloads",
+      "value": "Clear completed downloads"
+    },
+    {
+      "name": "clear_local_history",
+      "value": "Clear local history"
+    },
+    {
+      "name": "confirm",
+      "value": "Confirm"
+    },
+    {
+      "name": "data_storage_title",
+      "value": "Data and storage"
+    },
+    {
+      "name": "default_private_bookmark",
+      "value": "Default private bookmark"
+    },
+    {
+      "name": "default_search_sort",
+      "value": "Default Search Sort"
+    },
+    {
+      "name": "default_search_target",
+      "value": "Default Search Target"
+    },
+    {
+      "name": "download_add_to_queue",
+      "value": "Add to download queue"
+    },
+    {
+      "name": "download_max_concurrent_title",
+      "value": "Concurrent downloads"
+    },
+    {
+      "name": "download_no_new_tasks",
+      "value": "No new downloads"
+    },
+    {
+      "name": "download_settings_title",
+      "value": "Downloads"
+    },
+    {
+      "name": "download_single_folder_by_user_desc",
+      "value": "Create a separate folder for each artist to store their works"
+    },
+    {
+      "name": "download_single_folder_by_user_title",
+      "value": "Separate folder"
+    },
+    {
+      "name": "download_status_failed",
+      "value": "Failed"
+    },
+    {
+      "name": "download_status_paused",
+      "value": "Paused"
+    },
+    {
+      "name": "download_status_pending",
+      "value": "Queued"
+    },
+    {
+      "name": "download_status_running",
+      "value": "Running"
+    },
+    {
+      "name": "download_status_success",
+      "value": "Completed"
+    },
+    {
+      "name": "downloads_title",
+      "value": "Download Manager"
+    },
+    {
+      "name": "enable_cloud_history",
+      "value": "Enable cloud history"
+    },
+    {
+      "name": "enable_cloud_history_desc",
+      "value": "When disabled, Pixiv cloud history will not be read or written; only local history is kept"
+    },
+    {
+      "name": "enable_history",
+      "value": "Enable history"
+    },
+    {
+      "name": "enable_history_desc",
+      "value": "When disabled, illustration and novel views will not be recorded"
+    },
+    {
+      "name": "export_data",
+      "value": "Export data"
+    },
+    {
+      "name": "export_token",
+      "value": "Export Token"
+    },
+    {
+      "name": "file_name_format_reset",
+      "value": "Reset to default"
+    },
+    {
+      "name": "file_name_format_title",
+      "value": "Save format"
+    },
+    {
+      "name": "font_size",
+      "value": "Font Size"
+    },
+    {
+      "name": "fullscreen_click_paging_mode",
+      "value": "Click paging mode"
+    },
+    {
+      "name": "fullscreen_image_quality",
+      "value": "Full-screen image quality"
+    },
+    {
+      "name": "fullscreen_show_arrow_buttons",
+      "value": "Show left and right page buttons"
+    },
+    {
+      "name": "history_auto_clean",
+      "value": "Auto-clean old records"
+    },
+    {
+      "name": "history_max_entries",
+      "value": "Local history limit"
+    },
+    {
+      "name": "history_setting",
+      "value": "History"
+    },
+    {
+      "name": "history_unlimited",
+      "value": "No local history limit"
+    },
+    {
+      "name": "image_server",
+      "value": "Image Source"
+    },
+    {
+      "name": "import_data",
+      "value": "Import data"
+    },
+    {
+      "name": "line_spacing",
+      "value": "Line Spacing"
+    },
+    {
+      "name": "liquid_glass_navigation",
+      "value": "Liquid glass navigation"
+    },
+    {
+      "name": "liquid_glass_navigation_desc",
+      "value": "Turn off to use a standard bottom navigation bar."
+    },
+    {
+      "name": "network_diagnostic_title",
+      "value": "Network check"
+    },
+    {
+      "name": "network_setting",
+      "value": "Network"
+    },
+    {
+      "name": "network_system_proxy",
+      "value": "Use system proxy"
+    },
+    {
+      "name": "novel_reader_bold_text",
+      "value": "Bold body text"
+    },
+    {
+      "name": "novel_reader_first_line_indent",
+      "value": "First-line indent"
+    },
+    {
+      "name": "novel_reader_immersive_status_bar",
+      "value": "Immersive status bar"
+    },
+    {
+      "name": "novel_reader_justified_text",
+      "value": "Justify text"
+    },
+    {
+      "name": "novel_reader_keep_screen_on",
+      "value": "Keep screen on"
+    },
+    {
+      "name": "novel_reader_setting",
+      "value": "Novel Reader"
+    },
+    {
+      "name": "novel_reader_theme_oled_night",
+      "value": "OLED Night"
+    },
+    {
+      "name": "novel_reader_theme_paper_white",
+      "value": "Paper"
+    },
+    {
+      "name": "novel_reader_theme_sage",
+      "value": "Sage"
+    },
+    {
+      "name": "novel_reader_theme_sepia",
+      "value": "Sepia"
+    },
+    {
+      "name": "novel_translation_stick_to_bottom",
+      "value": "Stick to bottom while translating"
+    },
+    {
+      "name": "original_download_description",
+      "value": "Original files are saved without resizing or re-encoding. Preview quality does not affect saved files."
+    },
+    {
+      "name": "preview_image_quality",
+      "value": "Preview Image Quality"
+    },
+    {
+      "name": "preview_image_quality_high",
+      "value": "High"
+    },
+    {
+      "name": "preview_image_quality_medium",
+      "value": "Medium"
+    },
+    {
+      "name": "preview_image_quality_original",
+      "value": "Original"
+    },
+    {
+      "name": "privacy_setting",
+      "value": "Privacy"
+    },
+    {
+      "name": "r18",
+      "value": "R-18"
+    },
+    {
+      "name": "read_clipboard_on_search",
+      "value": "Read clipboard when opening search"
+    },
+    {
+      "name": "read_clipboard_on_search_desc",
+      "value": "When enabled, the search screen reads the clipboard and detects Pixiv links in it"
+    },
+    {
+      "name": "remove",
+      "value": "Delete"
+    },
+    {
+      "name": "save_ask_every_time",
+      "value": "Ask where to save"
+    },
+    {
+      "name": "search_content_type",
+      "value": "Artwork type"
+    },
+    {
+      "name": "search_exclude_gif",
+      "value": "Exclude GIF"
+    },
+    {
+      "name": "search_gif_only",
+      "value": "GIF only"
+    },
+    {
+      "name": "search_manga_only",
+      "value": "Manga only"
+    },
+    {
+      "name": "search_result_display_mode_paged",
+      "value": "Manual paging"
+    },
+    {
+      "name": "search_result_illust_layout",
+      "value": "Illustration search results layout"
+    },
+    {
+      "name": "search_series_only",
+      "value": "Novel series only"
+    },
+    {
+      "name": "search_setting",
+      "value": "Search"
+    },
+    {
+      "name": "search_type_all",
+      "value": "All types"
+    },
+    {
+      "name": "select_all",
+      "value": "Select all"
+    },
+    {
+      "name": "setting",
+      "value": "Setting"
+    },
+    {
+      "name": "settings_clear_confirm",
+      "value": "Clear the selected local data?"
+    },
+    {
+      "name": "settings_invalid_value",
+      "value": "Check the entered value"
+    },
+    {
+      "name": "settings_restore_confirm",
+      "value": "Replace settings and local data from this backup?"
+    },
+    {
+      "name": "settings_section_account",
+      "value": "Account"
+    },
+    {
+      "name": "settings_section_app",
+      "value": "App"
+    },
+    {
+      "name": "settings_section_content",
+      "value": "Content and experience"
+    },
+    {
+      "name": "settings_section_general",
+      "value": "General"
+    },
+    {
+      "name": "skip_existing_downloads",
+      "value": "Skip saved originals"
+    },
+    {
+      "name": "span_count_landscape",
+      "value": "Works columns (Landscape)"
+    },
+    {
+      "name": "span_count_portrait",
+      "value": "Works columns (Portrait)"
+    },
+    {
+      "name": "switch_account",
+      "value": "Switch accounts"
+    },
+    {
+      "name": "tap_image_to_open_full_resolution_preview",
+      "value": "Tap image to open full-screen preview"
+    },
+    {
+      "name": "theme_dark",
+      "value": "Dark"
+    },
+    {
+      "name": "theme_light",
+      "value": "Light"
+    },
+    {
+      "name": "next_page",
+      "value": "Next"
+    },
+    {
+      "name": "previous_page",
+      "value": "Previous"
+    },
+    {
+      "name": "show_original_text",
+      "value": "Show Original"
+    },
+    {
+      "name": "translate_novel",
+      "value": "Translate Novel"
     }
   ]
 }

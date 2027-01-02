@@ -531,6 +531,522 @@
     {
       "name": "copy_to_clipboard",
       "value": "Скопировать в буфер обмена"
+    },
+    {
+      "name": "add",
+      "value": "Добавить"
+    },
+    {
+      "name": "add_account",
+      "value": "Добавить аккаунт"
+    },
+    {
+      "name": "ai_allow_empty_api_key",
+      "value": "Разрешить пустой API-ключ"
+    },
+    {
+      "name": "ai_allow_empty_api_key_desc",
+      "value": "Для локальных или LAN-шлюзов моделей без аутентификации"
+    },
+    {
+      "name": "ai_api_key",
+      "value": "API Key"
+    },
+    {
+      "name": "ai_endpoint",
+      "value": "Адрес эндпоинта"
+    },
+    {
+      "name": "ai_extra_body",
+      "value": "Дополнительные параметры запроса (JSON)"
+    },
+    {
+      "name": "ai_generation_timeout",
+      "value": "Тайм-аут генерации"
+    },
+    {
+      "name": "ai_max_concurrent_requests",
+      "value": "Максимум одновременных запросов"
+    },
+    {
+      "name": "ai_model",
+      "value": "Модель"
+    },
+    {
+      "name": "ai_not_set",
+      "value": "Ключ не задан"
+    },
+    {
+      "name": "ai_openai_use_response_api",
+      "value": "Использовать Response API"
+    },
+    {
+      "name": "ai_provider",
+      "value": "Поставщик AI"
+    },
+    {
+      "name": "ai_provider_claude",
+      "value": "Claude"
+    },
+    {
+      "name": "ai_provider_gemini",
+      "value": "Gemini"
+    },
+    {
+      "name": "ai_provider_openai",
+      "value": "OpenAI"
+    },
+    {
+      "name": "ai_refresh_models",
+      "value": "Обновить список моделей"
+    },
+    {
+      "name": "ai_translation_data_title",
+      "value": "Данные переводов и расход"
+    },
+    {
+      "name": "ai_translation_setting",
+      "value": "AI-перевод"
+    },
+    {
+      "name": "app_api_proxy_address",
+      "value": "Домен прокси"
+    },
+    {
+      "name": "app_api_proxy_credentials",
+      "value": "Прокси может читать токены доступа к API приложения. Используйте сервис, который вы контролируете."
+    },
+    {
+      "name": "app_language",
+      "value": "Язык приложения"
+    },
+    {
+      "name": "appearance_setting",
+      "value": "Оформление"
+    },
+    {
+      "name": "artwork_download_all_originals",
+      "value": "Скачать все оригиналы"
+    },
+    {
+      "name": "artwork_download_clear_selection",
+      "value": "Снять выделение"
+    },
+    {
+      "name": "artwork_download_pages",
+      "value": "Выберите страницы для скачивания"
+    },
+    {
+      "name": "artwork_download_selected",
+      "value": "Скачать выбранные оригиналы"
+    },
+    {
+      "name": "auto_hide_preview_controls",
+      "value": "Автоматически скрывать элементы предпросмотра"
+    },
+    {
+      "name": "block_illust",
+      "value": "Блокировать иллюстрации"
+    },
+    {
+      "name": "block_novel",
+      "value": "Блокировать новеллы"
+    },
+    {
+      "name": "block_settings",
+      "value": "Блокировка"
+    },
+    {
+      "name": "block_tags",
+      "value": "Заблокировать теги"
+    },
+    {
+      "name": "browsing_setting",
+      "value": "Просмотр"
+    },
+    {
+      "name": "clear",
+      "value": "Очистить"
+    },
+    {
+      "name": "clear_cache",
+      "value": "Очистить кэш (%1$s)"
+    },
+    {
+      "name": "clear_completed_downloads",
+      "value": "Очистить завершённые загрузки"
+    },
+    {
+      "name": "clear_local_history",
+      "value": "Очистить локальную историю"
+    },
+    {
+      "name": "confirm",
+      "value": "ОК"
+    },
+    {
+      "name": "data_storage_title",
+      "value": "Данные и хранилище"
+    },
+    {
+      "name": "default_private_bookmark",
+      "value": "Приватная закладка по умолчанию"
+    },
+    {
+      "name": "default_search_sort",
+      "value": "Сортировка поиска по умолчанию"
+    },
+    {
+      "name": "default_search_target",
+      "value": "Область поиска по умолчанию"
+    },
+    {
+      "name": "download_add_to_queue",
+      "value": "Добавить в очередь"
+    },
+    {
+      "name": "download_max_concurrent_title",
+      "value": "Одновременные загрузки"
+    },
+    {
+      "name": "download_no_new_tasks",
+      "value": "Нет новых загрузок"
+    },
+    {
+      "name": "download_settings_title",
+      "value": "Загрузки"
+    },
+    {
+      "name": "download_single_folder_by_user_desc",
+      "value": "Создавать отдельную папку для каждого художника для хранения его работ"
+    },
+    {
+      "name": "download_single_folder_by_user_title",
+      "value": "Отдельная папка"
+    },
+    {
+      "name": "download_status_failed",
+      "value": "Ошибка"
+    },
+    {
+      "name": "download_status_paused",
+      "value": "Приостановлено"
+    },
+    {
+      "name": "download_status_pending",
+      "value": "В очереди"
+    },
+    {
+      "name": "download_status_running",
+      "value": "В процессе"
+    },
+    {
+      "name": "download_status_success",
+      "value": "Завершено"
+    },
+    {
+      "name": "downloads_title",
+      "value": "Менеджер загрузок"
+    },
+    {
+      "name": "enable_cloud_history",
+      "value": "Включить облачную историю"
+    },
+    {
+      "name": "enable_cloud_history_desc",
+      "value": "Если отключено, облачная история Pixiv не будет читаться или записываться; сохранится только локальная история"
+    },
+    {
+      "name": "enable_history",
+      "value": "Включить историю"
+    },
+    {
+      "name": "enable_history_desc",
+      "value": "Если отключено, просмотры иллюстраций и новелл не будут записываться"
+    },
+    {
+      "name": "export_data",
+      "value": "Экспорт данных"
+    },
+    {
+      "name": "export_token",
+      "value": "Экспортировать токен"
+    },
+    {
+      "name": "file_name_format_reset",
+      "value": "Восстановить значение по умолчанию"
+    },
+    {
+      "name": "file_name_format_title",
+      "value": "Формат сохранения"
+    },
+    {
+      "name": "font_size",
+      "value": "Размер шрифта"
+    },
+    {
+      "name": "fullscreen_click_paging_mode",
+      "value": "Перелистывание нажатием"
+    },
+    {
+      "name": "fullscreen_image_quality",
+      "value": "Качество в полноэкранном режиме"
+    },
+    {
+      "name": "fullscreen_show_arrow_buttons",
+      "value": "Показывать кнопки перелистывания"
+    },
+    {
+      "name": "history_auto_clean",
+      "value": "Автоматически очищать старые записи"
+    },
+    {
+      "name": "history_max_entries",
+      "value": "Лимит локальной истории"
+    },
+    {
+      "name": "history_setting",
+      "value": "История"
+    },
+    {
+      "name": "history_unlimited",
+      "value": "Без лимита локальной истории"
+    },
+    {
+      "name": "image_server",
+      "value": "Источник изображения"
+    },
+    {
+      "name": "import_data",
+      "value": "Импорт данных"
+    },
+    {
+      "name": "line_spacing",
+      "value": "Межстрочный интервал"
+    },
+    {
+      "name": "liquid_glass_navigation",
+      "value": "Навигация с эффектом жидкого стекла"
+    },
+    {
+      "name": "liquid_glass_navigation_desc",
+      "value": "Отключите этот параметр, чтобы использовать стандартную нижнюю панель навигации."
+    },
+    {
+      "name": "network_diagnostic_title",
+      "value": "Проверка сети"
+    },
+    {
+      "name": "network_setting",
+      "value": "Сеть"
+    },
+    {
+      "name": "network_system_proxy",
+      "value": "Использовать системный прокси"
+    },
+    {
+      "name": "novel_reader_bold_text",
+      "value": "Утолщённый шрифт"
+    },
+    {
+      "name": "novel_reader_first_line_indent",
+      "value": "Красная строка"
+    },
+    {
+      "name": "novel_reader_immersive_status_bar",
+      "value": "Иммерсивная строка"
+    },
+    {
+      "name": "novel_reader_justified_text",
+      "value": "Выравнивание по ширине"
+    },
+    {
+      "name": "novel_reader_keep_screen_on",
+      "value": "Не выключать экран"
+    },
+    {
+      "name": "novel_reader_setting",
+      "value": "Читалка романов"
+    },
+    {
+      "name": "novel_reader_theme_oled_night",
+      "value": "OLED Ночь"
+    },
+    {
+      "name": "novel_reader_theme_paper_white",
+      "value": "Бумага"
+    },
+    {
+      "name": "novel_reader_theme_sage",
+      "value": "Шалфей"
+    },
+    {
+      "name": "novel_reader_theme_sepia",
+      "value": "Сепия"
+    },
+    {
+      "name": "novel_translation_stick_to_bottom",
+      "value": "Прикреплять к низу при переводе"
+    },
+    {
+      "name": "original_download_description",
+      "value": "Исходные файлы сохраняются без уменьшения и перекодирования. Качество превью не влияет на сохранение."
+    },
+    {
+      "name": "preview_image_quality",
+      "value": "Качество изображения предпросмотра"
+    },
+    {
+      "name": "preview_image_quality_high",
+      "value": "Высокое"
+    },
+    {
+      "name": "preview_image_quality_medium",
+      "value": "Среднее"
+    },
+    {
+      "name": "preview_image_quality_original",
+      "value": "Оригинал"
+    },
+    {
+      "name": "privacy_setting",
+      "value": "Конфиденциальность"
+    },
+    {
+      "name": "r18",
+      "value": "R-18"
+    },
+    {
+      "name": "read_clipboard_on_search",
+      "value": "Читать буфер обмена при открытии поиска"
+    },
+    {
+      "name": "read_clipboard_on_search_desc",
+      "value": "Если включено, экран поиска читает буфер обмена и находит в нём ссылки Pixiv"
+    },
+    {
+      "name": "remove",
+      "value": "Удалить"
+    },
+    {
+      "name": "save_ask_every_time",
+      "value": "Спрашивать, куда сохранять"
+    },
+    {
+      "name": "search_content_type",
+      "value": "Тип изображения"
+    },
+    {
+      "name": "search_exclude_gif",
+      "value": "Исключить GIF"
+    },
+    {
+      "name": "search_gif_only",
+      "value": "Только GIF"
+    },
+    {
+      "name": "search_manga_only",
+      "value": "Только манга"
+    },
+    {
+      "name": "search_result_display_mode_paged",
+      "value": "Постраничный просмотр"
+    },
+    {
+      "name": "search_result_illust_layout",
+      "value": "Расположение иллюстраций в результатах поиска"
+    },
+    {
+      "name": "search_series_only",
+      "value": "Только серии романов"
+    },
+    {
+      "name": "search_setting",
+      "value": "Поиск"
+    },
+    {
+      "name": "search_type_all",
+      "value": "Все типы"
+    },
+    {
+      "name": "select_all",
+      "value": "Выбрать все"
+    },
+    {
+      "name": "setting",
+      "value": "Настройки"
+    },
+    {
+      "name": "settings_clear_confirm",
+      "value": "Очистить выбранные локальные данные?"
+    },
+    {
+      "name": "settings_invalid_value",
+      "value": "Проверьте введённое значение"
+    },
+    {
+      "name": "settings_restore_confirm",
+      "value": "Заменить настройки и локальные данные из этой копии?"
+    },
+    {
+      "name": "settings_section_account",
+      "value": "Аккаунт"
+    },
+    {
+      "name": "settings_section_app",
+      "value": "Приложение"
+    },
+    {
+      "name": "settings_section_content",
+      "value": "Контент и удобство"
+    },
+    {
+      "name": "settings_section_general",
+      "value": "Общие"
+    },
+    {
+      "name": "skip_existing_downloads",
+      "value": "Пропускать сохранённые оригиналы"
+    },
+    {
+      "name": "span_count_landscape",
+      "value": "Столбцы работ (альбом)"
+    },
+    {
+      "name": "span_count_portrait",
+      "value": "Столбцы работ (портрет)"
+    },
+    {
+      "name": "switch_account",
+      "value": "Сменить аккаунт"
+    },
+    {
+      "name": "tap_image_to_open_full_resolution_preview",
+      "value": "Нажатие на изображение открывает полноэкранный предпросмотр"
+    },
+    {
+      "name": "theme_dark",
+      "value": "Темная"
+    },
+    {
+      "name": "theme_light",
+      "value": "Светлая"
+    },
+    {
+      "name": "next_page",
+      "value": "Следующая страница"
+    },
+    {
+      "name": "previous_page",
+      "value": "Предыдущая страница"
+    },
+    {
+      "name": "show_original_text",
+      "value": "Показать оригинал"
+    },
+    {
+      "name": "translate_novel",
+      "value": "Перевести основной текст"
     }
   ]
 }

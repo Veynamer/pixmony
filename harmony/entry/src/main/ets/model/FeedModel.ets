@@ -19,6 +19,20 @@ export class FeedModel<T extends Identified = Artwork> {
   private active: boolean = false;
   private lastVisible: number = -1;
   private cursors: Set<string> = new Set();
+  private manual: boolean = false;
+  private pages: FeedState<T>[] = [];
+  private pageIndex: number = -1;
+  setManualPaging(manual: boolean): void { this.manual = manual; }
+  pageNumber(): number { return this.pageIndex + 1; }
+  previousPage(): void {
+    if (!this.manual || this.state.busy || this.pageIndex <= 0) return;
+    this.state = this.pages[--this.pageIndex]; this.changed(this.state);
+  }
+  nextPage(): void {
+    if (!this.manual || this.state.busy) return;
+    if (this.pageIndex + 1 < this.pages.length) { this.state = this.pages[++this.pageIndex]; this.changed(this.state); }
+    else this.load(true);
+  }
 
   constructor(fetch: (operation: string, args: RequestArgs) => Promise<FeedPage<T>>, changed: (state: FeedState<T>) => void) {
     this.fetch = fetch; this.changed = changed;
@@ -26,7 +40,7 @@ export class FeedModel<T extends Identified = Artwork> {
   reset(operation: string, args: RequestArgs): void {
     ++this.generation;
     this.operation = operation; this.args = args;
-    this.lastVisible = -1; this.cursors.clear();
+    this.lastVisible = -1; this.cursors.clear(); this.pages = []; this.pageIndex = -1;
     this.state = { items: [], next: '', busy: false, failed: false };
     this.changed(this.state);
     if (this.active) this.load(false);
@@ -49,7 +63,7 @@ export class FeedModel<T extends Identified = Artwork> {
   retry(): void { this.load(this.state.items.length > 0); }
   refresh(): void { this.load(false); }
   private appendIfVisible(): void {
-    if (this.state.items.length > 0 && !this.state.failed && this.lastVisible >= this.state.items.length - 4) this.load(true);
+    if (!this.manual && this.state.items.length > 0 && !this.state.failed && this.lastVisible >= this.state.items.length - 4) this.load(true);
   }
   private async load(append: boolean): Promise<void> {
     if (!this.active || this.state.busy || !this.operation || (append && !this.state.next)) return;
@@ -60,7 +74,7 @@ export class FeedModel<T extends Identified = Artwork> {
     try {
       const page = await this.fetch(append ? 'next' : this.operation, append ? { next: cursor } : this.args);
       if (generation !== this.generation) return;
-      const items: T[] = append ? this.state.items.slice() : [];
+      const items: T[] = append && !this.manual ? this.state.items.slice() : [];
       const ids: Set<string> = new Set();
       items.forEach((item: T) => ids.add(item.id));
       page.items.forEach((item: T) => { if (!ids.has(item.id)) { ids.add(item.id); items.push(item); } });
@@ -69,6 +83,10 @@ export class FeedModel<T extends Identified = Artwork> {
       // 服务端重复游标时停止，避免自动滚动触发无限请求。
       const next = this.cursors.has(page.next) ? '' : page.next;
       this.state = { items: items, next: next, busy: false, failed: false, singlePage: page.singlePage };
+      if (this.manual) {
+        if (!append) { this.pages = []; this.pageIndex = -1; }
+        this.pages = this.pages.slice(0, this.pageIndex + 1); this.pages.push(this.state); ++this.pageIndex;
+      }
     } catch (_) {
       if (generation !== this.generation) return;
       this.state = { items: this.state.items, next: this.state.next, busy: false, failed: true, singlePage: this.state.singlePage };

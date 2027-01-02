@@ -1,3 +1,5 @@
+import { pasteboard } from '@kit.BasicServicesKit';
+import { SettingsStore } from '../services/SettingsStore';
 import { HdsNavDestination, HdsNavigationTitleBarOptions } from '@kit.UIDesignKit';
 import { SearchRoute, SearchSuggestion } from '../model/Models';
 import { completionToken, replaceCompletion, SearchInputModel } from '../model/SearchInputModel';
@@ -41,6 +43,14 @@ export struct SearchInputPage {
     this.shown = true;
     const generation = ++this.generation;
     this.getUIContext().getFocusController().requestFocus('pixmony-search-input');
+    if (!this.input && SettingsStore.shared.bool('readClipboardOnSearch')) {
+      try {
+        const data = await pasteboard.getSystemPasteboard().getData();
+        if (generation !== this.generation) return;
+        const match = /^https:\/\/(?:www\.)?pixiv\.net\/(?:[a-z]{2}\/)?(artworks|users)\/(\d+)/.exec(data.getPrimaryText().trim());
+        if (match) { this.input = match[2]; this.kind = match[1] === 'users' ? 'user' : 'illust'; this.byId = true; }
+      } catch (_) {}
+    }
     this.controller.caretPosition(this.input.length);
     this.updateSuggestions();
     try {

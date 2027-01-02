@@ -11,6 +11,7 @@ export struct Account {
   onProfile: (id: string, name: string) => void = () => {};
   onBookmarks: () => void = () => {};
   onFollowing: () => void = () => {};
+  onSettings: () => void = () => {};
   onAbout: () => void = () => {};
   @Prop @Watch('sync') epoch: number = 0;
   @Prop @Watch('load') active: boolean = false;
@@ -114,6 +115,7 @@ export struct Account {
         ListItem() { Button($r('app.string.connect')).onClick(() => this.onWebLogin()).width('100%') }
       }
       ListItemGroup({ style: ListItemGroupStyle.CARD }) {
+        ListItem() { this.entry($r('sys.symbol.gearshape'), $r('app.string.setting'), this.onSettings) }
         ListItem() { this.entry($r('sys.symbol.info_circle'), $r('app.string.about_title'), this.onAbout) }
         if (this.connected) {
           ListItem() { Button($r('app.string.sign_out')).enabled(!this.busy).onClick(() => this.confirmLogout()).margin(16) }

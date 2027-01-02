@@ -6,6 +6,7 @@ export interface Artwork {
   preview: string;
   pages: string[];
   originalPages: string[];
+  mediumPages?: string[];
   bookmarked: boolean;
   type: string;
   pageCount: number;
@@ -17,6 +18,7 @@ export interface Artwork {
   created: string;
   width: number;
   height: number;
+  xRestrict?: number;
 }
 export interface UserProfile {
   id: string;
@@ -57,7 +59,7 @@ export interface SearchFilter {
   bookmarkMin?: number; bookmarkMax?: number;
 }
 export interface SearchSuggestion { name: string; translation: string; }
-export interface Novel { id: string; title: string; author: string; userId: string; preview: string; caption: string; tags: string[]; bookmarked?: boolean; series?: WorkSeries; }
+export interface Novel { xRestrict?: number; id: string; title: string; author: string; userId: string; preview: string; caption: string; tags: string[]; bookmarked?: boolean; series?: WorkSeries; }
 export interface SearchHit extends Identified { artwork?: Artwork; user?: UserProfile; novel?: Novel; series?: WorkSeries; }
 export interface RequestArgs {
   userId?: string; id?: string; word?: string; next?: string; refreshToken?: string; code?: string; verifier?: string;

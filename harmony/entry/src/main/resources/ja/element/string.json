@@ -531,6 +531,522 @@
     {
       "name": "copy_to_clipboard",
       "value": "クリップボードにコピー"
+    },
+    {
+      "name": "add",
+      "value": "追加"
+    },
+    {
+      "name": "add_account",
+      "value": "アカウントを追加"
+    },
+    {
+      "name": "ai_allow_empty_api_key",
+      "value": "空のAPIキーを許可"
+    },
+    {
+      "name": "ai_allow_empty_api_key_desc",
+      "value": "認証不要のローカルまたはLANモデルゲートウェイ向け"
+    },
+    {
+      "name": "ai_api_key",
+      "value": "API Key"
+    },
+    {
+      "name": "ai_endpoint",
+      "value": "エンドポイント"
+    },
+    {
+      "name": "ai_extra_body",
+      "value": "追加リクエストパラメータ（JSON）"
+    },
+    {
+      "name": "ai_generation_timeout",
+      "value": "生成タイムアウト"
+    },
+    {
+      "name": "ai_max_concurrent_requests",
+      "value": "最大同時リクエスト数"
+    },
+    {
+      "name": "ai_model",
+      "value": "モデル"
+    },
+    {
+      "name": "ai_not_set",
+      "value": "未設定"
+    },
+    {
+      "name": "ai_openai_use_response_api",
+      "value": "Response APIを使用"
+    },
+    {
+      "name": "ai_provider",
+      "value": "AIプロバイダー"
+    },
+    {
+      "name": "ai_provider_claude",
+      "value": "Claude"
+    },
+    {
+      "name": "ai_provider_gemini",
+      "value": "Gemini"
+    },
+    {
+      "name": "ai_provider_openai",
+      "value": "OpenAI"
+    },
+    {
+      "name": "ai_refresh_models",
+      "value": "モデル一覧を更新"
+    },
+    {
+      "name": "ai_translation_data_title",
+      "value": "翻訳データと使用量"
+    },
+    {
+      "name": "ai_translation_setting",
+      "value": "AI翻訳"
+    },
+    {
+      "name": "app_api_proxy_address",
+      "value": "プロキシのドメイン"
+    },
+    {
+      "name": "app_api_proxy_credentials",
+      "value": "プロキシは App API のアクセストークンを読み取れます。自身で管理するサービスを使用してください。"
+    },
+    {
+      "name": "app_language",
+      "value": "アプリの言語"
+    },
+    {
+      "name": "appearance_setting",
+      "value": "外観"
+    },
+    {
+      "name": "artwork_download_all_originals",
+      "value": "元画像をすべてダウンロード"
+    },
+    {
+      "name": "artwork_download_clear_selection",
+      "value": "選択をすべて解除"
+    },
+    {
+      "name": "artwork_download_pages",
+      "value": "ダウンロードするページを選択"
+    },
+    {
+      "name": "artwork_download_selected",
+      "value": "選択した元画像をダウンロード"
+    },
+    {
+      "name": "auto_hide_preview_controls",
+      "value": "プレビュー操作部を自動で隠す"
+    },
+    {
+      "name": "block_illust",
+      "value": "イラストをブロック"
+    },
+    {
+      "name": "block_novel",
+      "value": "小説をブロック"
+    },
+    {
+      "name": "block_settings",
+      "value": "ブロック"
+    },
+    {
+      "name": "block_tags",
+      "value": "タグをブロック"
+    },
+    {
+      "name": "browsing_setting",
+      "value": "閲覧"
+    },
+    {
+      "name": "clear",
+      "value": "クリア"
+    },
+    {
+      "name": "clear_cache",
+      "value": "キャッシュを削除 (%1$s)"
+    },
+    {
+      "name": "clear_completed_downloads",
+      "value": "完了した項目を消去"
+    },
+    {
+      "name": "clear_local_history",
+      "value": "ローカル履歴を消去"
+    },
+    {
+      "name": "confirm",
+      "value": "確認"
+    },
+    {
+      "name": "data_storage_title",
+      "value": "データとストレージ"
+    },
+    {
+      "name": "default_private_bookmark",
+      "value": "デフォルトのプライベートブックマーク"
+    },
+    {
+      "name": "default_search_sort",
+      "value": "デフォルトの検索順"
+    },
+    {
+      "name": "default_search_target",
+      "value": "デフォルトの検索対象"
+    },
+    {
+      "name": "download_add_to_queue",
+      "value": "キューに追加"
+    },
+    {
+      "name": "download_max_concurrent_title",
+      "value": "同時ダウンロード数"
+    },
+    {
+      "name": "download_no_new_tasks",
+      "value": "新しいダウンロードはありません"
+    },
+    {
+      "name": "download_settings_title",
+      "value": "ダウンロード"
+    },
+    {
+      "name": "download_single_folder_by_user_desc",
+      "value": "各作者ごとに個別のフォルダーを作成して作品を保存します"
+    },
+    {
+      "name": "download_single_folder_by_user_title",
+      "value": "個別のフォルダー"
+    },
+    {
+      "name": "download_status_failed",
+      "value": "失敗"
+    },
+    {
+      "name": "download_status_paused",
+      "value": "一時停止"
+    },
+    {
+      "name": "download_status_pending",
+      "value": "待機中"
+    },
+    {
+      "name": "download_status_running",
+      "value": "進行中"
+    },
+    {
+      "name": "download_status_success",
+      "value": "完了"
+    },
+    {
+      "name": "downloads_title",
+      "value": "ダウンロードマネージャー"
+    },
+    {
+      "name": "enable_cloud_history",
+      "value": "クラウド履歴を有効にする"
+    },
+    {
+      "name": "enable_cloud_history_desc",
+      "value": "無効にすると、Pixiv のクラウド履歴は読み書きされず、ローカル履歴のみ保持されます"
+    },
+    {
+      "name": "enable_history",
+      "value": "履歴を有効にする"
+    },
+    {
+      "name": "enable_history_desc",
+      "value": "無効にすると、イラストや小説の閲覧履歴を記録しません"
+    },
+    {
+      "name": "export_data",
+      "value": "データをエクスポート"
+    },
+    {
+      "name": "export_token",
+      "value": "トークンをエクスポート"
+    },
+    {
+      "name": "file_name_format_reset",
+      "value": "デフォルトに戻す"
+    },
+    {
+      "name": "file_name_format_title",
+      "value": "保存形式"
+    },
+    {
+      "name": "font_size",
+      "value": "フォントサイズ"
+    },
+    {
+      "name": "fullscreen_click_paging_mode",
+      "value": "クリックでのページ切替"
+    },
+    {
+      "name": "fullscreen_image_quality",
+      "value": "全画面プレビュー画質"
+    },
+    {
+      "name": "fullscreen_show_arrow_buttons",
+      "value": "左右のページ切替ボタンを表示"
+    },
+    {
+      "name": "history_auto_clean",
+      "value": "古い履歴を自動削除"
+    },
+    {
+      "name": "history_max_entries",
+      "value": "ローカル履歴の上限"
+    },
+    {
+      "name": "history_setting",
+      "value": "履歴"
+    },
+    {
+      "name": "history_unlimited",
+      "value": "ローカル履歴を無制限にする"
+    },
+    {
+      "name": "image_server",
+      "value": "画像ソース"
+    },
+    {
+      "name": "import_data",
+      "value": "データをインポート"
+    },
+    {
+      "name": "line_spacing",
+      "value": "行間"
+    },
+    {
+      "name": "liquid_glass_navigation",
+      "value": "リキッドガラスのナビゲーション"
+    },
+    {
+      "name": "liquid_glass_navigation_desc",
+      "value": "オフにすると、標準の下部ナビゲーションバーを使用します。"
+    },
+    {
+      "name": "network_diagnostic_title",
+      "value": "ネットワーク診断"
+    },
+    {
+      "name": "network_setting",
+      "value": "ネットワーク"
+    },
+    {
+      "name": "network_system_proxy",
+      "value": "システムプロキシを使用"
+    },
+    {
+      "name": "novel_reader_bold_text",
+      "value": "本文を太字にする"
+    },
+    {
+      "name": "novel_reader_first_line_indent",
+      "value": "段落の字下げ"
+    },
+    {
+      "name": "novel_reader_immersive_status_bar",
+      "value": "没入ステータスバー"
+    },
+    {
+      "name": "novel_reader_justified_text",
+      "value": "両端揃え"
+    },
+    {
+      "name": "novel_reader_keep_screen_on",
+      "value": "画面を常時点灯"
+    },
+    {
+      "name": "novel_reader_setting",
+      "value": "小説リーダー"
+    },
+    {
+      "name": "novel_reader_theme_oled_night",
+      "value": "純黒"
+    },
+    {
+      "name": "novel_reader_theme_paper_white",
+      "value": "白紙"
+    },
+    {
+      "name": "novel_reader_theme_sage",
+      "value": "セージ"
+    },
+    {
+      "name": "novel_reader_theme_sepia",
+      "value": "セピア"
+    },
+    {
+      "name": "novel_translation_stick_to_bottom",
+      "value": "翻訳時に最下部へ追従"
+    },
+    {
+      "name": "original_download_description",
+      "value": "原画は縮小や再エンコードせず保存します。プレビュー画質は保存に影響しません。"
+    },
+    {
+      "name": "preview_image_quality",
+      "value": "プレビュー画像品質"
+    },
+    {
+      "name": "preview_image_quality_high",
+      "value": "高"
+    },
+    {
+      "name": "preview_image_quality_medium",
+      "value": "中"
+    },
+    {
+      "name": "preview_image_quality_original",
+      "value": "オリジナル"
+    },
+    {
+      "name": "privacy_setting",
+      "value": "プライバシー"
+    },
+    {
+      "name": "r18",
+      "value": "R-18"
+    },
+    {
+      "name": "read_clipboard_on_search",
+      "value": "検索画面を開くときにクリップボードを読み取る"
+    },
+    {
+      "name": "read_clipboard_on_search_desc",
+      "value": "有効にすると、検索画面を開いたときにクリップボード内の Pixiv リンクを検出します"
+    },
+    {
+      "name": "remove",
+      "value": "削除"
+    },
+    {
+      "name": "save_ask_every_time",
+      "value": "保存先を毎回確認"
+    },
+    {
+      "name": "search_content_type",
+      "value": "作品の種類"
+    },
+    {
+      "name": "search_exclude_gif",
+      "value": "GIF を除外"
+    },
+    {
+      "name": "search_gif_only",
+      "value": "GIF のみ"
+    },
+    {
+      "name": "search_manga_only",
+      "value": "漫画のみ"
+    },
+    {
+      "name": "search_result_display_mode_paged",
+      "value": "手動ページ送り"
+    },
+    {
+      "name": "search_result_illust_layout",
+      "value": "イラスト検索結果のレイアウト"
+    },
+    {
+      "name": "search_series_only",
+      "value": "シリーズ小説のみ"
+    },
+    {
+      "name": "search_setting",
+      "value": "検索"
+    },
+    {
+      "name": "search_type_all",
+      "value": "すべての種類"
+    },
+    {
+      "name": "select_all",
+      "value": "すべて選択"
+    },
+    {
+      "name": "setting",
+      "value": "設定"
+    },
+    {
+      "name": "settings_clear_confirm",
+      "value": "選択したローカルデータを消去しますか？"
+    },
+    {
+      "name": "settings_invalid_value",
+      "value": "入力値を確認してください"
+    },
+    {
+      "name": "settings_restore_confirm",
+      "value": "このバックアップで設定とローカルデータを置き換えますか？"
+    },
+    {
+      "name": "settings_section_account",
+      "value": "アカウント"
+    },
+    {
+      "name": "settings_section_app",
+      "value": "アプリ"
+    },
+    {
+      "name": "settings_section_content",
+      "value": "コンテンツと使い心地"
+    },
+    {
+      "name": "settings_section_general",
+      "value": "一般"
+    },
+    {
+      "name": "skip_existing_downloads",
+      "value": "保存済みの原画をスキップ"
+    },
+    {
+      "name": "span_count_landscape",
+      "value": "作品の列数 (横)"
+    },
+    {
+      "name": "span_count_portrait",
+      "value": "作品の列数 (縦)"
+    },
+    {
+      "name": "switch_account",
+      "value": "アカウントを切り替える"
+    },
+    {
+      "name": "tap_image_to_open_full_resolution_preview",
+      "value": "画像タップで全画面プレビューを開く"
+    },
+    {
+      "name": "theme_dark",
+      "value": "ダーク"
+    },
+    {
+      "name": "theme_light",
+      "value": "ライト"
+    },
+    {
+      "name": "next_page",
+      "value": "次のページ"
+    },
+    {
+      "name": "previous_page",
+      "value": "前のページ"
+    },
+    {
+      "name": "show_original_text",
+      "value": "原文を表示"
+    },
+    {
+      "name": "translate_novel",
+      "value": "本文を翻訳"
     }
   ]
 }

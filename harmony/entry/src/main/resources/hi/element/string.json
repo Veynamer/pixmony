@@ -531,6 +531,522 @@
     {
       "name": "copy_to_clipboard",
       "value": "क्लिपबोर्ड पर कॉपी करें"
+    },
+    {
+      "name": "add",
+      "value": "जोड़ें"
+    },
+    {
+      "name": "add_account",
+      "value": "खाता जोड़ें"
+    },
+    {
+      "name": "ai_allow_empty_api_key",
+      "value": "खाली API कुंजी की अनुमति दें"
+    },
+    {
+      "name": "ai_allow_empty_api_key_desc",
+      "value": "बिना प्रमाणीकरण वाले स्थानीय या LAN मॉडल गेटवे के लिए"
+    },
+    {
+      "name": "ai_api_key",
+      "value": "API Key"
+    },
+    {
+      "name": "ai_endpoint",
+      "value": "एंडपॉइंट पता"
+    },
+    {
+      "name": "ai_extra_body",
+      "value": "अनुरोध के अतिरिक्त पैरामीटर (JSON)"
+    },
+    {
+      "name": "ai_generation_timeout",
+      "value": "जनरेशन टाइमआउट"
+    },
+    {
+      "name": "ai_max_concurrent_requests",
+      "value": "एक साथ अनुरोधों की अधिकतम संख्या"
+    },
+    {
+      "name": "ai_model",
+      "value": "मॉडल"
+    },
+    {
+      "name": "ai_not_set",
+      "value": "सेट नहीं है"
+    },
+    {
+      "name": "ai_openai_use_response_api",
+      "value": "Response API का उपयोग करें"
+    },
+    {
+      "name": "ai_provider",
+      "value": "AI प्रदाता"
+    },
+    {
+      "name": "ai_provider_claude",
+      "value": "Claude"
+    },
+    {
+      "name": "ai_provider_gemini",
+      "value": "Gemini"
+    },
+    {
+      "name": "ai_provider_openai",
+      "value": "OpenAI"
+    },
+    {
+      "name": "ai_refresh_models",
+      "value": "मॉडल सूची रिफ्रेश करें"
+    },
+    {
+      "name": "ai_translation_data_title",
+      "value": "अनुवाद डेटा और उपयोग"
+    },
+    {
+      "name": "ai_translation_setting",
+      "value": "AI अनुवाद"
+    },
+    {
+      "name": "app_api_proxy_address",
+      "value": "प्रॉक्सी डोमेन"
+    },
+    {
+      "name": "app_api_proxy_credentials",
+      "value": "प्रॉक्सी App API के ऐक्सेस टोकन पढ़ सकता है। ऐसी सेवा इस्तेमाल करें जो आपके नियंत्रण में हो।"
+    },
+    {
+      "name": "app_language",
+      "value": "ऐप भाषा"
+    },
+    {
+      "name": "appearance_setting",
+      "value": "दिखावट"
+    },
+    {
+      "name": "artwork_download_all_originals",
+      "value": "सभी मूल चित्र डाउनलोड करें"
+    },
+    {
+      "name": "artwork_download_clear_selection",
+      "value": "सभी का चयन हटाएँ"
+    },
+    {
+      "name": "artwork_download_pages",
+      "value": "डाउनलोड करने के लिए पेज चुनें"
+    },
+    {
+      "name": "artwork_download_selected",
+      "value": "चुने गए मूल चित्र डाउनलोड करें"
+    },
+    {
+      "name": "auto_hide_preview_controls",
+      "value": "पूर्वावलोकन नियंत्रण अपने आप छिपाएं"
+    },
+    {
+      "name": "block_illust",
+      "value": "चित्र ब्लॉक करें"
+    },
+    {
+      "name": "block_novel",
+      "value": "उपन्यास ब्लॉक करें"
+    },
+    {
+      "name": "block_settings",
+      "value": "ब्लॉक"
+    },
+    {
+      "name": "block_tags",
+      "value": "टैग ब्लॉक करें"
+    },
+    {
+      "name": "browsing_setting",
+      "value": "ब्राउज़िंग"
+    },
+    {
+      "name": "clear",
+      "value": "साफ़ करें"
+    },
+    {
+      "name": "clear_cache",
+      "value": "कैश साफ़ करें (%1$s)"
+    },
+    {
+      "name": "clear_completed_downloads",
+      "value": "पूर्ण डाउनलोड हटाएँ"
+    },
+    {
+      "name": "clear_local_history",
+      "value": "स्थानीय इतिहास साफ करें"
+    },
+    {
+      "name": "confirm",
+      "value": "पुष्टि करें"
+    },
+    {
+      "name": "data_storage_title",
+      "value": "डेटा और स्टोरेज"
+    },
+    {
+      "name": "default_private_bookmark",
+      "value": "डिफ़ॉल्ट निजी बुकमार्क"
+    },
+    {
+      "name": "default_search_sort",
+      "value": "डिफ़ॉल्ट खोज क्रम"
+    },
+    {
+      "name": "default_search_target",
+      "value": "डिफ़ॉल्ट खोज लक्ष्य"
+    },
+    {
+      "name": "download_add_to_queue",
+      "value": "कतार में जोड़ें"
+    },
+    {
+      "name": "download_max_concurrent_title",
+      "value": "एक साथ डाउनलोड"
+    },
+    {
+      "name": "download_no_new_tasks",
+      "value": "कोई नया डाउनलोड नहीं"
+    },
+    {
+      "name": "download_settings_title",
+      "value": "डाउनलोड"
+    },
+    {
+      "name": "download_single_folder_by_user_desc",
+      "value": "प्रत्येक कलाकार के कार्यों को संग्रहीत करने के लिए एक अलग फ़ोल्डर बनाएं"
+    },
+    {
+      "name": "download_single_folder_by_user_title",
+      "value": "अलग फ़ोल्डर"
+    },
+    {
+      "name": "download_status_failed",
+      "value": "विफल"
+    },
+    {
+      "name": "download_status_paused",
+      "value": "रोका गया"
+    },
+    {
+      "name": "download_status_pending",
+      "value": "कतार में"
+    },
+    {
+      "name": "download_status_running",
+      "value": "चल रहा है"
+    },
+    {
+      "name": "download_status_success",
+      "value": "पूर्ण"
+    },
+    {
+      "name": "downloads_title",
+      "value": "डाउनलोड प्रबंधक"
+    },
+    {
+      "name": "enable_cloud_history",
+      "value": "क्लाउड इतिहास चालू करें"
+    },
+    {
+      "name": "enable_cloud_history_desc",
+      "value": "बंद होने पर, Pixiv क्लाउड इतिहास पढ़ा या लिखा नहीं जाएगा; केवल स्थानीय इतिहास रखा जाएगा"
+    },
+    {
+      "name": "enable_history",
+      "value": "इतिहास चालू करें"
+    },
+    {
+      "name": "enable_history_desc",
+      "value": "बंद होने पर, चित्र और उपन्यास देखने का इतिहास रिकॉर्ड नहीं होगा"
+    },
+    {
+      "name": "export_data",
+      "value": "डेटा निर्यात करें"
+    },
+    {
+      "name": "export_token",
+      "value": "टोकन निर्यात करें"
+    },
+    {
+      "name": "file_name_format_reset",
+      "value": "डिफ़ॉल्ट पर रीसेट करें"
+    },
+    {
+      "name": "file_name_format_title",
+      "value": "सेव फॉर्मेट"
+    },
+    {
+      "name": "font_size",
+      "value": "फ़ॉन्ट आकार"
+    },
+    {
+      "name": "fullscreen_click_paging_mode",
+      "value": "क्लिक से पेज बदलना"
+    },
+    {
+      "name": "fullscreen_image_quality",
+      "value": "पूर्ण-स्क्रीन छवि गुणवत्ता"
+    },
+    {
+      "name": "fullscreen_show_arrow_buttons",
+      "value": "बाएँ और दाएँ पेज बटन दिखाएँ"
+    },
+    {
+      "name": "history_auto_clean",
+      "value": "पुराने रिकॉर्ड अपने आप साफ करें"
+    },
+    {
+      "name": "history_max_entries",
+      "value": "स्थानीय इतिहास सीमा"
+    },
+    {
+      "name": "history_setting",
+      "value": "इतिहास"
+    },
+    {
+      "name": "history_unlimited",
+      "value": "स्थानीय इतिहास की कोई सीमा नहीं"
+    },
+    {
+      "name": "image_server",
+      "value": "छवि स्रोत"
+    },
+    {
+      "name": "import_data",
+      "value": "डेटा आयात करें"
+    },
+    {
+      "name": "line_spacing",
+      "value": "पंक्ति अंतर"
+    },
+    {
+      "name": "liquid_glass_navigation",
+      "value": "लिक्विड ग्लास नेविगेशन"
+    },
+    {
+      "name": "liquid_glass_navigation_desc",
+      "value": "नीचे मौजूद सामान्य नेविगेशन बार का इस्तेमाल करने के लिए इसे बंद करें।"
+    },
+    {
+      "name": "network_diagnostic_title",
+      "value": "नेटवर्क की जाँच"
+    },
+    {
+      "name": "network_setting",
+      "value": "नेटवर्क"
+    },
+    {
+      "name": "network_system_proxy",
+      "value": "सिस्टम प्रॉक्सी उपयोग करें"
+    },
+    {
+      "name": "novel_reader_bold_text",
+      "value": "बोल्ड मुख्य पाठ"
+    },
+    {
+      "name": "novel_reader_first_line_indent",
+      "value": "पहली पंक्ति इंडेंट"
+    },
+    {
+      "name": "novel_reader_immersive_status_bar",
+      "value": "इमर्सिव स्टेटस बार"
+    },
+    {
+      "name": "novel_reader_justified_text",
+      "value": "दोनों ओर संरेखित"
+    },
+    {
+      "name": "novel_reader_keep_screen_on",
+      "value": "स्क्रीन चालू रखें"
+    },
+    {
+      "name": "novel_reader_setting",
+      "value": "उपन्यास रीडर"
+    },
+    {
+      "name": "novel_reader_theme_oled_night",
+      "value": "OLED नाइट"
+    },
+    {
+      "name": "novel_reader_theme_paper_white",
+      "value": "पेपर"
+    },
+    {
+      "name": "novel_reader_theme_sage",
+      "value": "सेज हरा"
+    },
+    {
+      "name": "novel_reader_theme_sepia",
+      "value": "सेपिया"
+    },
+    {
+      "name": "novel_translation_stick_to_bottom",
+      "value": "अनुवाद के समय नीचे टिके रहें"
+    },
+    {
+      "name": "original_download_description",
+      "value": "मूल फ़ाइलें आकार बदले या दोबारा एन्कोड किए बिना सहेजी जाती हैं। पूर्वावलोकन गुणवत्ता का सहेजने पर प्रभाव नहीं पड़ता।"
+    },
+    {
+      "name": "preview_image_quality",
+      "value": "पूर्वावलोकन छवि गुणवत्ता"
+    },
+    {
+      "name": "preview_image_quality_high",
+      "value": "उच्च"
+    },
+    {
+      "name": "preview_image_quality_medium",
+      "value": "मध्यम"
+    },
+    {
+      "name": "preview_image_quality_original",
+      "value": "मूल"
+    },
+    {
+      "name": "privacy_setting",
+      "value": "गोपनीयता"
+    },
+    {
+      "name": "r18",
+      "value": "R-18"
+    },
+    {
+      "name": "read_clipboard_on_search",
+      "value": "खोज खोलते समय क्लिपबोर्ड पढ़ें"
+    },
+    {
+      "name": "read_clipboard_on_search_desc",
+      "value": "सक्षम होने पर, खोज स्क्रीन क्लिपबोर्ड पढ़ती है और उसमें मौजूद Pixiv लिंक पहचानती है"
+    },
+    {
+      "name": "remove",
+      "value": "हटाएं"
+    },
+    {
+      "name": "save_ask_every_time",
+      "value": "सहेजने का स्थान पूछें"
+    },
+    {
+      "name": "search_content_type",
+      "value": "चित्र का प्रकार"
+    },
+    {
+      "name": "search_exclude_gif",
+      "value": "GIF न दिखाएँ"
+    },
+    {
+      "name": "search_gif_only",
+      "value": "केवल GIF"
+    },
+    {
+      "name": "search_manga_only",
+      "value": "केवल मंगा"
+    },
+    {
+      "name": "search_result_display_mode_paged",
+      "value": "मैन्युअल पेजिंग"
+    },
+    {
+      "name": "search_result_illust_layout",
+      "value": "चित्रण खोज परिणामों का लेआउट"
+    },
+    {
+      "name": "search_series_only",
+      "value": "केवल उपन्यास शृंखलाएँ"
+    },
+    {
+      "name": "search_setting",
+      "value": "खोज"
+    },
+    {
+      "name": "search_type_all",
+      "value": "सभी प्रकार"
+    },
+    {
+      "name": "select_all",
+      "value": "सभी चुनें"
+    },
+    {
+      "name": "setting",
+      "value": "सेटिंग"
+    },
+    {
+      "name": "settings_clear_confirm",
+      "value": "चुना स्थानीय डेटा साफ़ करें?"
+    },
+    {
+      "name": "settings_invalid_value",
+      "value": "दर्ज मान की जाँच करें"
+    },
+    {
+      "name": "settings_restore_confirm",
+      "value": "इस बैकअप से सेटिंग और स्थानीय डेटा बदलें?"
+    },
+    {
+      "name": "settings_section_account",
+      "value": "खाता"
+    },
+    {
+      "name": "settings_section_app",
+      "value": "ऐप्लिकेशन"
+    },
+    {
+      "name": "settings_section_content",
+      "value": "सामग्री और अनुभव"
+    },
+    {
+      "name": "settings_section_general",
+      "value": "सामान्य"
+    },
+    {
+      "name": "skip_existing_downloads",
+      "value": "सहेजे गए मूल चित्र छोड़ें"
+    },
+    {
+      "name": "span_count_landscape",
+      "value": "कृतियों के कॉलम (लैंडस्केप)"
+    },
+    {
+      "name": "span_count_portrait",
+      "value": "कृतियों के कॉलम (पोर्ट्रेट)"
+    },
+    {
+      "name": "switch_account",
+      "value": "खाता बदलें"
+    },
+    {
+      "name": "tap_image_to_open_full_resolution_preview",
+      "value": "पूर्ण-स्क्रीन पूर्वावलोकन खोलने के लिए छवि पर टैप करें"
+    },
+    {
+      "name": "theme_dark",
+      "value": "गहरा"
+    },
+    {
+      "name": "theme_light",
+      "value": "हल्का"
+    },
+    {
+      "name": "next_page",
+      "value": "अगला पेज"
+    },
+    {
+      "name": "previous_page",
+      "value": "पिछला पेज"
+    },
+    {
+      "name": "show_original_text",
+      "value": "मूल पाठ दिखाएं"
+    },
+    {
+      "name": "translate_novel",
+      "value": "मुख्य पाठ का अनुवाद करें"
     }
   ]
 }

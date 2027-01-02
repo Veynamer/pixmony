@@ -1,6 +1,7 @@
 import { Artwork, RequestArgs } from '../model/Models';
 import { ArtworkSource } from '../model/ArtworkSource';
 import { FeedModel, FeedState } from '../model/FeedModel';
+import { SettingsStore } from '../services/SettingsStore';
 import { Client } from '../services/Client';
 import { ArtworkCard } from './ArtworkCard';
 
@@ -72,8 +73,9 @@ export struct Feed {
           .onReachEnd(() => this.model.visible(this.count - 1))
           .onAreaChange((_old: Area, area: Area) => {
             const width = Number(area.width);
-            const count = width >= 840 ? 4 : width >= 600 ? 3 : 2;
-            this.columns = count === 4 ? '1fr 1fr 1fr 1fr' : count === 3 ? '1fr 1fr 1fr' : '1fr 1fr';
+            const preferred = SettingsStore.shared.number(width >= 600 ? 'spanCountLandscape' : 'spanCountPortrait', width >= 600 ? -1 : 2);
+            const count = preferred > 0 ? Math.max(2, Math.min(4, preferred)) : width >= 840 ? 4 : width >= 600 ? 3 : 2;
+            this.columns = '1fr '.repeat(count).trim();
             this.cardWidth = Math.max(1, (width - (count - 1) * 8) / count);
           })
       }.layoutWeight(1).clip(false).onRefreshing(() => { this.model.refresh(); if (!this.busy) this.refreshing = false; })

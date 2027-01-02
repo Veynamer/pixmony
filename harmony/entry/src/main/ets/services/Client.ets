@@ -4,6 +4,9 @@ import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 import { util } from '@kit.ArkTS';
 import { common } from '@kit.AbilityKit';
 import { Artwork, FeedPage, UserProfile, Session, RequestArgs, RequestPlan, TrendingTag, SearchHit, SearchSuggestion, Novel, ReportTopic } from '../model/Models';
+import { SettingsStore } from './SettingsStore';
+import { AccountStore } from './AccountStore';
+import { HistoryStore } from './HistoryStore';
 import { Vault } from './Vault';
 import { UserStore } from './UserStore';
 
@@ -22,7 +25,7 @@ export class Client {
   private requests: Set<http.HttpRequest> = new Set();
 
   async init(_context: common.UIAbilityContext): Promise<void> {
-    this.users = new UserStore(_context);
+    this.users = new UserStore(_context); AccountStore.shared.init(_context);
     this.savedToken = await Vault.read();
   }
   signedIn(): boolean { return this.savedToken.length > 0; }
@@ -52,10 +55,12 @@ export class Client {
     const req = http.createHttp();
     this.requests.add(req);
     try {
-      const response = await req.request(plan.url, {
+      const proxy = SettingsStore.shared.text('appApiProxyHost');
+      const url = proxy ? plan.url.replace('https://app-api.pixiv.net/', 'https://' + proxy + '/') : plan.url;
+      const response = await req.request(url, {
         method: plan.method === 'POST' ? http.RequestMethod.POST : http.RequestMethod.GET,
         header: headers, extraData: plan.body, expectDataType: http.HttpDataType.STRING,
-        usingCache: false, connectTimeout: 15000, readTimeout: 30000,
+        usingCache: false, usingProxy: SettingsStore.shared.bool('systemProxy', true), connectTimeout: 15000, readTimeout: 30000,
         maxLimit: 8 * 1024 * 1024, maxRedirects: 0
       });
       if (response.responseCode === 401) throw new Error('SESSION_EXPIRED');
@@ -74,6 +79,8 @@ export class Client {
     const session = JSON.parse(core.dispatch('decodeSession', raw)) as Session;
     if (generation !== this.generation) throw new Error('STALE');
     await Vault.save(session.refreshToken);
+    if (generation !== this.generation) throw new Error('STALE');
+    await AccountStore.shared.save(session);
     if (generation !== this.generation) throw new Error('STALE');
     this.session = session;
     this.savedToken = session.refreshToken;
@@ -129,7 +136,7 @@ export class Client {
   async feed(operation: string, args: RequestArgs): Promise<FeedPage> {
     const raw = await this.call(operation, args);
     const page = JSON.parse(core.dispatch('decodeFeed', raw)) as FeedPage;
-    page.items = page.items.filter((item: Artwork) => !this.blocked(item.userId));
+    page.items = page.items.filter((item: Artwork) => this.visibleArtwork(item));
     return page;
   }
   async searchFeed(operation: string, args: RequestArgs): Promise<FeedPage<SearchHit>> {
@@ -144,7 +151,9 @@ export class Client {
     if (operation === 'search' && args.kind !== 'user' && args.sort === 'popular_desc' && !args.premium) {
       page.next = ''; page.singlePage = true;
     }
-    page.items = page.items.filter((hit: SearchHit) => !this.blocked(hit.user?.id ?? hit.artwork?.userId ?? hit.novel?.userId ?? ''));
+    page.items = page.items.filter((hit: SearchHit) => hit.artwork ? this.visibleArtwork(hit.artwork) && (SettingsStore.shared.text('searchContentType', 'all') === 'all' ||
+      (SettingsStore.shared.text('searchContentType') === 'exclude_ugoira' ? hit.artwork.type !== 'ugoira' : hit.artwork.type === SettingsStore.shared.text('searchContentType'))) :
+      hit.novel ? this.visibleNovel(hit.novel) && (!SettingsStore.shared.bool('searchSeriesOnly') || !!hit.novel.series?.id) : !this.blocked(hit.user?.id ?? ''));
     return page;
   }
   async searchPremium(): Promise<boolean> {
@@ -160,7 +169,7 @@ export class Client {
     return JSON.parse(core.dispatch('decodeSuggestions', raw)) as SearchSuggestion[];
   }
   async bookmark(item: Artwork): Promise<void> {
-    await this.call(item.bookmarked ? 'bookmarkDelete' : 'bookmarkAdd', { id: item.id });
+    await this.call(item.bookmarked ? 'bookmarkDelete' : 'bookmarkAdd', { id: item.id, restrict: SettingsStore.shared.bool('defaultPrivateBookmark') ? 'private' : 'public' });
     this.bookmarks.set(item.id, !item.bookmarked);
   }
   bookmarked(item: Artwork): boolean { return this.bookmarks.get(item.id) ?? item.bookmarked; }
@@ -195,7 +204,7 @@ export class Client {
   novelBookmarked(novel: Novel): boolean { return this.bookmarks.get('novel:' + novel.id) ?? novel.bookmarked ?? false; }
   async bookmarkNovel(novel: Novel): Promise<void> {
     const bookmarked = this.novelBookmarked(novel);
-    await this.call(bookmarked ? 'novelBookmarkDelete' : 'novelBookmarkAdd', { id: novel.id });
+    await this.call(bookmarked ? 'novelBookmarkDelete' : 'novelBookmarkAdd', { id: novel.id, restrict: SettingsStore.shared.bool('defaultPrivateBookmark') ? 'private' : 'public' });
     this.bookmarks.set('novel:' + novel.id, !bookmarked);
   }
   async webProfile(profile: UserProfile, language: string): Promise<UserProfile> {
@@ -207,6 +216,40 @@ export class Client {
   }
   async reportUser(id: string, topicId: number, description: string): Promise<void> {
     await this.call('reportUser', { userId: id, topicId: topicId, description: description });
+  }
+  async activateAccount(id: string): Promise<void> {
+    const token = await Vault.readNamed('account-' + id);
+    if (!token) throw new Error('ACCOUNT_NOT_FOUND');
+    ++this.generation;
+    this.requests.forEach((req: http.HttpRequest) => { req.destroy(); }); this.requests.clear();
+    if (this.authFlight) await this.authFlight.catch(() => {});
+    await Vault.save(token);
+    this.session = undefined; this.savedToken = token; this.deadline = 0; this.premium = undefined;
+    this.bookmarks.clear(); this.follows.clear(); this.followFlights.clear();
+    await this.ensureSession();
+  }
+  async recordHistory(artwork?: Artwork, novel?: Novel): Promise<void> {
+    const owner = this.userId();
+    await HistoryStore.shared.record(owner, artwork, novel);
+    if (!SettingsStore.shared.bool('historyEnabled', true) || !SettingsStore.shared.bool('historyCloudEnabled', true)) return;
+    try {
+      if (!await this.searchPremium() || owner !== this.userId()) return;
+      await this.call(artwork ? 'historyAdd' : 'novelHistoryAdd', { id: artwork?.id ?? novel?.id ?? '' });
+    } catch (_) {}
+  }
+  blockedEntries(kind: string): string[] { return this.users?.entries(this.userId(), kind) ?? []; }
+  async setBlocked(kind: string, value: string, blocked: boolean): Promise<void> {
+    await this.ensureSession(); await this.users?.setEntry(this.userId(), kind, value, blocked);
+  }
+  visibleArtwork(artwork: Artwork): boolean {
+    return !this.blocked(artwork.userId) && !this.blockedEntries('artworks').includes(artwork.id) &&
+      !artwork.tags.some((tag: string) => this.blockedEntries('tags').includes(tag)) &&
+      (SettingsStore.shared.bool('isR18Enabled') || !artwork.xRestrict);
+  }
+  visibleNovel(novel: Novel): boolean {
+    return !this.blocked(novel.userId) && !this.blockedEntries('novels').includes(novel.id) &&
+      !novel.tags.some((tag: string) => this.blockedEntries('tags').includes(tag)) &&
+      (SettingsStore.shared.bool('isR18Enabled') || !novel.xRestrict);
   }
   async profile(userId?: string): Promise<UserProfile> {
     const raw = await this.call('profile', { userId: userId });

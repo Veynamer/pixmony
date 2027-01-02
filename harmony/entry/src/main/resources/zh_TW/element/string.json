@@ -531,6 +531,522 @@
     {
       "name": "copy_to_clipboard",
       "value": "複製到剪貼簿"
+    },
+    {
+      "name": "add",
+      "value": "新增"
+    },
+    {
+      "name": "add_account",
+      "value": "新增帳戶"
+    },
+    {
+      "name": "ai_allow_empty_api_key",
+      "value": "允許空 API Key"
+    },
+    {
+      "name": "ai_allow_empty_api_key_desc",
+      "value": "適用於無需驗證的本機或區域網路模型閘道"
+    },
+    {
+      "name": "ai_api_key",
+      "value": "API Key"
+    },
+    {
+      "name": "ai_endpoint",
+      "value": "介面位址"
+    },
+    {
+      "name": "ai_extra_body",
+      "value": "額外請求參數（JSON）"
+    },
+    {
+      "name": "ai_generation_timeout",
+      "value": "生成逾時"
+    },
+    {
+      "name": "ai_max_concurrent_requests",
+      "value": "最大並行請求數"
+    },
+    {
+      "name": "ai_model",
+      "value": "模型"
+    },
+    {
+      "name": "ai_not_set",
+      "value": "未設定"
+    },
+    {
+      "name": "ai_openai_use_response_api",
+      "value": "使用 Response API"
+    },
+    {
+      "name": "ai_provider",
+      "value": "AI 提供商"
+    },
+    {
+      "name": "ai_provider_claude",
+      "value": "Claude"
+    },
+    {
+      "name": "ai_provider_gemini",
+      "value": "Gemini"
+    },
+    {
+      "name": "ai_provider_openai",
+      "value": "OpenAI"
+    },
+    {
+      "name": "ai_refresh_models",
+      "value": "重新整理模型清單"
+    },
+    {
+      "name": "ai_translation_data_title",
+      "value": "翻譯資料與用量"
+    },
+    {
+      "name": "ai_translation_setting",
+      "value": "AI 翻譯"
+    },
+    {
+      "name": "app_api_proxy_address",
+      "value": "代理網域"
+    },
+    {
+      "name": "app_api_proxy_credentials",
+      "value": "代理可以讀取 App API 的存取權杖。請使用自己控制的服務。"
+    },
+    {
+      "name": "app_language",
+      "value": "應用程式語言"
+    },
+    {
+      "name": "appearance_setting",
+      "value": "外觀"
+    },
+    {
+      "name": "artwork_download_all_originals",
+      "value": "下載全部原圖"
+    },
+    {
+      "name": "artwork_download_clear_selection",
+      "value": "取消全選"
+    },
+    {
+      "name": "artwork_download_pages",
+      "value": "選擇要下載的頁面"
+    },
+    {
+      "name": "artwork_download_selected",
+      "value": "下載所選原圖"
+    },
+    {
+      "name": "auto_hide_preview_controls",
+      "value": "自動隱藏預覽控制項"
+    },
+    {
+      "name": "block_illust",
+      "value": "封鎖插畫"
+    },
+    {
+      "name": "block_novel",
+      "value": "封鎖小說"
+    },
+    {
+      "name": "block_settings",
+      "value": "封鎖"
+    },
+    {
+      "name": "block_tags",
+      "value": "封鎖標籤"
+    },
+    {
+      "name": "browsing_setting",
+      "value": "瀏覽"
+    },
+    {
+      "name": "clear",
+      "value": "清除"
+    },
+    {
+      "name": "clear_cache",
+      "value": "清除快取 (%1$s)"
+    },
+    {
+      "name": "clear_completed_downloads",
+      "value": "清除已完成工作"
+    },
+    {
+      "name": "clear_local_history",
+      "value": "清除本地歷史記錄"
+    },
+    {
+      "name": "confirm",
+      "value": "確認"
+    },
+    {
+      "name": "data_storage_title",
+      "value": "資料與儲存空間"
+    },
+    {
+      "name": "default_private_bookmark",
+      "value": "預設私人收藏"
+    },
+    {
+      "name": "default_search_sort",
+      "value": "預設搜尋排序"
+    },
+    {
+      "name": "default_search_target",
+      "value": "預設搜尋範圍"
+    },
+    {
+      "name": "download_add_to_queue",
+      "value": "新增到下載隊列"
+    },
+    {
+      "name": "download_max_concurrent_title",
+      "value": "並行下載數量"
+    },
+    {
+      "name": "download_no_new_tasks",
+      "value": "沒有新的下載工作"
+    },
+    {
+      "name": "download_settings_title",
+      "value": "下載"
+    },
+    {
+      "name": "download_single_folder_by_user_desc",
+      "value": "為每個繪師創建單獨的資料夾儲存其作品"
+    },
+    {
+      "name": "download_single_folder_by_user_title",
+      "value": "單獨資料夾"
+    },
+    {
+      "name": "download_status_failed",
+      "value": "失敗"
+    },
+    {
+      "name": "download_status_paused",
+      "value": "已暫停"
+    },
+    {
+      "name": "download_status_pending",
+      "value": "排隊中"
+    },
+    {
+      "name": "download_status_running",
+      "value": "進行中"
+    },
+    {
+      "name": "download_status_success",
+      "value": "已完成"
+    },
+    {
+      "name": "downloads_title",
+      "value": "下載管理"
+    },
+    {
+      "name": "enable_cloud_history",
+      "value": "啟用雲端歷史記錄"
+    },
+    {
+      "name": "enable_cloud_history_desc",
+      "value": "關閉後不會讀取或寫入 Pixiv 雲端歷史，僅保留本地記錄"
+    },
+    {
+      "name": "enable_history",
+      "value": "啟用歷史記錄"
+    },
+    {
+      "name": "enable_history_desc",
+      "value": "關閉後不會記錄插畫或小說瀏覽歷史"
+    },
+    {
+      "name": "export_data",
+      "value": "匯出數據"
+    },
+    {
+      "name": "export_token",
+      "value": "匯出 Token"
+    },
+    {
+      "name": "file_name_format_reset",
+      "value": "恢復預設"
+    },
+    {
+      "name": "file_name_format_title",
+      "value": "儲存格式"
+    },
+    {
+      "name": "font_size",
+      "value": "字型大小"
+    },
+    {
+      "name": "fullscreen_click_paging_mode",
+      "value": "點擊翻頁方式"
+    },
+    {
+      "name": "fullscreen_image_quality",
+      "value": "全螢幕預覽畫質"
+    },
+    {
+      "name": "fullscreen_show_arrow_buttons",
+      "value": "顯示左右翻頁按鈕"
+    },
+    {
+      "name": "history_auto_clean",
+      "value": "自動清理舊記錄"
+    },
+    {
+      "name": "history_max_entries",
+      "value": "本地記錄上限"
+    },
+    {
+      "name": "history_setting",
+      "value": "歷史記錄"
+    },
+    {
+      "name": "history_unlimited",
+      "value": "不限制本地記錄數量"
+    },
+    {
+      "name": "image_server",
+      "value": "圖源"
+    },
+    {
+      "name": "import_data",
+      "value": "匯入數據"
+    },
+    {
+      "name": "line_spacing",
+      "value": "行距"
+    },
+    {
+      "name": "liquid_glass_navigation",
+      "value": "液態玻璃導覽"
+    },
+    {
+      "name": "liquid_glass_navigation_desc",
+      "value": "關閉後使用標準底部導覽列。"
+    },
+    {
+      "name": "network_diagnostic_title",
+      "value": "網路自我檢測"
+    },
+    {
+      "name": "network_setting",
+      "value": "網路"
+    },
+    {
+      "name": "network_system_proxy",
+      "value": "使用系統代理"
+    },
+    {
+      "name": "novel_reader_bold_text",
+      "value": "粗體正文"
+    },
+    {
+      "name": "novel_reader_first_line_indent",
+      "value": "首行縮排"
+    },
+    {
+      "name": "novel_reader_immersive_status_bar",
+      "value": "沉浸狀態列"
+    },
+    {
+      "name": "novel_reader_justified_text",
+      "value": "兩端對齊"
+    },
+    {
+      "name": "novel_reader_keep_screen_on",
+      "value": "螢幕恆亮"
+    },
+    {
+      "name": "novel_reader_setting",
+      "value": "小說閱讀"
+    },
+    {
+      "name": "novel_reader_theme_oled_night",
+      "value": "純黑"
+    },
+    {
+      "name": "novel_reader_theme_paper_white",
+      "value": "紙白"
+    },
+    {
+      "name": "novel_reader_theme_sage",
+      "value": "護眼綠"
+    },
+    {
+      "name": "novel_reader_theme_sepia",
+      "value": "羊皮紙"
+    },
+    {
+      "name": "novel_translation_stick_to_bottom",
+      "value": "翻譯時吸附底部"
+    },
+    {
+      "name": "original_download_description",
+      "value": "原圖以原始位元組儲存，不縮放或重新編碼。預覽畫質不影響儲存檔案。"
+    },
+    {
+      "name": "preview_image_quality",
+      "value": "預覽圖片品質"
+    },
+    {
+      "name": "preview_image_quality_high",
+      "value": "高"
+    },
+    {
+      "name": "preview_image_quality_medium",
+      "value": "中等"
+    },
+    {
+      "name": "preview_image_quality_original",
+      "value": "原圖"
+    },
+    {
+      "name": "privacy_setting",
+      "value": "隱私"
+    },
+    {
+      "name": "r18",
+      "value": "R-18"
+    },
+    {
+      "name": "read_clipboard_on_search",
+      "value": "進入搜尋時讀取剪貼簿"
+    },
+    {
+      "name": "read_clipboard_on_search_desc",
+      "value": "開啟後，進入搜尋頁面時讀取剪貼簿並辨識其中的 Pixiv 連結"
+    },
+    {
+      "name": "remove",
+      "value": "刪除"
+    },
+    {
+      "name": "save_ask_every_time",
+      "value": "每次詢問儲存位置"
+    },
+    {
+      "name": "search_content_type",
+      "value": "圖片類型"
+    },
+    {
+      "name": "search_exclude_gif",
+      "value": "不看 GIF"
+    },
+    {
+      "name": "search_gif_only",
+      "value": "只看 GIF"
+    },
+    {
+      "name": "search_manga_only",
+      "value": "只看漫畫"
+    },
+    {
+      "name": "search_result_display_mode_paged",
+      "value": "手動分頁"
+    },
+    {
+      "name": "search_result_illust_layout",
+      "value": "插畫搜尋結果版面配置"
+    },
+    {
+      "name": "search_series_only",
+      "value": "只看系列小說"
+    },
+    {
+      "name": "search_setting",
+      "value": "搜尋"
+    },
+    {
+      "name": "search_type_all",
+      "value": "全部類型"
+    },
+    {
+      "name": "select_all",
+      "value": "全選"
+    },
+    {
+      "name": "setting",
+      "value": "設定"
+    },
+    {
+      "name": "settings_clear_confirm",
+      "value": "清除所選本機資料？"
+    },
+    {
+      "name": "settings_invalid_value",
+      "value": "請檢查輸入值"
+    },
+    {
+      "name": "settings_restore_confirm",
+      "value": "使用此備份取代設定與本機資料？"
+    },
+    {
+      "name": "settings_section_account",
+      "value": "帳號"
+    },
+    {
+      "name": "settings_section_app",
+      "value": "應用程式"
+    },
+    {
+      "name": "settings_section_content",
+      "value": "內容與體驗"
+    },
+    {
+      "name": "settings_section_general",
+      "value": "一般"
+    },
+    {
+      "name": "skip_existing_downloads",
+      "value": "略過已儲存的原圖"
+    },
+    {
+      "name": "span_count_landscape",
+      "value": "作品展示欄數 (橫屏)"
+    },
+    {
+      "name": "span_count_portrait",
+      "value": "作品展示欄數 (豎屏)"
+    },
+    {
+      "name": "switch_account",
+      "value": "切換帳戶"
+    },
+    {
+      "name": "tap_image_to_open_full_resolution_preview",
+      "value": "點擊圖片開啟全螢幕預覽"
+    },
+    {
+      "name": "theme_dark",
+      "value": "深色"
+    },
+    {
+      "name": "theme_light",
+      "value": "淺色"
+    },
+    {
+      "name": "next_page",
+      "value": "下一頁"
+    },
+    {
+      "name": "previous_page",
+      "value": "上一頁"
+    },
+    {
+      "name": "show_original_text",
+      "value": "顯示原文"
+    },
+    {
+      "name": "translate_novel",
+      "value": "翻譯正文"
     }
   ]
 }

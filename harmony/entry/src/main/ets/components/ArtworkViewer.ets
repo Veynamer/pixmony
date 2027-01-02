@@ -1,3 +1,4 @@
+import { SettingsStore } from '../services/SettingsStore';
 import { ArtworkImage } from './ArtworkImage';
 import { GlassIconButton } from './GlassIconButton';
 
@@ -5,6 +6,8 @@ import { GlassIconButton } from './GlassIconButton';
 struct ZoomableArtwork {
   @Prop src: string = '';
   @Prop original: string = '';
+  @Prop medium: string = '';
+  @Prop quality: string = 'original';
   @Prop @Watch('reset') active: boolean = true;
   onZoom: (zoomed: boolean) => void = () => {};
   @State private zoomScale: number = 1;
@@ -23,9 +26,9 @@ struct ZoomableArtwork {
   build() {
     Stack() {
       Stack() {
-        if (this.active && this.original) {
+        if (this.active && this.original && this.quality === 'original') {
           ArtworkImage({ src: this.original, large: true, original: true })
-        } else { ArtworkImage({ src: this.src, large: true }) }
+        } else { ArtworkImage({ src: this.quality === 'medium' ? (this.medium || this.src) : this.src, large: true }) }
       }.width('100%').height('100%')
         .scale({ x: this.zoomScale, y: this.zoomScale }).translate({ x: this.x, y: this.y })
     }.width('100%').height('100%').clip(true)
@@ -63,6 +66,7 @@ struct ZoomableArtwork {
 export struct ArtworkViewer {
   pages: string[] = [];
   originalPages: string[] = [];
+  mediumPages: string[] = [];
   initialPage: number = 0;
   onClose: () => void = () => {};
   onPageChanged: (index: number) => void = () => {};
@@ -70,25 +74,38 @@ export struct ArtworkViewer {
   @State private zoomed: boolean = false;
   @State private controlsVisible: boolean = true;
   private controlsTimer: number = -1;
+  private viewportWidth: number = 1;
+  private swiper: SwiperController = new SwiperController();
   aboutToAppear(): void { this.selected = this.initialPage; this.showControls(); }
   aboutToDisappear(): void { if (this.controlsTimer !== -1) clearTimeout(this.controlsTimer); }
   private showControls(): void {
     if (this.controlsTimer !== -1) clearTimeout(this.controlsTimer);
     this.controlsVisible = true;
+    if (!SettingsStore.shared.bool('autoHidePreviewControls', true)) return;
     this.controlsTimer = setTimeout(() => { this.controlsVisible = false; this.controlsTimer = -1; }, 3500);
   }
   build() {
     Stack() {
-      Swiper() {
+      Swiper(this.swiper) {
         ForEach(this.pages, (src: string, index: number) => {
           if (Math.abs(index - this.selected) <= 1) {
-            ZoomableArtwork({ src: src, original: this.originalPages[index] ?? '', active: index === this.selected,
+            ZoomableArtwork({ src: src, original: this.originalPages[index] ?? '', medium: this.mediumPages[index] ?? '',
+              quality: SettingsStore.shared.text('fullscreenImageQuality', 'original'), active: index === this.selected,
               onZoom: (value: boolean) => { if (index === this.selected) this.zoomed = value; } })
           } else { Blank().width('100%').height('100%') }
         }, (src: string, index: number) => index.toString() + src)
       }.index(this.selected).loop(false).indicator(false).cachedCount(1).disableSwipe(this.zoomed)
         .onChange((index: number) => { this.selected = index; this.zoomed = false; this.onPageChanged(index); })
         .width('100%').height('100%')
+      if (this.controlsVisible && SettingsStore.shared.bool('fullscreenShowArrowButtons', true) && this.pages.length > 1) {
+        Row() {
+          GlassIconButton({ glyph: $r('sys.symbol.chevron_left'), label: $r('app.string.previous_page'), available: this.selected > 0,
+            onAction: () => { this.swiper.showPrevious(); this.showControls(); } })
+          Blank()
+          GlassIconButton({ glyph: $r('sys.symbol.chevron_right'), label: $r('app.string.next_page'), available: this.selected < this.pages.length - 1,
+            onAction: () => { this.swiper.showNext(); this.showControls(); } })
+        }.width('100%').padding(12).hitTestBehavior(HitTestMode.Transparent)
+      }
       if (this.controlsVisible) {
         Row() {
           GlassIconButton({ glyph: $r('sys.symbol.arrow_left'), label: $r('app.string.close'), onAction: this.onClose })
@@ -103,6 +120,13 @@ export struct ArtworkViewer {
           .transition(TransitionEffect.OPACITY.animation({ duration: 220, curve: Curve.EaseInOut }))
       }
     }.width('100%').height('100%').backgroundColor(Color.Black)
+      .onAreaChange((_old: Area, area: Area) => { this.viewportWidth = Number(area.width); })
+      .onClick((event: ClickEvent) => {
+        if (!this.zoomed && SettingsStore.shared.bool('fullscreenEdgeTap')) {
+          if (event.x < this.viewportWidth * 0.25 && this.selected > 0) this.swiper.showPrevious();
+          else if (event.x > this.viewportWidth * 0.75 && this.selected < this.pages.length - 1) this.swiper.showNext();
+        }
+      })
       .onTouch((event: TouchEvent) => { if (event.type === TouchType.Down) this.showControls(); })
   }
 }

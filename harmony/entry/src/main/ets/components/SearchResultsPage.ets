@@ -1,6 +1,7 @@
 import { HdsNavDestination, HdsNavigationTitleBarOptions, HdsTabs } from '@kit.UIDesignKit';
 import { Artwork, Novel, SearchRoute, SearchFilter } from '../model/Models';
 import { Client } from '../services/Client';
+import { SettingsStore } from '../services/SettingsStore';
 import { SearchStore } from '../services/SearchStore';
 import { glassTabs, glassTitle } from './NativeStyle';
 import { GlassIconButton } from './GlassIconButton';
@@ -45,6 +46,10 @@ export struct SearchResultsPage {
       const premium = await Client.shared.searchPremium();
       if (generation === this.generation) this.premium = premium;
     } catch (_) {}
+  }
+  aboutToAppear(): void {
+    this.filter = { target: SettingsStore.shared.text('defaultSearchTarget', 'partial_match_for_tags'),
+      sort: SettingsStore.shared.text('defaultSearchSort', 'popular_desc'), hideAi: !SettingsStore.shared.bool('searchShowAi'), startDate: '', endDate: '', bookmarkTag: '' };
   }
   private hide(): void { this.active = false; ++this.generation; this.showSheet = false; }
   private openSheet(section: string): void { this.sheet = section; this.showSheet = true; }

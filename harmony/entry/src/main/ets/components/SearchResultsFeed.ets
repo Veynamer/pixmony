@@ -1,6 +1,7 @@
 import { Artwork, UserProfile, Novel, SearchHit, SearchRoute, SearchFilter, RequestArgs, CollectionRoute, WorkSeries } from '../model/Models';
 import { ArtworkSource } from '../model/ArtworkSource';
 import { FeedModel, FeedState } from '../model/FeedModel';
+import { SettingsStore } from '../services/SettingsStore';
 import { Client } from '../services/Client';
 import { ArtworkCard } from './ArtworkCard';
 import { ArtworkImage } from './ArtworkImage';
@@ -27,6 +28,9 @@ export struct SearchResultsFeed {
   @State private cardWidth: number = 160;
   @State private columns: string = '1fr 1fr';
   @State private showTop: boolean = false;
+  @State private pageNumber: number = 0;
+  @State private hasNext: boolean = false;
+  @State private manual: boolean = false;
   @State private singlePage: boolean = false;
   private scroller: Scroller = new Scroller();
   private source: ArtworkSource<SearchHit> = new ArtworkSource<SearchHit>();
@@ -36,14 +40,14 @@ export struct SearchResultsFeed {
     (operation: string, args: RequestArgs) => Client.shared.searchFeed(operation, args),
     (state: FeedState<SearchHit>) => {
       this.busy = state.busy; this.failed = state.failed; this.count = state.items.length;
-      this.singlePage = state.singlePage ?? false;
+      this.singlePage = state.singlePage ?? false; this.hasNext = !!state.next; this.pageNumber = this.model.pageNumber();
       if (this.rows !== state.items) { this.rows = state.items; this.source.replace(state.items); }
       if (!state.busy) this.refreshing = false;
     });
-  aboutToAppear(): void { this.reset(); }
+  aboutToAppear(): void { this.manual = !this.collection && SettingsStore.shared.bool('pagedSearch'); this.model.setManualPaging(this.manual); this.reset(); }
   aboutToDisappear(): void { this.model.dispose(); }
   private syncVisibility(): void {
-    this.model.retain((hit: SearchHit) => !Client.shared.blocked(hit.user?.id ?? hit.artwork?.userId ?? hit.novel?.userId ?? ''));
+    this.model.retain((hit: SearchHit) => hit.artwork ? Client.shared.visibleArtwork(hit.artwork) : hit.novel ? Client.shared.visibleNovel(hit.novel) : !Client.shared.blocked(hit.user?.id ?? ''));
   }
   private activate(): void { this.model.activate(this.active && Client.shared.signedIn()); }
   private reset(): void {
@@ -117,6 +121,15 @@ export struct SearchResultsFeed {
   }
   @Builder
   limitNotice() {
+    if (this.manual && !this.singlePage && this.count > 0) {
+      Row({ space: 12 }) {
+        Button($r('app.string.previous_page')).enabled(this.pageNumber > 1 && !this.busy)
+          .onClick(() => { this.model.previousPage(); this.scroller.scrollEdge(Edge.Top); })
+        Text(this.pageNumber.toString()).layoutWeight(1).textAlign(TextAlign.Center)
+        Button($r('app.string.next_page')).enabled(this.hasNext && !this.busy)
+          .onClick(() => { this.model.nextPage(); this.scroller.scrollEdge(Edge.Top); })
+      }.width('100%').padding(12)
+    }
     if (this.singlePage && this.count > 0) {
       Column({ space: 8 }) {
         Text($r('app.string.popular_preview_paging_unavailable')).fontSize($r('sys.float.ohos_id_text_size_body2'))
@@ -131,7 +144,7 @@ export struct SearchResultsFeed {
         WaterFlow({ scroller: this.scroller, footer: () => { this.limitNotice(); } }) {
           LazyForEach(this.source, (hit: SearchHit) => {
             FlowItem() {
-              if (hit.artwork) { ArtworkCard({ item: hit.artwork, cardWidth: this.cardWidth, compact: true, epoch: this.epoch, onOpen: this.onOpen }) }
+              if (hit.artwork) { ArtworkCard({ item: hit.artwork, cardWidth: this.cardWidth, compact: !SettingsStore.shared.bool('searchOriginalAspect'), epoch: this.epoch, onOpen: this.onOpen }) }
               else if (hit.user) { this.userCard(hit.user) }
               else if (hit.novel) {
                 if (this.collection) { NovelPreviewCard({ novel: hit.novel, epoch: this.epoch, onOpen: this.onNovel, onSeries: this.onSeries }) }
@@ -143,7 +156,8 @@ export struct SearchResultsFeed {
           .contentStartOffset(16).contentEndOffset(80).width('100%').height('100%')
           .onAreaChange((_old: Area, area: Area) => {
             const width = Number(area.width);
-            const count = width >= 840 ? 4 : width >= 600 ? 3 : 2;
+            const preferred = SettingsStore.shared.number(width >= 600 ? 'spanCountLandscape' : 'spanCountPortrait', width >= 600 ? -1 : 2);
+            const count = preferred > 0 ? Math.max(2, Math.min(4, preferred)) : width >= 840 ? 4 : width >= 600 ? 3 : 2;
             const single = this.collection && ['userNovels', 'novelBookmarks', 'novelSeries', 'userSeries'].includes(this.collection.operation);
             this.columns = single ? '1fr' : '1fr '.repeat(count).trim();
             this.cardWidth = single ? width : Math.max(1, (width - (count - 1) * 8) / count);

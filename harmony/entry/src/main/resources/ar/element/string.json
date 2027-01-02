@@ -531,6 +531,522 @@
     {
       "name": "copy_to_clipboard",
       "value": "نسخ إلى الحافظة"
+    },
+    {
+      "name": "add",
+      "value": "إضافة"
+    },
+    {
+      "name": "add_account",
+      "value": "إضافة حساب"
+    },
+    {
+      "name": "ai_allow_empty_api_key",
+      "value": "السماح بمفتاح API فارغ"
+    },
+    {
+      "name": "ai_allow_empty_api_key_desc",
+      "value": "لبوابات النماذج المحلية أو على الشبكة المحلية التي لا تتطلب مصادقة"
+    },
+    {
+      "name": "ai_api_key",
+      "value": "API Key"
+    },
+    {
+      "name": "ai_endpoint",
+      "value": "عنوان الواجهة"
+    },
+    {
+      "name": "ai_extra_body",
+      "value": "معلمات الطلب الإضافية (JSON)"
+    },
+    {
+      "name": "ai_generation_timeout",
+      "value": "مهلة الإنشاء"
+    },
+    {
+      "name": "ai_max_concurrent_requests",
+      "value": "الحد الأقصى للطلبات المتزامنة"
+    },
+    {
+      "name": "ai_model",
+      "value": "النموذج"
+    },
+    {
+      "name": "ai_not_set",
+      "value": "لم يُضبط"
+    },
+    {
+      "name": "ai_openai_use_response_api",
+      "value": "استخدام Response API"
+    },
+    {
+      "name": "ai_provider",
+      "value": "مزود الذكاء الاصطناعي"
+    },
+    {
+      "name": "ai_provider_claude",
+      "value": "Claude"
+    },
+    {
+      "name": "ai_provider_gemini",
+      "value": "Gemini"
+    },
+    {
+      "name": "ai_provider_openai",
+      "value": "OpenAI"
+    },
+    {
+      "name": "ai_refresh_models",
+      "value": "تحديث قائمة النماذج"
+    },
+    {
+      "name": "ai_translation_data_title",
+      "value": "بيانات الترجمة والاستخدام"
+    },
+    {
+      "name": "ai_translation_setting",
+      "value": "الترجمة بالذكاء الاصطناعي"
+    },
+    {
+      "name": "app_api_proxy_address",
+      "value": "نطاق الوكيل"
+    },
+    {
+      "name": "app_api_proxy_credentials",
+      "value": "يمكن للوكيل قراءة رموز الوصول إلى واجهة App API. استخدم خدمة تتحكم فيها أنت."
+    },
+    {
+      "name": "app_language",
+      "value": "لغة التطبيق"
+    },
+    {
+      "name": "appearance_setting",
+      "value": "المظهر"
+    },
+    {
+      "name": "artwork_download_all_originals",
+      "value": "تنزيل جميع الصور الأصلية"
+    },
+    {
+      "name": "artwork_download_clear_selection",
+      "value": "إلغاء تحديد الكل"
+    },
+    {
+      "name": "artwork_download_pages",
+      "value": "اختيار الصفحات المراد تنزيلها"
+    },
+    {
+      "name": "artwork_download_selected",
+      "value": "تنزيل الصور الأصلية المحددة"
+    },
+    {
+      "name": "auto_hide_preview_controls",
+      "value": "إخفاء عناصر تحكم المعاينة تلقائيا"
+    },
+    {
+      "name": "block_illust",
+      "value": "حظر الرسوم التوضيحية"
+    },
+    {
+      "name": "block_novel",
+      "value": "حظر الروايات"
+    },
+    {
+      "name": "block_settings",
+      "value": "الحظر"
+    },
+    {
+      "name": "block_tags",
+      "value": "حظر العلامات"
+    },
+    {
+      "name": "browsing_setting",
+      "value": "التصفح"
+    },
+    {
+      "name": "clear",
+      "value": "مسح"
+    },
+    {
+      "name": "clear_cache",
+      "value": "مسح ذاكرة التخزين المؤقت (%1$s)"
+    },
+    {
+      "name": "clear_completed_downloads",
+      "value": "مسح التنزيلات المكتملة"
+    },
+    {
+      "name": "clear_local_history",
+      "value": "مسح السجل المحلي"
+    },
+    {
+      "name": "confirm",
+      "value": "تأكيد"
+    },
+    {
+      "name": "data_storage_title",
+      "value": "البيانات والتخزين"
+    },
+    {
+      "name": "default_private_bookmark",
+      "value": "إشارة مرجعية خاصة افتراضية"
+    },
+    {
+      "name": "default_search_sort",
+      "value": "ترتيب البحث الافتراضي"
+    },
+    {
+      "name": "default_search_target",
+      "value": "هدف البحث الافتراضي"
+    },
+    {
+      "name": "download_add_to_queue",
+      "value": "إضافة إلى قائمة الانتظار"
+    },
+    {
+      "name": "download_max_concurrent_title",
+      "value": "التنزيلات المتزامنة"
+    },
+    {
+      "name": "download_no_new_tasks",
+      "value": "لا توجد تنزيلات جديدة"
+    },
+    {
+      "name": "download_settings_title",
+      "value": "التنزيلات"
+    },
+    {
+      "name": "download_single_folder_by_user_desc",
+      "value": "إنشاء مجلد منفصل لكل فنان لتخزين أعماله"
+    },
+    {
+      "name": "download_single_folder_by_user_title",
+      "value": "مجلد منفصل"
+    },
+    {
+      "name": "download_status_failed",
+      "value": "فشل"
+    },
+    {
+      "name": "download_status_paused",
+      "value": "متوقف مؤقتًا"
+    },
+    {
+      "name": "download_status_pending",
+      "value": "في الانتظار"
+    },
+    {
+      "name": "download_status_running",
+      "value": "قيد التشغيل"
+    },
+    {
+      "name": "download_status_success",
+      "value": "مكتمل"
+    },
+    {
+      "name": "downloads_title",
+      "value": "مدير التنزيلات"
+    },
+    {
+      "name": "enable_cloud_history",
+      "value": "تفعيل سجل السحابة"
+    },
+    {
+      "name": "enable_cloud_history_desc",
+      "value": "عند التعطيل، لن تتم قراءة أو كتابة سجل Pixiv السحابي، وسيتم الاحتفاظ بالسجل المحلي فقط"
+    },
+    {
+      "name": "enable_history",
+      "value": "تفعيل السجل"
+    },
+    {
+      "name": "enable_history_desc",
+      "value": "عند التعطيل، لن يتم تسجيل مشاهدات الرسوم أو الروايات"
+    },
+    {
+      "name": "export_data",
+      "value": "تصدير البيانات"
+    },
+    {
+      "name": "export_token",
+      "value": "تصدير الرمز"
+    },
+    {
+      "name": "file_name_format_reset",
+      "value": "استعادة القيمة الافتراضية"
+    },
+    {
+      "name": "file_name_format_title",
+      "value": "تنسيق الحفظ"
+    },
+    {
+      "name": "font_size",
+      "value": "حجم الخط"
+    },
+    {
+      "name": "fullscreen_click_paging_mode",
+      "value": "التنقل بالنقر"
+    },
+    {
+      "name": "fullscreen_image_quality",
+      "value": "جودة الصورة بملء الشاشة"
+    },
+    {
+      "name": "fullscreen_show_arrow_buttons",
+      "value": "إظهار أزرار التبديل الجانبية"
+    },
+    {
+      "name": "history_auto_clean",
+      "value": "تنظيف السجلات القديمة تلقائيا"
+    },
+    {
+      "name": "history_max_entries",
+      "value": "حد السجل المحلي"
+    },
+    {
+      "name": "history_setting",
+      "value": "السجل"
+    },
+    {
+      "name": "history_unlimited",
+      "value": "بلا حد للسجل المحلي"
+    },
+    {
+      "name": "image_server",
+      "value": "مصدر الصورة"
+    },
+    {
+      "name": "import_data",
+      "value": "استيراد البيانات"
+    },
+    {
+      "name": "line_spacing",
+      "value": "تباعد الأسطر"
+    },
+    {
+      "name": "liquid_glass_navigation",
+      "value": "التنقّل بتأثير الزجاج السائل"
+    },
+    {
+      "name": "liquid_glass_navigation_desc",
+      "value": "أوقف هذا الخيار لاستخدام شريط التنقّل السفلي القياسي."
+    },
+    {
+      "name": "network_diagnostic_title",
+      "value": "فحص الشبكة"
+    },
+    {
+      "name": "network_setting",
+      "value": "الشبكة"
+    },
+    {
+      "name": "network_system_proxy",
+      "value": "استخدام وكيل النظام"
+    },
+    {
+      "name": "novel_reader_bold_text",
+      "value": "نص عريض"
+    },
+    {
+      "name": "novel_reader_first_line_indent",
+      "value": "مسافة بادئة للسطر الأول"
+    },
+    {
+      "name": "novel_reader_immersive_status_bar",
+      "value": "شريط حالة غامر"
+    },
+    {
+      "name": "novel_reader_justified_text",
+      "value": "ضبط النص"
+    },
+    {
+      "name": "novel_reader_keep_screen_on",
+      "value": "إبقاء الشاشة مضاءة"
+    },
+    {
+      "name": "novel_reader_setting",
+      "value": "قارئ الروايات"
+    },
+    {
+      "name": "novel_reader_theme_oled_night",
+      "value": "ليلي أسود"
+    },
+    {
+      "name": "novel_reader_theme_paper_white",
+      "value": "ورقي"
+    },
+    {
+      "name": "novel_reader_theme_sage",
+      "value": "أخضر هادئ"
+    },
+    {
+      "name": "novel_reader_theme_sepia",
+      "value": "بني دافئ"
+    },
+    {
+      "name": "novel_translation_stick_to_bottom",
+      "value": "التثبيت في الأسفل أثناء الترجمة"
+    },
+    {
+      "name": "original_download_description",
+      "value": "تُحفظ الملفات الأصلية دون تغيير الحجم أو إعادة الترميز. لا تؤثر جودة المعاينة على الحفظ."
+    },
+    {
+      "name": "preview_image_quality",
+      "value": "جودة صورة المعاينة"
+    },
+    {
+      "name": "preview_image_quality_high",
+      "value": "عالية"
+    },
+    {
+      "name": "preview_image_quality_medium",
+      "value": "متوسطة"
+    },
+    {
+      "name": "preview_image_quality_original",
+      "value": "أصلية"
+    },
+    {
+      "name": "privacy_setting",
+      "value": "الخصوصية"
+    },
+    {
+      "name": "r18",
+      "value": "R-18"
+    },
+    {
+      "name": "read_clipboard_on_search",
+      "value": "قراءة الحافظة عند فتح البحث"
+    },
+    {
+      "name": "read_clipboard_on_search_desc",
+      "value": "عند التفعيل، تقرأ شاشة البحث الحافظة وتكتشف روابط Pixiv الموجودة فيها"
+    },
+    {
+      "name": "remove",
+      "value": "حذف"
+    },
+    {
+      "name": "save_ask_every_time",
+      "value": "السؤال عن مكان الحفظ"
+    },
+    {
+      "name": "search_content_type",
+      "value": "نوع العمل"
+    },
+    {
+      "name": "search_exclude_gif",
+      "value": "استبعاد GIF"
+    },
+    {
+      "name": "search_gif_only",
+      "value": "GIF فقط"
+    },
+    {
+      "name": "search_manga_only",
+      "value": "المانغا فقط"
+    },
+    {
+      "name": "search_result_display_mode_paged",
+      "value": "التنقل اليدوي بين الصفحات"
+    },
+    {
+      "name": "search_result_illust_layout",
+      "value": "تخطيط نتائج البحث عن الرسوم التوضيحية"
+    },
+    {
+      "name": "search_series_only",
+      "value": "سلاسل الروايات فقط"
+    },
+    {
+      "name": "search_setting",
+      "value": "البحث"
+    },
+    {
+      "name": "search_type_all",
+      "value": "جميع الأنواع"
+    },
+    {
+      "name": "select_all",
+      "value": "تحديد الكل"
+    },
+    {
+      "name": "setting",
+      "value": "الإعدادات"
+    },
+    {
+      "name": "settings_clear_confirm",
+      "value": "مسح البيانات المحلية المحددة؟"
+    },
+    {
+      "name": "settings_invalid_value",
+      "value": "تحقق من القيمة المدخلة"
+    },
+    {
+      "name": "settings_restore_confirm",
+      "value": "استبدال الإعدادات والبيانات المحلية من هذه النسخة؟"
+    },
+    {
+      "name": "settings_section_account",
+      "value": "الحساب"
+    },
+    {
+      "name": "settings_section_app",
+      "value": "التطبيق"
+    },
+    {
+      "name": "settings_section_content",
+      "value": "المحتوى وتجربة الاستخدام"
+    },
+    {
+      "name": "settings_section_general",
+      "value": "عام"
+    },
+    {
+      "name": "skip_existing_downloads",
+      "value": "تخطي النسخ الأصلية المحفوظة"
+    },
+    {
+      "name": "span_count_landscape",
+      "value": "أعمدة العرض (أفقي)"
+    },
+    {
+      "name": "span_count_portrait",
+      "value": "أعمدة العرض (رأسي)"
+    },
+    {
+      "name": "switch_account",
+      "value": "تبديل الحساب"
+    },
+    {
+      "name": "tap_image_to_open_full_resolution_preview",
+      "value": "انقر على الصورة لفتح معاينة بملء الشاشة"
+    },
+    {
+      "name": "theme_dark",
+      "value": "داكن"
+    },
+    {
+      "name": "theme_light",
+      "value": "فاتح"
+    },
+    {
+      "name": "next_page",
+      "value": "الصفحة التالية"
+    },
+    {
+      "name": "previous_page",
+      "value": "الصفحة السابقة"
+    },
+    {
+      "name": "show_original_text",
+      "value": "إظهار النص الأصلي"
+    },
+    {
+      "name": "translate_novel",
+      "value": "ترجمة النص"
     }
   ]
 }

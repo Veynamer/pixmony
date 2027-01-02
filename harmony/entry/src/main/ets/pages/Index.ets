@@ -6,6 +6,12 @@ import { Feed } from '../components/Feed';
 import { Account } from '../components/Account';
 import { Detail } from '../components/Detail';
 import { UserPage, UserRoute } from '../components/UserPage';
+import { SettingsPage } from '../components/SettingsPage';
+import { SettingsDataPage } from '../components/SettingsDataPage';
+import { SettingsStore } from '../services/SettingsStore';
+import { Client } from '../services/Client';
+import { AppData } from '../services/AppData';
+import { HistoryStore } from '../services/HistoryStore';
 import { About } from '../components/About';
 import { glassTabs, glassTitle } from '../components/NativeStyle';
 import { GlassIconButton } from '../components/GlassIconButton';
@@ -37,6 +43,9 @@ struct Index {
   @State private titleBottom: number = 0;
   @State private sectionsBottom: number = 0;
   @State private contentTop: number = 0;
+  private settingsChanged: () => void = () => { ++this.epoch; };
+  aboutToAppear(): void { SettingsStore.shared.onChange(this.settingsChanged); }
+  aboutToDisappear(): void { SettingsStore.shared.offChange(this.settingsChanged); }
   private open(item: Artwork): void { this.paths.pushPath({ name: 'artwork', param: item }); }
   private search(word: string): void {
     this.paths.pushPath({ name: 'searchResults', param: { word: word, kind: 'illust', byId: false } as SearchRoute });
@@ -62,6 +71,42 @@ struct Index {
     const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
     try { await context.startAbility({ action: 'ohos.want.action.viewData', uri: url, entities: ['entity.system.browsable'] }); }
     catch (_) { this.getUIContext().getPromptAction().showToast({ message: $r('app.string.request_failed') }); }
+  }
+  private async settingAction(action: string): Promise<void> {
+    const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+    try {
+      if (action === 'addAccount') { this.paths.pushPath({ name: 'login' }); return; }
+      if (action === 'switchAccount') { this.paths.pushPath({ name: 'settingsData', param: 'accounts' }); return; }
+      if (action === 'exportToken') { await AppData.exportToken(context); return; }
+      if (action === 'exportData') { await AppData.exportBackup(context); return; }
+      if (action === 'importData') {
+        const backup = await AppData.readBackup(context); if (!backup) return;
+        this.getUIContext().showAlertDialog({ title: $r('app.string.import_data'), message: $r('app.string.settings_restore_confirm'),
+          primaryButton: { value: $r('app.string.cancel'), action: () => {} },
+          secondaryButton: { value: $r('app.string.confirm'), action: () => {
+            AppData.restore(backup).then(() => { ++this.epoch; }).catch(() => this.settingFailed());
+          } } }); return;
+      }
+      if (action === 'clearHistory' || action === 'logout' || action === 'clearCache') {
+        this.getUIContext().showAlertDialog({ title: action === 'logout' ? $r('app.string.sign_out') : $r('app.string.clear'),
+          message: action === 'logout' ? $r('app.string.sign_out_confirm') : $r('app.string.settings_clear_confirm'),
+          primaryButton: { value: $r('app.string.cancel'), action: () => {} },
+          secondaryButton: { value: $r('app.string.confirm'), action: () => { this.confirmedSettingAction(action); } } }); return;
+      }
+      this.paths.pushPath({ name: 'settingsData', param: action });
+    } catch (_) { this.settingFailed(); }
+  }
+  private settingFailed(): void { this.getUIContext().getPromptAction().showToast({ message: $r('app.string.request_failed') }); }
+  private async confirmedSettingAction(action: string): Promise<void> {
+    try {
+      if (action === 'clearHistory') await HistoryStore.shared.replace(Client.shared.userId(), []);
+      else if (action === 'logout') { await Client.shared.logout(); this.paths.clear(); }
+      else if (action === 'clearCache') {
+        const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
+        await AppData.clearCache(context);
+      }
+      ++this.epoch;
+    } catch (_) { this.settingFailed(); }
   }
   private switchSection(index: number): void {
     if (index === this.section) { return; }
@@ -131,6 +176,13 @@ struct Index {
   destination(name: string, param?: Object) {
     if (name === 'login') {
       WebLogin({ onComplete: () => { this.paths.pop(); ++this.epoch; } })
+    } else if (name === 'settings') {
+      SettingsPage({ section: param as string || '', onNavigate: (section: string) => this.paths.pushPath({ name: 'settings', param: section }),
+        onAction: (action: string) => { this.settingAction(action); } })
+    } else if (name === 'settingsData') {
+      SettingsDataPage({ mode: param as string, onOpen: (item: Artwork) => this.open(item),
+        onNovel: (novel: Novel) => this.paths.pushPath({ name: 'novel', param: novel }),
+        onLogin: () => this.paths.pushPath({ name: 'login' }), onChanged: () => { ++this.epoch; } })
     } else if (name === 'artwork') {
       Detail({ item: param as Artwork, onBookmarkChanged: () => { ++this.epoch; },
         onBack: () => this.paths.pop(), onHome: () => { this.paths.clear(); this.selected = 0; },
@@ -201,13 +253,14 @@ struct Index {
             Account({ scroller: this.account, topInset: this.headerGap() + 16, epoch: this.epoch, active: this.selected === 4,
               onProfile: (id: string, name: string) => this.paths.pushPath({ name: 'user', param: { id: id, name: name } as UserRoute }),
               onBookmarks: () => this.paths.pushPath({ name: 'bookmarks' }), onFollowing: () => { this.selected = 2; },
+              onSettings: () => this.paths.pushPath({ name: 'settings', param: '' }),
               onAbout: () => this.paths.pushPath({ name: 'about' }), onWebLogin: () => this.paths.pushPath({ name: 'login' }),
               onChanged: () => {
                 this.paths.clear(); ++this.epoch;
               } })
           }.clip(false).tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.person')) }, $r('app.string.account')))
         }.barOverlap(true).vertical(false).animationDuration(TAB_TRANSITION_MS)
-          .barFloatingStyle(glassTabs(8))
+          .barFloatingStyle(SettingsStore.shared.bool('liquidGlassNavigation', true) ? glassTabs(8) : undefined)
           .onChange((index: number) => { this.selected = index; }).width('100%').height('100%').clip(false)
         if (this.selected === 0) {
           GlassIconButton({ glyph: $r('sys.symbol.bookmark'), label: $r('app.string.bookmarks'), buttonSize: 56,

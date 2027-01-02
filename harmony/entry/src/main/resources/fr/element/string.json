@@ -531,6 +531,522 @@
     {
       "name": "copy_to_clipboard",
       "value": "Copier dans le presse-papiers"
+    },
+    {
+      "name": "add",
+      "value": "Ajouter"
+    },
+    {
+      "name": "add_account",
+      "value": "Ajouter un compte"
+    },
+    {
+      "name": "ai_allow_empty_api_key",
+      "value": "Autoriser une clé API vide"
+    },
+    {
+      "name": "ai_allow_empty_api_key_desc",
+      "value": "Pour les passerelles de modèles locales ou LAN sans authentification"
+    },
+    {
+      "name": "ai_api_key",
+      "value": "API Key"
+    },
+    {
+      "name": "ai_endpoint",
+      "value": "Adresse du point de terminaison"
+    },
+    {
+      "name": "ai_extra_body",
+      "value": "Paramètres de requête supplémentaires (JSON)"
+    },
+    {
+      "name": "ai_generation_timeout",
+      "value": "Délai de génération"
+    },
+    {
+      "name": "ai_max_concurrent_requests",
+      "value": "Nombre maximal de requêtes simultanées"
+    },
+    {
+      "name": "ai_model",
+      "value": "Modèle"
+    },
+    {
+      "name": "ai_not_set",
+      "value": "Non définie"
+    },
+    {
+      "name": "ai_openai_use_response_api",
+      "value": "Utiliser Response API"
+    },
+    {
+      "name": "ai_provider",
+      "value": "Fournisseur IA"
+    },
+    {
+      "name": "ai_provider_claude",
+      "value": "Claude"
+    },
+    {
+      "name": "ai_provider_gemini",
+      "value": "Gemini"
+    },
+    {
+      "name": "ai_provider_openai",
+      "value": "OpenAI"
+    },
+    {
+      "name": "ai_refresh_models",
+      "value": "Actualiser la liste des modèles"
+    },
+    {
+      "name": "ai_translation_data_title",
+      "value": "Données de traduction et utilisation"
+    },
+    {
+      "name": "ai_translation_setting",
+      "value": "Traduction IA"
+    },
+    {
+      "name": "app_api_proxy_address",
+      "value": "Domaine du proxy"
+    },
+    {
+      "name": "app_api_proxy_credentials",
+      "value": "Le proxy peut lire les jetons d’accès à l’API de l’application. Utilisez un service que vous contrôlez."
+    },
+    {
+      "name": "app_language",
+      "value": "Langue de l'application"
+    },
+    {
+      "name": "appearance_setting",
+      "value": "Apparence"
+    },
+    {
+      "name": "artwork_download_all_originals",
+      "value": "Télécharger toutes les images originales"
+    },
+    {
+      "name": "artwork_download_clear_selection",
+      "value": "Tout désélectionner"
+    },
+    {
+      "name": "artwork_download_pages",
+      "value": "Choisir les pages à télécharger"
+    },
+    {
+      "name": "artwork_download_selected",
+      "value": "Télécharger les images originales sélectionnées"
+    },
+    {
+      "name": "auto_hide_preview_controls",
+      "value": "Masquer automatiquement les contrôles d'aperçu"
+    },
+    {
+      "name": "block_illust",
+      "value": "Bloquer les illustrations"
+    },
+    {
+      "name": "block_novel",
+      "value": "Bloquer les romans"
+    },
+    {
+      "name": "block_settings",
+      "value": "Blocage"
+    },
+    {
+      "name": "block_tags",
+      "value": "Bloquer les tags"
+    },
+    {
+      "name": "browsing_setting",
+      "value": "Navigation"
+    },
+    {
+      "name": "clear",
+      "value": "Effacer"
+    },
+    {
+      "name": "clear_cache",
+      "value": "Vider le cache (%1$s)"
+    },
+    {
+      "name": "clear_completed_downloads",
+      "value": "Effacer les téléchargements terminés"
+    },
+    {
+      "name": "clear_local_history",
+      "value": "Effacer l'historique local"
+    },
+    {
+      "name": "confirm",
+      "value": "Confirmer"
+    },
+    {
+      "name": "data_storage_title",
+      "value": "Données et stockage"
+    },
+    {
+      "name": "default_private_bookmark",
+      "value": "Signet privé par défaut"
+    },
+    {
+      "name": "default_search_sort",
+      "value": "Tri de recherche par défaut"
+    },
+    {
+      "name": "default_search_target",
+      "value": "Cible de recherche par défaut"
+    },
+    {
+      "name": "download_add_to_queue",
+      "value": "Ajouter à la file d'attente"
+    },
+    {
+      "name": "download_max_concurrent_title",
+      "value": "Téléchargements simultanés"
+    },
+    {
+      "name": "download_no_new_tasks",
+      "value": "Aucun nouveau téléchargement"
+    },
+    {
+      "name": "download_settings_title",
+      "value": "Téléchargements"
+    },
+    {
+      "name": "download_single_folder_by_user_desc",
+      "value": "Créer un dossier séparé pour chaque artiste pour stocker ses œuvres"
+    },
+    {
+      "name": "download_single_folder_by_user_title",
+      "value": "Dossier séparé"
+    },
+    {
+      "name": "download_status_failed",
+      "value": "Échec"
+    },
+    {
+      "name": "download_status_paused",
+      "value": "En pause"
+    },
+    {
+      "name": "download_status_pending",
+      "value": "En attente"
+    },
+    {
+      "name": "download_status_running",
+      "value": "En cours"
+    },
+    {
+      "name": "download_status_success",
+      "value": "Terminé"
+    },
+    {
+      "name": "downloads_title",
+      "value": "Gestionnaire de téléchargement"
+    },
+    {
+      "name": "enable_cloud_history",
+      "value": "Activer l'historique cloud"
+    },
+    {
+      "name": "enable_cloud_history_desc",
+      "value": "Si désactivé, l'historique cloud Pixiv ne sera ni lu ni écrit ; seul l'historique local sera conservé"
+    },
+    {
+      "name": "enable_history",
+      "value": "Activer l'historique"
+    },
+    {
+      "name": "enable_history_desc",
+      "value": "Si désactivé, les vues d'illustrations et de romans ne seront pas enregistrées"
+    },
+    {
+      "name": "export_data",
+      "value": "Exporter les données"
+    },
+    {
+      "name": "export_token",
+      "value": "Exporter le Token"
+    },
+    {
+      "name": "file_name_format_reset",
+      "value": "Rétablir la valeur par défaut"
+    },
+    {
+      "name": "file_name_format_title",
+      "value": "Format d'enregistrement"
+    },
+    {
+      "name": "font_size",
+      "value": "Taille de police"
+    },
+    {
+      "name": "fullscreen_click_paging_mode",
+      "value": "Navigation au clic"
+    },
+    {
+      "name": "fullscreen_image_quality",
+      "value": "Qualité en plein écran"
+    },
+    {
+      "name": "fullscreen_show_arrow_buttons",
+      "value": "Afficher les flèches de navigation"
+    },
+    {
+      "name": "history_auto_clean",
+      "value": "Nettoyer automatiquement les anciens enregistrements"
+    },
+    {
+      "name": "history_max_entries",
+      "value": "Limite d'historique local"
+    },
+    {
+      "name": "history_setting",
+      "value": "Historique"
+    },
+    {
+      "name": "history_unlimited",
+      "value": "Aucune limite d'historique local"
+    },
+    {
+      "name": "image_server",
+      "value": "Source d'image"
+    },
+    {
+      "name": "import_data",
+      "value": "Importer les données"
+    },
+    {
+      "name": "line_spacing",
+      "value": "Interligne"
+    },
+    {
+      "name": "liquid_glass_navigation",
+      "value": "Navigation Liquid Glass"
+    },
+    {
+      "name": "liquid_glass_navigation_desc",
+      "value": "Désactivez cette option pour utiliser la barre de navigation inférieure standard."
+    },
+    {
+      "name": "network_diagnostic_title",
+      "value": "Diagnostic réseau"
+    },
+    {
+      "name": "network_setting",
+      "value": "Réseau"
+    },
+    {
+      "name": "network_system_proxy",
+      "value": "Utiliser le proxy système"
+    },
+    {
+      "name": "novel_reader_bold_text",
+      "value": "Texte en gras"
+    },
+    {
+      "name": "novel_reader_first_line_indent",
+      "value": "Retrait de première ligne"
+    },
+    {
+      "name": "novel_reader_immersive_status_bar",
+      "value": "Barre d'état immersive"
+    },
+    {
+      "name": "novel_reader_justified_text",
+      "value": "Texte justifié"
+    },
+    {
+      "name": "novel_reader_keep_screen_on",
+      "value": "Garder l'écran allumé"
+    },
+    {
+      "name": "novel_reader_setting",
+      "value": "Lecteur de romans"
+    },
+    {
+      "name": "novel_reader_theme_oled_night",
+      "value": "Nuit OLED"
+    },
+    {
+      "name": "novel_reader_theme_paper_white",
+      "value": "Papier"
+    },
+    {
+      "name": "novel_reader_theme_sage",
+      "value": "Sauge"
+    },
+    {
+      "name": "novel_reader_theme_sepia",
+      "value": "Sépia"
+    },
+    {
+      "name": "novel_translation_stick_to_bottom",
+      "value": "Suivre le bas pendant la traduction"
+    },
+    {
+      "name": "original_download_description",
+      "value": "Les originaux sont enregistrés sans redimensionnement ni réencodage. La qualité de l’aperçu ne les affecte pas."
+    },
+    {
+      "name": "preview_image_quality",
+      "value": "Qualité de l'image d'aperçu"
+    },
+    {
+      "name": "preview_image_quality_high",
+      "value": "Élevée"
+    },
+    {
+      "name": "preview_image_quality_medium",
+      "value": "Moyenne"
+    },
+    {
+      "name": "preview_image_quality_original",
+      "value": "Originale"
+    },
+    {
+      "name": "privacy_setting",
+      "value": "Confidentialité"
+    },
+    {
+      "name": "r18",
+      "value": "R-18"
+    },
+    {
+      "name": "read_clipboard_on_search",
+      "value": "Lire le presse-papiers à l’ouverture de la recherche"
+    },
+    {
+      "name": "read_clipboard_on_search_desc",
+      "value": "Lorsque cette option est activée, l’écran de recherche lit le presse-papiers et y détecte les liens Pixiv"
+    },
+    {
+      "name": "remove",
+      "value": "Supprimer"
+    },
+    {
+      "name": "save_ask_every_time",
+      "value": "Demander où enregistrer"
+    },
+    {
+      "name": "search_content_type",
+      "value": "Type d'image"
+    },
+    {
+      "name": "search_exclude_gif",
+      "value": "Exclure les GIF"
+    },
+    {
+      "name": "search_gif_only",
+      "value": "GIF uniquement"
+    },
+    {
+      "name": "search_manga_only",
+      "value": "Mangas uniquement"
+    },
+    {
+      "name": "search_result_display_mode_paged",
+      "value": "Pagination manuelle"
+    },
+    {
+      "name": "search_result_illust_layout",
+      "value": "Disposition des résultats de recherche d’illustrations"
+    },
+    {
+      "name": "search_series_only",
+      "value": "Séries de romans uniquement"
+    },
+    {
+      "name": "search_setting",
+      "value": "Recherche"
+    },
+    {
+      "name": "search_type_all",
+      "value": "Tous les types"
+    },
+    {
+      "name": "select_all",
+      "value": "Tout sélectionner"
+    },
+    {
+      "name": "setting",
+      "value": "Paramètres"
+    },
+    {
+      "name": "settings_clear_confirm",
+      "value": "Effacer les données locales sélectionnées ?"
+    },
+    {
+      "name": "settings_invalid_value",
+      "value": "Vérifiez la valeur saisie"
+    },
+    {
+      "name": "settings_restore_confirm",
+      "value": "Remplacer les réglages et les données locales par cette sauvegarde ?"
+    },
+    {
+      "name": "settings_section_account",
+      "value": "Compte"
+    },
+    {
+      "name": "settings_section_app",
+      "value": "Application"
+    },
+    {
+      "name": "settings_section_content",
+      "value": "Contenu et expérience"
+    },
+    {
+      "name": "settings_section_general",
+      "value": "Général"
+    },
+    {
+      "name": "skip_existing_downloads",
+      "value": "Ignorer les originaux enregistrés"
+    },
+    {
+      "name": "span_count_landscape",
+      "value": "Colonnes d'œuvres (Paysage)"
+    },
+    {
+      "name": "span_count_portrait",
+      "value": "Colonnes d'œuvres (Portrait)"
+    },
+    {
+      "name": "switch_account",
+      "value": "Changer de compte"
+    },
+    {
+      "name": "tap_image_to_open_full_resolution_preview",
+      "value": "Toucher l'image pour ouvrir l'aperçu plein écran"
+    },
+    {
+      "name": "theme_dark",
+      "value": "Sombre"
+    },
+    {
+      "name": "theme_light",
+      "value": "Clair"
+    },
+    {
+      "name": "next_page",
+      "value": "Page suivante"
+    },
+    {
+      "name": "previous_page",
+      "value": "Page précédente"
+    },
+    {
+      "name": "show_original_text",
+      "value": "Afficher le texte original"
+    },
+    {
+      "name": "translate_novel",
+      "value": "Traduire le texte principal"
     }
   ]
 }

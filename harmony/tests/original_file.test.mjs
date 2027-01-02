@@ -13,6 +13,7 @@ async function fixture(t) {
   const handles = new Set();
   let writeError = false;
   const platform = {
+    SettingsStore: { shared: { text: (_key, fallback) => fallback, bool: (_key, fallback) => fallback } },
     fileIo: {
       OpenMode: { CREATE: fs.constants.O_CREAT, READ_WRITE: fs.constants.O_RDWR, TRUNC: fs.constants.O_TRUNC },
       openSync: (path, flags) => {
@@ -52,7 +53,7 @@ async function fixture(t) {
   const source = (await readFile(new URL('../entry/src/main/ets/services/OriginalFile.ets', import.meta.url), 'utf8'))
     .replace(/^import .*;\n/gm, '');
   const modulePath = join(directory, 'OriginalFile.ts');
-  await writeFile(modulePath, 'const { http, fileIo } = globalThis[' + JSON.stringify(key) + '];\n' + source);
+  await writeFile(modulePath, 'const { http, fileIo, SettingsStore } = globalThis[' + JSON.stringify(key) + '];\n' + source);
   const { OriginalFile } = await import(pathToFileURL(modulePath).href);
   t.after(async () => {
     assert.equal(handles.size, 0, 'every file descriptor must close');
@@ -120,4 +121,11 @@ test('cancel settles immediately and a late old response cannot corrupt retry', 
   const path = await next;
   assert.equal(await readFile(path, 'utf8'), 'new original');
   assert.equal((await f.files()).length, 1);
+});
+
+test('a truncated response with a declared length is never accepted as an original', async t => {
+  const f = await fixture(t); const pending = f.transfer.fetch(f.directory, url);
+  f.requests[0].emit('headersReceive', { 'Content-Length': '1000' });
+  await complete(f.requests[0], 'partial bytes');
+  await assert.rejects(pending, /IMAGE_HTTP_ERROR/); assert.deepEqual(await f.files(), []);
 });

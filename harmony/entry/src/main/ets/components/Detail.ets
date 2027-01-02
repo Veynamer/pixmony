@@ -1,6 +1,4 @@
 import { HdsNavDestination } from '@kit.UIDesignKit';
-import { common } from '@kit.AbilityKit';
-import { fileIo, picker } from '@kit.CoreFileKit';
 import { LengthMetrics } from '@kit.ArkUI';
 import { Artwork } from '../model/Models';
 import { Client } from '../services/Client';
@@ -9,7 +7,9 @@ import { ArtworkViewer } from './ArtworkViewer';
 import { Caption } from './Caption';
 import { glassTitle } from './NativeStyle';
 import { GlassIconButton } from './GlassIconButton';
-import { OriginalFile } from '../services/OriginalFile';
+import { DownloadQueue } from '../services/DownloadQueue';
+import { SettingsStore } from '../services/SettingsStore';
+import { DownloadSheet } from './DownloadSheet';
 
 @Component
 export struct Detail {
@@ -29,52 +29,51 @@ export struct Detail {
   @State private saving: boolean = false;
   @State private controlsVisible: boolean = true;
   private controlsTimer: number = -1;
-  private download: OriginalFile = new OriginalFile();
+  @State private downloadSheet: boolean = false;
   private sequence: number = 0;
   private lifetime: number = 0;
 
   aboutToAppear(): void { ++this.lifetime; this.saving = false; this.artwork = this.item; this.load(); this.showControls(); }
-  aboutToDisappear(): void { ++this.lifetime; ++this.sequence; this.download.cancel(); this.clearTimer(); }
+  aboutToDisappear(): void { ++this.lifetime; ++this.sequence; this.clearTimer(); }
   private clearTimer(): void {
     if (this.controlsTimer !== -1) { clearTimeout(this.controlsTimer); this.controlsTimer = -1; }
   }
   private showControls(): void {
     this.clearTimer(); this.controlsVisible = true;
+    if (!SettingsStore.shared.bool('autoHidePreviewControls', true)) return;
     this.controlsTimer = setTimeout(() => { this.controlsVisible = false; this.controlsTimer = -1; }, 3500);
   }
   private original(): string { return this.artwork?.originalPages[this.selected] ?? ''; }
-  private async save(): Promise<void> {
-    if (this.saving || this.loading || !this.original()) return;
-    const seq = this.lifetime;
-    const url = this.original();
-    const page = this.selected;
-    let path = '';
-    this.saving = true;
+  private requestDownload(): void {
+    if (this.saving || this.loading || !this.artwork) return;
+    if (this.artwork.pageCount > 1) this.downloadSheet = true; else this.save([0]);
+  }
+  private async save(indices: number[]): Promise<void> {
+    if (this.saving) return;
+    const seq = this.lifetime; this.saving = true; this.downloadSheet = false;
     try {
-      const context = this.getUIContext().getHostContext() as common.UIAbilityContext;
-      path = await this.download.fetch(context.cacheDir, url);
-      if (seq !== this.lifetime) return;
-      const suffix = url.split('?')[0].match(/\.(jpe?g|png|gif|webp)$/i)?.[1] ?? 'jpg';
-      const options = new picker.DocumentSaveOptions();
-      options.newFileNames = ['Pixmony-' + this.item.id + '-p' + page.toString() + '.' + suffix];
-      const targets = await new picker.DocumentViewPicker(context).save(options);
-      if (seq !== this.lifetime || targets.length === 0) return;
-      const target = await fileIo.open(targets[0], fileIo.OpenMode.READ_WRITE);
-      try { await fileIo.copyFile(path, target.fd); } finally { await fileIo.close(target); }
-      if (seq === this.lifetime) this.getUIContext().getPromptAction().showToast({ message: $r('app.string.image_saved') });
+      // 保存前重新获取完整元数据，不复用缩略图缓存或根据文件名猜测原图地址。
+      const page = await Client.shared.feed('detail', { id: this.item.id });
+      const artwork = page.items[0];
+      if (seq !== this.lifetime || !artwork || artwork.id !== this.item.id) return;
+      this.artwork = artwork;
+      const count = await DownloadQueue.shared.enqueue(artwork, indices);
+      if (seq === this.lifetime) this.getUIContext().getPromptAction().showToast({
+        message: count > 0 ? $r('app.string.download_add_to_queue') : $r('app.string.download_no_new_tasks') });
     } catch (_) {
       if (seq === this.lifetime) this.getUIContext().getPromptAction().showToast({ message: $r('app.string.save_failed') });
-    } finally {
-      OriginalFile.remove(path);
-      if (seq === this.lifetime) this.saving = false;
-    }
+    } finally { if (seq === this.lifetime) this.saving = false; }
+  }
+  @Builder
+  downloadPicker() {
+    if (this.artwork) { DownloadSheet({ artwork: this.artwork, onDownload: (pages: number[]) => { this.save(pages); } }) }
   }
   private async load(): Promise<void> {
     const seq = ++this.sequence;
     this.loading = true; this.failed = false;
     try {
       const page = await Client.shared.feed('detail', { id: this.item.id });
-      if (seq === this.sequence && page.items.length > 0) this.artwork = page.items[0];
+      if (seq === this.sequence && page.items.length > 0) { this.artwork = page.items[0]; Client.shared.recordHistory(this.artwork).catch(() => {}); }
     } catch (_) { if (seq === this.sequence) this.failed = true; }
     finally { if (seq === this.sequence) this.loading = false; }
   }
@@ -95,7 +94,7 @@ export struct Detail {
   }
   @Builder
   viewer() {
-    ArtworkViewer({ pages: this.artwork?.pages ?? [], originalPages: this.artwork?.originalPages ?? [], initialPage: this.selected,
+    ArtworkViewer({ pages: this.artwork?.pages ?? [], originalPages: this.artwork?.originalPages ?? [], mediumPages: this.artwork?.mediumPages ?? [], initialPage: this.selected,
       onPageChanged: (index: number) => { this.selected = index; }, onClose: () => { this.fullscreen = false; } })
   }
   @Builder
@@ -108,7 +107,7 @@ export struct Detail {
         GlassIconButton({ glyph: $r('sys.symbol.more'), label: $r('app.string.more_actions') })
           .bindMenu([
             { value: $r('app.string.open_viewer'), action: () => { this.fullscreen = true; } },
-            { value: $r('app.string.download_current'), action: () => this.save() }
+            { value: $r('app.string.download_current'), action: () => { this.save([this.selected]); } }
           ])
       }.width('100%')
       Text((this.selected + 1).toString() + ' / ' + (this.artwork?.pages.length ?? 1).toString())
@@ -120,8 +119,8 @@ export struct Detail {
   @Builder
   actionBar() {
     Row({ space: 4 }) {
-      GlassIconButton({ glyph: $r('sys.symbol.arrow_down_to_line'), label: $r('app.string.download_current'),
-        glass: false, working: this.saving, available: !this.loading && this.original().length > 0, onAction: () => this.save() })
+      GlassIconButton({ glyph: $r('sys.symbol.arrow_down_to_line'), label: $r('app.string.artwork_download_pages'),
+        glass: false, working: this.saving, available: !this.loading && this.original().length > 0, onAction: () => this.requestDownload() })
       GlassIconButton({ glyph: this.artwork?.bookmarked ? $r('sys.symbol.heart_fill') : $r('sys.symbol.heart'),
         label: this.artwork?.bookmarked ? $r('app.string.bookmark_remove') : $r('app.string.bookmark_add'),
         glass: false, marked: this.artwork?.bookmarked ?? false, working: this.busy, available: !this.loading,
@@ -147,7 +146,9 @@ export struct Detail {
                 Swiper() {
                   ForEach(this.artwork.pages, (src: string, index: number) => {
                     if (Math.abs(index - this.selected) <= 1) {
-                      ArtworkImage({ src: src, large: true }).onClick(() => { this.fullscreen = true; })
+                      ArtworkImage({ src: SettingsStore.shared.text('previewImageQuality', 'original') === 'original' ? (this.artwork?.originalPages[index] || src) : SettingsStore.shared.text('previewImageQuality') === 'medium' ? (this.artwork?.mediumPages?.[index] || src) : src,
+                        large: true, original: SettingsStore.shared.text('previewImageQuality', 'original') === 'original' && !!this.artwork?.originalPages[index] })
+                        .onClick(() => { if (SettingsStore.shared.bool('tapImageToOpenFullResolutionPreview', true)) this.fullscreen = true; })
                         .accessibilityText($r('app.string.open_viewer')).focusable(true)
                     } else { Blank().width('100%').height('100%') }
                   }, (src: string, index: number) => index.toString() + src)
@@ -206,6 +207,7 @@ export struct Detail {
       }.width('100%').height('100%')
         .onTouch((event: TouchEvent) => { if (event.type === TouchType.Down) this.showControls(); })
         .bindContentCover($$this.fullscreen, this.viewer)
+        .bindSheet($$this.downloadSheet, this.downloadPicker, { height: SheetSize.LARGE, showClose: true })
     }.titleBar(glassTitle(this.item.title)).hideTitleBar(true)
   }
 }

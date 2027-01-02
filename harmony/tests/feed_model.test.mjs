@@ -101,3 +101,14 @@ test('blocking removes loaded rows while keeping the cursor and pending append',
   assert.deepEqual(h.state.items.map(item => item.id), ['1', '3', '4', '5', '6', '7', '8', '9', '10']);
   assert.equal(h.requests.length, 2);
 });
+
+test('manual paging stops scroll requests, keeps pages separate and reuses previous pages', async () => {
+  const h = harness(); h.model.setManualPaging(true); h.model.activate(true);
+  h.requests[0].resolve(page([1, 2], 'page-2')); await setImmediate();
+  h.model.visible(1); assert.equal(h.requests.length, 1);
+  h.model.nextPage(); h.requests[1].resolve(page([3, 4])); await setImmediate();
+  assert.deepEqual(h.state.items.map(item => item.id), ['3', '4']); assert.equal(h.model.pageNumber(), 2);
+  h.model.previousPage(); assert.deepEqual(h.state.items.map(item => item.id), ['1', '2']);
+  h.model.nextPage(); assert.deepEqual(h.state.items.map(item => item.id), ['3', '4']); assert.equal(h.requests.length, 2);
+  h.model.reset('search', { word: 'new' }); assert.equal(h.model.pageNumber(), 0);
+});

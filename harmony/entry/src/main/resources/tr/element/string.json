@@ -531,6 +531,522 @@
     {
       "name": "copy_to_clipboard",
       "value": "Panoya kopyala"
+    },
+    {
+      "name": "add",
+      "value": "Ekle"
+    },
+    {
+      "name": "add_account",
+      "value": "Hesap ekle"
+    },
+    {
+      "name": "ai_allow_empty_api_key",
+      "value": "Boş API anahtarına izin ver"
+    },
+    {
+      "name": "ai_allow_empty_api_key_desc",
+      "value": "Kimlik doğrulaması gerektirmeyen yerel veya LAN model ağ geçitleri için"
+    },
+    {
+      "name": "ai_api_key",
+      "value": "API Key"
+    },
+    {
+      "name": "ai_endpoint",
+      "value": "Endpoint"
+    },
+    {
+      "name": "ai_extra_body",
+      "value": "Ek istek parametreleri (JSON)"
+    },
+    {
+      "name": "ai_generation_timeout",
+      "value": "Oluşturma zaman aşımı"
+    },
+    {
+      "name": "ai_max_concurrent_requests",
+      "value": "En fazla eşzamanlı istek sayısı"
+    },
+    {
+      "name": "ai_model",
+      "value": "Model"
+    },
+    {
+      "name": "ai_not_set",
+      "value": "Ayarlanmamış"
+    },
+    {
+      "name": "ai_openai_use_response_api",
+      "value": "Response API Kullan"
+    },
+    {
+      "name": "ai_provider",
+      "value": "AI Sağlayıcı"
+    },
+    {
+      "name": "ai_provider_claude",
+      "value": "Claude"
+    },
+    {
+      "name": "ai_provider_gemini",
+      "value": "Gemini"
+    },
+    {
+      "name": "ai_provider_openai",
+      "value": "OpenAI"
+    },
+    {
+      "name": "ai_refresh_models",
+      "value": "Model listesini yenile"
+    },
+    {
+      "name": "ai_translation_data_title",
+      "value": "Çeviri verileri ve kullanım"
+    },
+    {
+      "name": "ai_translation_setting",
+      "value": "AI Çeviri"
+    },
+    {
+      "name": "app_api_proxy_address",
+      "value": "Proxy alan adı"
+    },
+    {
+      "name": "app_api_proxy_credentials",
+      "value": "Proxy, App API erişim belirteçlerini okuyabilir. Kendi denetiminizdeki bir hizmeti kullanın."
+    },
+    {
+      "name": "app_language",
+      "value": "Uygulama Dili"
+    },
+    {
+      "name": "appearance_setting",
+      "value": "Görünüm"
+    },
+    {
+      "name": "artwork_download_all_originals",
+      "value": "Tüm orijinal görselleri indir"
+    },
+    {
+      "name": "artwork_download_clear_selection",
+      "value": "Tüm seçimleri kaldır"
+    },
+    {
+      "name": "artwork_download_pages",
+      "value": "İndirilecek sayfaları seçin"
+    },
+    {
+      "name": "artwork_download_selected",
+      "value": "Seçili orijinal görselleri indir"
+    },
+    {
+      "name": "auto_hide_preview_controls",
+      "value": "Önizleme denetimlerini otomatik gizle"
+    },
+    {
+      "name": "block_illust",
+      "value": "İllüstrasyonları engelle"
+    },
+    {
+      "name": "block_novel",
+      "value": "Romanları engelle"
+    },
+    {
+      "name": "block_settings",
+      "value": "Engelleme"
+    },
+    {
+      "name": "block_tags",
+      "value": "Etiketleri Engelle"
+    },
+    {
+      "name": "browsing_setting",
+      "value": "Göz atma"
+    },
+    {
+      "name": "clear",
+      "value": "Temizle"
+    },
+    {
+      "name": "clear_cache",
+      "value": "Önbelleği temizle %1$s"
+    },
+    {
+      "name": "clear_completed_downloads",
+      "value": "Tamamlanan indirmeleri temizle"
+    },
+    {
+      "name": "clear_local_history",
+      "value": "Yerel geçmişi temizle"
+    },
+    {
+      "name": "confirm",
+      "value": "Onayla"
+    },
+    {
+      "name": "data_storage_title",
+      "value": "Veriler ve depolama"
+    },
+    {
+      "name": "default_private_bookmark",
+      "value": "Varsayılan gizli yer işareti"
+    },
+    {
+      "name": "default_search_sort",
+      "value": "Varsayılan arama sıralaması"
+    },
+    {
+      "name": "default_search_target",
+      "value": "Varsayılan arama hedefi"
+    },
+    {
+      "name": "download_add_to_queue",
+      "value": "İndirme kuyruğuna eklendi"
+    },
+    {
+      "name": "download_max_concurrent_title",
+      "value": "Eşzamanlı indirme sayısı"
+    },
+    {
+      "name": "download_no_new_tasks",
+      "value": "Yeni indirme yok"
+    },
+    {
+      "name": "download_settings_title",
+      "value": "İndirme"
+    },
+    {
+      "name": "download_single_folder_by_user_desc",
+      "value": "Her sanatçının eserlerini saklamak için ayrı bir klasör oluştur"
+    },
+    {
+      "name": "download_single_folder_by_user_title",
+      "value": "Ayrı klasör"
+    },
+    {
+      "name": "download_status_failed",
+      "value": "Başarısız"
+    },
+    {
+      "name": "download_status_paused",
+      "value": "Duraklatıldı"
+    },
+    {
+      "name": "download_status_pending",
+      "value": "Sırada"
+    },
+    {
+      "name": "download_status_running",
+      "value": "Çalışıyor"
+    },
+    {
+      "name": "download_status_success",
+      "value": "Tamamlandı"
+    },
+    {
+      "name": "downloads_title",
+      "value": "İndirme Yöneticisi"
+    },
+    {
+      "name": "enable_cloud_history",
+      "value": "Bulut geçmişini etkinleştir"
+    },
+    {
+      "name": "enable_cloud_history_desc",
+      "value": "Kapalıyken Pixiv bulut geçmişi okunmaz veya yazılmaz; yalnızca yerel geçmiş saklanır"
+    },
+    {
+      "name": "enable_history",
+      "value": "Geçmişi etkinleştir"
+    },
+    {
+      "name": "enable_history_desc",
+      "value": "Kapalıyken illüstrasyon ve roman görüntülemeleri kaydedilmez"
+    },
+    {
+      "name": "export_data",
+      "value": "Verileri dışa aktar"
+    },
+    {
+      "name": "export_token",
+      "value": "Token Dışa Aktar"
+    },
+    {
+      "name": "file_name_format_reset",
+      "value": "Varsayılana sıfırla"
+    },
+    {
+      "name": "file_name_format_title",
+      "value": "Kaydetme formatı"
+    },
+    {
+      "name": "font_size",
+      "value": "Yazı tipi boyutu"
+    },
+    {
+      "name": "fullscreen_click_paging_mode",
+      "value": "Tıklamayla sayfa değiştirme"
+    },
+    {
+      "name": "fullscreen_image_quality",
+      "value": "Tam ekran görüntü kalitesi"
+    },
+    {
+      "name": "fullscreen_show_arrow_buttons",
+      "value": "Sol ve sağ sayfa düğmelerini göster"
+    },
+    {
+      "name": "history_auto_clean",
+      "value": "Eski kayıtları otomatik temizle"
+    },
+    {
+      "name": "history_max_entries",
+      "value": "Yerel geçmiş sınırı"
+    },
+    {
+      "name": "history_setting",
+      "value": "Geçmiş"
+    },
+    {
+      "name": "history_unlimited",
+      "value": "Yerel geçmiş sınırı yok"
+    },
+    {
+      "name": "image_server",
+      "value": "Görsel Kaynağı"
+    },
+    {
+      "name": "import_data",
+      "value": "Verileri içe aktar"
+    },
+    {
+      "name": "line_spacing",
+      "value": "Satır Boşluğu"
+    },
+    {
+      "name": "liquid_glass_navigation",
+      "value": "Liquid Glass efektli gezinme"
+    },
+    {
+      "name": "liquid_glass_navigation_desc",
+      "value": "Standart alt gezinme çubuğunu kullanmak için bu seçeneği kapatın."
+    },
+    {
+      "name": "network_diagnostic_title",
+      "value": "Ağ denetimi"
+    },
+    {
+      "name": "network_setting",
+      "value": "Ağ"
+    },
+    {
+      "name": "network_system_proxy",
+      "value": "Sistem vekilini kullan"
+    },
+    {
+      "name": "novel_reader_bold_text",
+      "value": "Kalın gövde metni"
+    },
+    {
+      "name": "novel_reader_first_line_indent",
+      "value": "İlk satır girintisi"
+    },
+    {
+      "name": "novel_reader_immersive_status_bar",
+      "value": "Tam ekran durum çubuğu"
+    },
+    {
+      "name": "novel_reader_justified_text",
+      "value": "İki yana yasla"
+    },
+    {
+      "name": "novel_reader_keep_screen_on",
+      "value": "Ekranı açık tut"
+    },
+    {
+      "name": "novel_reader_setting",
+      "value": "Roman Okuyucu"
+    },
+    {
+      "name": "novel_reader_theme_oled_night",
+      "value": "OLED Gece"
+    },
+    {
+      "name": "novel_reader_theme_paper_white",
+      "value": "Kağıt"
+    },
+    {
+      "name": "novel_reader_theme_sage",
+      "value": "Adaçayı"
+    },
+    {
+      "name": "novel_reader_theme_sepia",
+      "value": "Sepya"
+    },
+    {
+      "name": "novel_translation_stick_to_bottom",
+      "value": "Çeviri sırasında en alta sabitle"
+    },
+    {
+      "name": "original_download_description",
+      "value": "Özgün dosyalar boyutlandırılmadan ve yeniden kodlanmadan kaydedilir. Önizleme kalitesi kaydı etkilemez."
+    },
+    {
+      "name": "preview_image_quality",
+      "value": "Önizleme görüntü kalitesi"
+    },
+    {
+      "name": "preview_image_quality_high",
+      "value": "Yüksek"
+    },
+    {
+      "name": "preview_image_quality_medium",
+      "value": "Orta"
+    },
+    {
+      "name": "preview_image_quality_original",
+      "value": "Orijinal"
+    },
+    {
+      "name": "privacy_setting",
+      "value": "Gizlilik"
+    },
+    {
+      "name": "r18",
+      "value": "R-18"
+    },
+    {
+      "name": "read_clipboard_on_search",
+      "value": "Arama açılırken panoyu oku"
+    },
+    {
+      "name": "read_clipboard_on_search_desc",
+      "value": "Etkinleştirildiğinde arama ekranı panoyu okur ve içindeki Pixiv bağlantılarını algılar"
+    },
+    {
+      "name": "remove",
+      "value": "Sil"
+    },
+    {
+      "name": "save_ask_every_time",
+      "value": "Kayıt konumunu sor"
+    },
+    {
+      "name": "search_content_type",
+      "value": "Görsel türü"
+    },
+    {
+      "name": "search_exclude_gif",
+      "value": "GIF hariç"
+    },
+    {
+      "name": "search_gif_only",
+      "value": "Yalnızca GIF"
+    },
+    {
+      "name": "search_manga_only",
+      "value": "Yalnızca manga"
+    },
+    {
+      "name": "search_result_display_mode_paged",
+      "value": "Manuel sayfalama"
+    },
+    {
+      "name": "search_result_illust_layout",
+      "value": "İllüstrasyon arama sonuçlarının düzeni"
+    },
+    {
+      "name": "search_series_only",
+      "value": "Yalnızca roman serileri"
+    },
+    {
+      "name": "search_setting",
+      "value": "Arama"
+    },
+    {
+      "name": "search_type_all",
+      "value": "Tüm türler"
+    },
+    {
+      "name": "select_all",
+      "value": "Tümünü seç"
+    },
+    {
+      "name": "setting",
+      "value": "Ayarlar"
+    },
+    {
+      "name": "settings_clear_confirm",
+      "value": "Seçilen yerel veriler temizlensin mi?"
+    },
+    {
+      "name": "settings_invalid_value",
+      "value": "Girilen değeri kontrol edin"
+    },
+    {
+      "name": "settings_restore_confirm",
+      "value": "Ayarlar ve yerel veriler bu yedekle değiştirilsin mi?"
+    },
+    {
+      "name": "settings_section_account",
+      "value": "Hesap"
+    },
+    {
+      "name": "settings_section_app",
+      "value": "Uygulama"
+    },
+    {
+      "name": "settings_section_content",
+      "value": "İçerik ve deneyim"
+    },
+    {
+      "name": "settings_section_general",
+      "value": "Genel"
+    },
+    {
+      "name": "skip_existing_downloads",
+      "value": "Kayıtlı özgünleri atla"
+    },
+    {
+      "name": "span_count_landscape",
+      "value": "Eser sütunları (Yatay)"
+    },
+    {
+      "name": "span_count_portrait",
+      "value": "Eser sütunları (Dikey)"
+    },
+    {
+      "name": "switch_account",
+      "value": "Hesap değiştir"
+    },
+    {
+      "name": "tap_image_to_open_full_resolution_preview",
+      "value": "Tam ekran önizlemeyi açmak için görüntüye dokun"
+    },
+    {
+      "name": "theme_dark",
+      "value": "Koyu"
+    },
+    {
+      "name": "theme_light",
+      "value": "Açık"
+    },
+    {
+      "name": "next_page",
+      "value": "Sonraki sayfa"
+    },
+    {
+      "name": "previous_page",
+      "value": "Önceki sayfa"
+    },
+    {
+      "name": "show_original_text",
+      "value": "Orijinali Göster"
+    },
+    {
+      "name": "translate_novel",
+      "value": "Romanı Çevir"
     }
   ]
 }

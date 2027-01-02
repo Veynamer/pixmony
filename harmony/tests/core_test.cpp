@@ -117,6 +117,20 @@ int main() {
     assert(manga["pages"].size() == 3 && manga["originalPages"].size() == 3);
     assert(manga["pages"][1] == "" && manga["originalPages"][1] == "");
     assert(manga["originalPages"][2] == "https://i.pximg.net/p2.png");
+    // 下载计划只取原图，页码排序去重，不改变 URL 或扩展名。
+    manga["title"] = "A/B:猫"; manga["width"] = 4000; manga["height"] = 6000;
+    auto downloads = DownloadPages({{"artwork", manga}, {"indices", {2, 0, 2}}, {"format", "{illust_id}_{title}_p{index}"}});
+    assert(downloads.size() == 2 && downloads[0]["index"] == 0 && downloads[1]["index"] == 2);
+    assert(downloads[0]["url"] == "https://i.pximg.net/p0.png");
+    assert(downloads[0]["fileName"] == "42_A_B_猫_p0.png");
+    assert(downloads[0]["expectedWidth"] == 4000 && downloads[1]["expectedWidth"] == 0);
+    assert(DownloadPages({{"artwork", manga}, {"indices", {0, 2}}, {"format", "title"}})[1]["fileName"] == "title_p2.png");
+    Reject([&] { DownloadPages({{"artwork", manga}, {"indices", {1}}}); });
+    Reject([&] { DownloadPages({{"artwork", manga}, {"indices", {3}}}); });
+    manga["originalPages"][0] = "https://i.pximg.net/img-master/p0_master1200.jpg";
+    Reject([&] { DownloadPages({{"artwork", manga}, {"indices", {0}}}); });
+    assert(Plan("bookmarkAdd", {{"id", "42"}, {"restrict", "private"}})["body"] == "illust_id=42&restrict=private");
+    assert(Plan("historyAdd", {{"id", "42"}})["body"] == "illust_ids%5B%5D=42");
     auto hiddenArtwork = artwork; hiddenArtwork["visible"] = false;
     auto mutedNovel = novel; mutedNovel["is_muted"] = true;
     assert(DecodeFeed({{"illusts", Json::array({hiddenArtwork})}})["items"].empty());

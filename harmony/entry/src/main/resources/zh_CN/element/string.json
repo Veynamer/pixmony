@@ -531,6 +531,522 @@
     {
       "name": "copy_to_clipboard",
       "value": "复制到剪切板"
+    },
+    {
+      "name": "add",
+      "value": "添加"
+    },
+    {
+      "name": "add_account",
+      "value": "添加账户"
+    },
+    {
+      "name": "ai_allow_empty_api_key",
+      "value": "允许空 API Key"
+    },
+    {
+      "name": "ai_allow_empty_api_key_desc",
+      "value": "适用于无需鉴权的本机或局域网模型网关"
+    },
+    {
+      "name": "ai_api_key",
+      "value": "API Key"
+    },
+    {
+      "name": "ai_endpoint",
+      "value": "接口地址"
+    },
+    {
+      "name": "ai_extra_body",
+      "value": "额外请求参数（JSON）"
+    },
+    {
+      "name": "ai_generation_timeout",
+      "value": "生成超时"
+    },
+    {
+      "name": "ai_max_concurrent_requests",
+      "value": "最大并发请求数"
+    },
+    {
+      "name": "ai_model",
+      "value": "模型"
+    },
+    {
+      "name": "ai_not_set",
+      "value": "未设置"
+    },
+    {
+      "name": "ai_openai_use_response_api",
+      "value": "使用 Response API"
+    },
+    {
+      "name": "ai_provider",
+      "value": "AI 提供商"
+    },
+    {
+      "name": "ai_provider_claude",
+      "value": "Claude"
+    },
+    {
+      "name": "ai_provider_gemini",
+      "value": "Gemini"
+    },
+    {
+      "name": "ai_provider_openai",
+      "value": "OpenAI"
+    },
+    {
+      "name": "ai_refresh_models",
+      "value": "刷新模型列表"
+    },
+    {
+      "name": "ai_translation_data_title",
+      "value": "翻译数据与用量"
+    },
+    {
+      "name": "ai_translation_setting",
+      "value": "AI 翻译"
+    },
+    {
+      "name": "app_api_proxy_address",
+      "value": "代理域名"
+    },
+    {
+      "name": "app_api_proxy_credentials",
+      "value": "代理可以读取 App API 的访问令牌。请使用你控制的服务。"
+    },
+    {
+      "name": "app_language",
+      "value": "应用语言"
+    },
+    {
+      "name": "appearance_setting",
+      "value": "外观"
+    },
+    {
+      "name": "artwork_download_all_originals",
+      "value": "下载全部原图"
+    },
+    {
+      "name": "artwork_download_clear_selection",
+      "value": "取消全选"
+    },
+    {
+      "name": "artwork_download_pages",
+      "value": "选择要下载的页面"
+    },
+    {
+      "name": "artwork_download_selected",
+      "value": "下载所选原图"
+    },
+    {
+      "name": "auto_hide_preview_controls",
+      "value": "自动隐藏预览控件"
+    },
+    {
+      "name": "block_illust",
+      "value": "屏蔽插画"
+    },
+    {
+      "name": "block_novel",
+      "value": "屏蔽小说"
+    },
+    {
+      "name": "block_settings",
+      "value": "屏蔽"
+    },
+    {
+      "name": "block_tags",
+      "value": "屏蔽标签"
+    },
+    {
+      "name": "browsing_setting",
+      "value": "浏览"
+    },
+    {
+      "name": "clear",
+      "value": "清除"
+    },
+    {
+      "name": "clear_cache",
+      "value": "清除缓存 (%1$s)"
+    },
+    {
+      "name": "clear_completed_downloads",
+      "value": "清除已完成任务"
+    },
+    {
+      "name": "clear_local_history",
+      "value": "清除本地历史记录"
+    },
+    {
+      "name": "confirm",
+      "value": "确认"
+    },
+    {
+      "name": "data_storage_title",
+      "value": "数据与存储"
+    },
+    {
+      "name": "default_private_bookmark",
+      "value": "默认私人收藏"
+    },
+    {
+      "name": "default_search_sort",
+      "value": "默认搜索排序"
+    },
+    {
+      "name": "default_search_target",
+      "value": "默认搜索范围"
+    },
+    {
+      "name": "download_add_to_queue",
+      "value": "添加到下载队列"
+    },
+    {
+      "name": "download_max_concurrent_title",
+      "value": "并行下载数量"
+    },
+    {
+      "name": "download_no_new_tasks",
+      "value": "没有新的下载任务"
+    },
+    {
+      "name": "download_settings_title",
+      "value": "下载"
+    },
+    {
+      "name": "download_single_folder_by_user_desc",
+      "value": "为每个画师创建单独的文件夹存储其作品"
+    },
+    {
+      "name": "download_single_folder_by_user_title",
+      "value": "单独文件夹"
+    },
+    {
+      "name": "download_status_failed",
+      "value": "失败"
+    },
+    {
+      "name": "download_status_paused",
+      "value": "已暂停"
+    },
+    {
+      "name": "download_status_pending",
+      "value": "排队中"
+    },
+    {
+      "name": "download_status_running",
+      "value": "进行中"
+    },
+    {
+      "name": "download_status_success",
+      "value": "已完成"
+    },
+    {
+      "name": "downloads_title",
+      "value": "下载管理"
+    },
+    {
+      "name": "enable_cloud_history",
+      "value": "启用云端历史记录"
+    },
+    {
+      "name": "enable_cloud_history_desc",
+      "value": "关闭后不会读取或写入 Pixiv 云端历史，仅保留本地记录"
+    },
+    {
+      "name": "enable_history",
+      "value": "启用历史记录"
+    },
+    {
+      "name": "enable_history_desc",
+      "value": "关闭后不会记录插画或小说浏览历史"
+    },
+    {
+      "name": "export_data",
+      "value": "导出数据"
+    },
+    {
+      "name": "export_token",
+      "value": "导出 Token"
+    },
+    {
+      "name": "file_name_format_reset",
+      "value": "恢复默认"
+    },
+    {
+      "name": "file_name_format_title",
+      "value": "保存格式"
+    },
+    {
+      "name": "font_size",
+      "value": "字号"
+    },
+    {
+      "name": "fullscreen_click_paging_mode",
+      "value": "点击翻页方式"
+    },
+    {
+      "name": "fullscreen_image_quality",
+      "value": "全屏预览画质"
+    },
+    {
+      "name": "fullscreen_show_arrow_buttons",
+      "value": "显示左右翻页按钮"
+    },
+    {
+      "name": "history_auto_clean",
+      "value": "自动清理旧记录"
+    },
+    {
+      "name": "history_max_entries",
+      "value": "本地记录上限"
+    },
+    {
+      "name": "history_setting",
+      "value": "历史记录"
+    },
+    {
+      "name": "history_unlimited",
+      "value": "不限制本地记录数量"
+    },
+    {
+      "name": "image_server",
+      "value": "图源"
+    },
+    {
+      "name": "import_data",
+      "value": "导入数据"
+    },
+    {
+      "name": "line_spacing",
+      "value": "行间距"
+    },
+    {
+      "name": "liquid_glass_navigation",
+      "value": "液态玻璃导航"
+    },
+    {
+      "name": "liquid_glass_navigation_desc",
+      "value": "关闭后使用标准底部导航栏。"
+    },
+    {
+      "name": "network_diagnostic_title",
+      "value": "网络自检"
+    },
+    {
+      "name": "network_setting",
+      "value": "网络"
+    },
+    {
+      "name": "network_system_proxy",
+      "value": "使用系统代理"
+    },
+    {
+      "name": "novel_reader_bold_text",
+      "value": "粗体正文"
+    },
+    {
+      "name": "novel_reader_first_line_indent",
+      "value": "首行缩进"
+    },
+    {
+      "name": "novel_reader_immersive_status_bar",
+      "value": "沉浸状态栏"
+    },
+    {
+      "name": "novel_reader_justified_text",
+      "value": "两端对齐"
+    },
+    {
+      "name": "novel_reader_keep_screen_on",
+      "value": "屏幕常亮"
+    },
+    {
+      "name": "novel_reader_setting",
+      "value": "小说阅读"
+    },
+    {
+      "name": "novel_reader_theme_oled_night",
+      "value": "纯黑"
+    },
+    {
+      "name": "novel_reader_theme_paper_white",
+      "value": "纸白"
+    },
+    {
+      "name": "novel_reader_theme_sage",
+      "value": "护眼绿"
+    },
+    {
+      "name": "novel_reader_theme_sepia",
+      "value": "羊皮纸"
+    },
+    {
+      "name": "novel_translation_stick_to_bottom",
+      "value": "翻译时吸附底部"
+    },
+    {
+      "name": "original_download_description",
+      "value": "原图按原始字节保存，不缩放或重新编码。预览画质不影响保存文件。"
+    },
+    {
+      "name": "preview_image_quality",
+      "value": "预览图片质量"
+    },
+    {
+      "name": "preview_image_quality_high",
+      "value": "高"
+    },
+    {
+      "name": "preview_image_quality_medium",
+      "value": "中等"
+    },
+    {
+      "name": "preview_image_quality_original",
+      "value": "原图"
+    },
+    {
+      "name": "privacy_setting",
+      "value": "隐私"
+    },
+    {
+      "name": "r18",
+      "value": "R-18"
+    },
+    {
+      "name": "read_clipboard_on_search",
+      "value": "进入搜索时读取剪切板"
+    },
+    {
+      "name": "read_clipboard_on_search_desc",
+      "value": "开启后，进入搜索页时读取剪切板并识别其中的 Pixiv 链接"
+    },
+    {
+      "name": "remove",
+      "value": "删除"
+    },
+    {
+      "name": "save_ask_every_time",
+      "value": "每次询问保存位置"
+    },
+    {
+      "name": "search_content_type",
+      "value": "图片类型"
+    },
+    {
+      "name": "search_exclude_gif",
+      "value": "不看 GIF"
+    },
+    {
+      "name": "search_gif_only",
+      "value": "只看 GIF"
+    },
+    {
+      "name": "search_manga_only",
+      "value": "只看漫画"
+    },
+    {
+      "name": "search_result_display_mode_paged",
+      "value": "手动分页"
+    },
+    {
+      "name": "search_result_illust_layout",
+      "value": "插画搜索结果布局"
+    },
+    {
+      "name": "search_series_only",
+      "value": "只看系列小说"
+    },
+    {
+      "name": "search_setting",
+      "value": "搜索"
+    },
+    {
+      "name": "search_type_all",
+      "value": "全部类型"
+    },
+    {
+      "name": "select_all",
+      "value": "全选"
+    },
+    {
+      "name": "setting",
+      "value": "设置"
+    },
+    {
+      "name": "settings_clear_confirm",
+      "value": "清除所选本地数据？"
+    },
+    {
+      "name": "settings_invalid_value",
+      "value": "请检查输入值"
+    },
+    {
+      "name": "settings_restore_confirm",
+      "value": "使用此备份替换设置与本地数据？"
+    },
+    {
+      "name": "settings_section_account",
+      "value": "账号"
+    },
+    {
+      "name": "settings_section_app",
+      "value": "应用"
+    },
+    {
+      "name": "settings_section_content",
+      "value": "内容与体验"
+    },
+    {
+      "name": "settings_section_general",
+      "value": "通用"
+    },
+    {
+      "name": "skip_existing_downloads",
+      "value": "跳过已保存的原图"
+    },
+    {
+      "name": "span_count_landscape",
+      "value": "作品展示列数 (横屏)"
+    },
+    {
+      "name": "span_count_portrait",
+      "value": "作品展示列数 (竖屏)"
+    },
+    {
+      "name": "switch_account",
+      "value": "切换账户"
+    },
+    {
+      "name": "tap_image_to_open_full_resolution_preview",
+      "value": "点击图片打开全屏预览"
+    },
+    {
+      "name": "theme_dark",
+      "value": "深色"
+    },
+    {
+      "name": "theme_light",
+      "value": "浅色"
+    },
+    {
+      "name": "next_page",
+      "value": "下一页"
+    },
+    {
+      "name": "previous_page",
+      "value": "上一页"
+    },
+    {
+      "name": "show_original_text",
+      "value": "显示原文"
+    },
+    {
+      "name": "translate_novel",
+      "value": "翻译正文"
     }
   ]
 }

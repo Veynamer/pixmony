@@ -8,6 +8,7 @@ std::string Encode(const std::string &value);
 Json ParseCallback(const std::string &uri);
 Json Plan(const std::string &operation, const Json &args);
 Json DecodeFeed(const Json &response);
+Json DownloadPages(const Json &input);
 Json DecodeSession(const Json &response);
 Json DecodeProfile(const Json &response);
 Json DecodeWebProfile(const Json &response);

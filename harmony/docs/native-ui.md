@@ -79,3 +79,11 @@ Huawei отдаёт руководства через JavaScript-приложе�
 窄屏作者页关闭标题组件安全区，使横幅进入悬浮按钮下方；通过标题 stackBuilder 与正文 onAreaChange 的实际全局纵坐标差计算顶部留白。正文内层在该留白以下裁剪，确保横幅及滚动内容不进入状态栏；不硬编码状态栏或标题栏高度。宽屏保留原有标题避让。玻璃标题配置、封面模糊半径及封面本身高度保持不变。
 
 作者页第 33 次构建的设备截图显示，关注数量与 ID 按钮虽未换行但文字基线不齐，正文的整体裁剪还截断了底部系统手势区域。两项改为相同 48 vp 高度和等权宽度的原生 Button，外层采用 [Row.alignItems](https://developer.huawei.com/consumer/en/doc/harmonyos-references/ts-container-row/) 垂直居中，文本仅一行。正文容器取消裁剪，保留底部延伸；状态栏单独用原生 Stack 中的背景层覆盖，其高度沿用标题与正文的实测坐标差，设置 HitTestMode.None，不截断底部，也不拦截触摸。继续保留横幅在按钮下方、状态栏下方的布局。
+
+## 设置与原图保存
+
+设置入口位于账号页；分组和各二级页面的语义取自上游 SettingScreen、BrowsingSettingScreen、SearchSettingScreen、HistorySettingScreen、PrivacySettingScreen、FileNameFormatScreen 及相关模块。控件采用 ArkUI List、CARD ListItemGroup、Toggle、Select、Slider、TextInput 和 Sheet，标题保留 HDS 原生玻璃。未使用 Android Material 布局实现。
+
+文件输出依据 OpenHarmony 官方 save-user-file.md 的 DOWNLOAD 模式获取应用下载目录及持久授权，再经 fileUri.FileUri 转为可操作路径。用户选择逐次另存时使用 DocumentViewPicker.save 的 newFileNames。网络图片通过 requestInStream 分片落盘；成功响应、数据结束、非空内容及 Content-Length 一致后才交给 ImageSource 读取尺寸，不做缩放和重编码。常规目录使用同目录临时副本与 rename 提交，队列并发在执行入口限制为 1–6，默认 2。另存 URI 按平台能力通过目标 FD 拷贝。
+
+官方参考：OpenHarmony docs/master/en/application-dev/file-management/save-user-file.md、reference/apis-core-file-kit/js-apis-file-picker.md、js-apis-file-fs.md、reference/apis-arkui/arkui-ts/ts-container-listitemgroup.md、ts-basic-components-toggle.md、ts-basic-components-select.md、ts-basic-components-slider.md。SDK 6.1.1 (24) 的 ArkTS 类型检查仅由 CI 执行。
