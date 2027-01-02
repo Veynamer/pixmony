@@ -1,3 +1,4 @@
+import { TextModifier } from '@kit.ArkUI';
 import { SettingItem, SettingOption } from '../model/SettingsCatalog';
 import { SettingIcon } from './SettingIcon';
 
@@ -9,8 +10,11 @@ export struct SettingControl {
   onValue: (value: string) => void = () => {};
   onEdit: () => void = () => {};
   private options: SelectOption[] = [];
+  private selectedText: TextModifier = new TextModifier();
   aboutToAppear(): void {
     this.options = (this.item.options ?? []).map((option: SettingOption): SelectOption => { return { value: option.label }; });
+    this.selectedText.fontSize($r('sys.float.ohos_id_text_size_body1')).fontColor($r('sys.color.ohos_id_color_text_secondary'))
+      .layoutWeight(1).maxLines(3).textAlign(TextAlign.End).wordBreak(WordBreak.NORMAL);
   }
   private select(value: string): void { if (value !== this.value) this.onValue(value); }
   build() {
@@ -33,10 +37,11 @@ export struct SettingControl {
         Select(this.options).selected((this.item.options ?? []).findIndex((option: SettingOption) => option.value === this.value))
           .value(this.item.options?.find((option: SettingOption) => option.value === this.value)?.label ?? '')
           .controlSize(ControlSize.SMALL)
+          .textModifier(this.selectedText)
           .font({ size: $r('sys.float.ohos_id_text_size_body1') }).fontColor($r('sys.color.ohos_id_color_text_secondary'))
           .backgroundColor(Color.Transparent).padding(0).space(4).menuAlign(MenuAlignType.END)
           .menuBackgroundBlurStyle(BlurStyle.COMPONENT_ULTRA_THICK)
-          .constraintSize({ maxWidth: '48%' }).accessibilityText(this.item.title)
+          .width('48%').accessibilityText(this.item.title)
           .onSelect((index: number) => { const option = this.item.options?.[index]; if (option) this.select(option.value); })
       } else {
         if (this.item.type === 'number') {
