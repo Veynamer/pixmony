@@ -5,6 +5,7 @@ export interface FeedState<T extends Identified = Artwork> {
   next: string;
   busy: boolean;
   failed: boolean;
+  singlePage?: boolean;
 }
 
 // 分页状态独立于组件，重置后旧请求不得覆盖新会话或搜索结果。
@@ -47,7 +48,7 @@ export class FeedModel<T extends Identified = Artwork> {
     if (!this.active || this.state.busy || !this.operation || (append && !this.state.next)) return;
     const generation = this.generation;
     const cursor = append ? this.state.next : '';
-    this.state = { items: this.state.items, next: this.state.next, busy: true, failed: false };
+    this.state = { items: this.state.items, next: this.state.next, busy: true, failed: false, singlePage: this.state.singlePage };
     this.changed(this.state);
     try {
       const page = await this.fetch(append ? 'next' : this.operation, append ? { next: cursor } : this.args);
@@ -60,10 +61,10 @@ export class FeedModel<T extends Identified = Artwork> {
       else this.cursors.add(cursor);
       // 服务端重复游标时停止，避免自动滚动触发无限请求。
       const next = this.cursors.has(page.next) ? '' : page.next;
-      this.state = { items: items, next: next, busy: false, failed: false };
+      this.state = { items: items, next: next, busy: false, failed: false, singlePage: page.singlePage };
     } catch (_) {
       if (generation !== this.generation) return;
-      this.state = { items: this.state.items, next: this.state.next, busy: false, failed: true };
+      this.state = { items: this.state.items, next: this.state.next, busy: false, failed: true, singlePage: this.state.singlePage };
     }
     if (generation !== this.generation) return;
     this.changed(this.state);

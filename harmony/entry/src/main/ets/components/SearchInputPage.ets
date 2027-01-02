@@ -141,8 +141,10 @@ export struct SearchInputPage {
           ForEach(this.history, (word: string) => {
             ListItem() {
               Row({ space: 8 }) {
-                Button(word).buttonStyle(ButtonStyleMode.TEXTUAL).layoutWeight(1)
-                  .labelStyle({ maxLines: 2, overflow: TextOverflow.Ellipsis }).onClick(() => this.submit(word))
+                Button({ type: ButtonType.Normal }) {
+                  Text(word).width('100%').textAlign(TextAlign.Start).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis })
+                    .fontColor($r('sys.color.ohos_id_color_text_primary'))
+                }.backgroundColor(Color.Transparent).layoutWeight(1).onClick(() => this.submit(word))
                 GlassIconButton({ glyph: $r('sys.symbol.xmark'), label: $r('app.string.delete'),
                   glass: false, buttonSize: 48, onAction: () => this.remove(word) })
               }.width('100%').padding(8).borderRadius(16).backgroundColor($r('sys.color.ohos_id_color_component_normal'))

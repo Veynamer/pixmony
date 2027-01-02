@@ -46,6 +46,10 @@ export struct SearchResultsPage {
   }
   private hide(): void { this.active = false; ++this.generation; this.showSheet = false; }
   private openSheet(section: string): void { this.sheet = section; this.showSheet = true; }
+  private latest(): void {
+    const filter = JSON.parse(JSON.stringify(this.filter)) as SearchFilter;
+    filter.sort = 'date_desc'; this.filter = filter;
+  }
   private header(): HdsNavigationTitleBarOptions {
     const options = glassTitle('');
     options.content = { title: { mainTitle: '' }, menu: { value: [] }, stackBuilder: () => { this.resultHeader(); } };
@@ -93,7 +97,7 @@ export struct SearchResultsPage {
       if (this.hasTabs()) {
         Swiper(this.swiper) {
           SearchResultsFeed({ route: this.route, filter: this.filter, active: this.active && this.selected === 0,
-            epoch: this.epoch, onOpen: this.onOpen, onUser: this.onUser, onNovel: this.onNovel })
+            epoch: this.epoch, onOpen: this.onOpen, onUser: this.onUser, onNovel: this.onNovel, onLatest: () => this.latest() })
           SearchResultsFeed({ route: { word: this.route.word, kind: 'user', byId: false }, filter: this.filter,
             active: this.active && this.selected === 1, epoch: this.epoch, onUser: this.onUser })
         }.index(0).loop(false).indicator(false).cachedCount(1).duration(260).curve(Curve.EaseInOut)
@@ -101,7 +105,7 @@ export struct SearchResultsPage {
           .onChange((index: number) => { this.selected = index; }).width('100%').height('100%').clip(false)
       } else {
         SearchResultsFeed({ route: this.route, filter: this.filter, active: this.active, epoch: this.epoch,
-          onOpen: this.onOpen, onUser: this.onUser, onNovel: this.onNovel })
+          onOpen: this.onOpen, onUser: this.onUser, onNovel: this.onNovel, onLatest: () => this.latest() })
       }
     }.titleBar(this.header()).hideBackButton(true).onShown(() => this.show()).onHidden(() => this.hide())
       .bindSheet($$this.showSheet, this.filters(), { height: SheetSize.LARGE, showClose: true })

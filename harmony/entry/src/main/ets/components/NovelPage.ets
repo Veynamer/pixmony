@@ -1,11 +1,12 @@
 import { HdsNavDestination } from '@kit.UIDesignKit';
+import { LengthMetrics } from '@kit.ArkUI';
 import { Novel } from '../model/Models';
 import { Client } from '../services/Client';
 import { glassTitle } from './NativeStyle';
 
 @Component
 export struct NovelPage {
-  novel: Novel;
+  @Prop novel: Novel;
   @State private text: string = '';
   @State private failed: boolean = false;
   @State private busy: boolean = false;
@@ -32,7 +33,7 @@ export struct NovelPage {
             Text($r('app.string.request_failed'))
             Button($r('app.string.retry')).onClick(() => this.load())
           } else {
-            Text(this.text).fontSize($r('sys.float.ohos_id_text_size_body1')).lineSpacing(8)
+            Text(this.text).fontSize($r('sys.float.ohos_id_text_size_body1')).lineSpacing(LengthMetrics.vp(8))
               .copyOption(CopyOptions.InApp).width('100%')
           }
         }.width('100%').padding(24).alignItems(HorizontalAlign.Start)

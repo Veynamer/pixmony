@@ -15,6 +15,7 @@ export struct SearchResultsFeed {
   onOpen: (item: Artwork) => void = () => {};
   onUser: (id: string, name: string) => void = () => {};
   onNovel: (novel: Novel) => void = () => {};
+  onLatest: () => void = () => {};
   @State private busy: boolean = false;
   @State private failed: boolean = false;
   @State private refreshing: boolean = false;
@@ -22,6 +23,7 @@ export struct SearchResultsFeed {
   @State private cardWidth: number = 160;
   @State private columns: string = '1fr 1fr';
   @State private showTop: boolean = false;
+  @State private singlePage: boolean = false;
   private scroller: Scroller = new Scroller();
   private source: ArtworkSource<SearchHit> = new ArtworkSource<SearchHit>();
   private rows: SearchHit[] = [];
@@ -29,6 +31,7 @@ export struct SearchResultsFeed {
     (operation: string, args: RequestArgs) => Client.shared.searchFeed(operation, args),
     (state: FeedState<SearchHit>) => {
       this.busy = state.busy; this.failed = state.failed; this.count = state.items.length;
+      this.singlePage = state.singlePage ?? false;
       if (this.rows !== state.items) { this.rows = state.items; this.source.replace(state.items); }
       if (!state.busy) this.refreshing = false;
     });
@@ -81,10 +84,20 @@ export struct SearchResultsFeed {
       }.width(this.cardWidth)
     }.width(this.cardWidth).borderRadius(20).clip(true).onClick(() => this.onNovel(novel))
   }
+  @Builder
+  limitNotice() {
+    if (this.singlePage && this.count > 0) {
+      Column({ space: 8 }) {
+        Text($r('app.string.popular_preview_paging_unavailable')).fontSize($r('sys.float.ohos_id_text_size_body2'))
+          .fontColor($r('sys.color.ohos_id_color_text_secondary'))
+        Button($r('app.string.switch_to_latest')).buttonStyle(ButtonStyleMode.TEXTUAL).onClick(this.onLatest)
+      }.width('100%').padding(12)
+    }
+  }
   build() {
     Stack({ alignContent: Alignment.Center }) {
       Refresh({ refreshing: $$this.refreshing }) {
-        WaterFlow({ scroller: this.scroller }) {
+        WaterFlow({ scroller: this.scroller, footer: () => { this.limitNotice(); } }) {
           LazyForEach(this.source, (hit: SearchHit) => {
             FlowItem() {
               if (hit.artwork) { ArtworkCard({ item: hit.artwork, cardWidth: this.cardWidth, compact: true, epoch: this.epoch, onOpen: this.onOpen }) }
@@ -113,7 +126,7 @@ export struct SearchResultsFeed {
         Row() {
           Blank()
           GlassIconButton({ glyph: $r('sys.symbol.arrow_up'), label: $r('app.string.back_to_top'), buttonSize: 48,
-            onAction: () => this.scroller.scrollEdge(Edge.Top, { velocity: 6000 }) })
+            onAction: () => { this.scroller.scrollEdge(Edge.Top, { velocity: 6000 }); } })
         }.width('100%').margin({ bottom: 16 }).layoutGravity(LocalizedAlignment.BOTTOM)
           .transition(TransitionEffect.OPACITY.animation({ duration: 220 }))
       }

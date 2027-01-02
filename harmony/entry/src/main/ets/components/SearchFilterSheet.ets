@@ -2,7 +2,7 @@ import { SearchFilter } from '../model/Models';
 
 @Component
 export struct SearchFilterSheet {
-  filter: SearchFilter;
+  @Prop filter: SearchFilter;
   section: string = 'filter';
   novel: boolean = false;
   premium: boolean = false;

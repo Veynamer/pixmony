@@ -76,3 +76,16 @@ test('reset ignores an old in-flight result and inactive screens do not fetch', 
   h.requests[1].resolve(page([2])); await setImmediate();
   assert.deepEqual(h.state.items.map((item) => item.id), ['2']);
 });
+
+test('single-page previews stop at the server limit and reset when the search changes', async () => {
+  const h = harness(); h.model.activate(true);
+  h.requests[0].resolve({ ...page([1, 2]), singlePage: true }); await setImmediate();
+  h.model.visible(1);
+  assert.equal(h.state.singlePage, true);
+  assert.equal(h.requests.length, 1);
+  h.model.reset('search', { word: 'latest', sort: 'date_desc' });
+  assert.equal(h.state.singlePage, undefined);
+  h.requests[1].resolve(page([3], 'page-2')); await setImmediate();
+  h.model.visible(0);
+  assert.equal(h.requests.length, 3);
+});

@@ -28,7 +28,7 @@ export interface UserProfile {
   premium: boolean;
 }
 export interface Identified { id: string; }
-export interface FeedPage<T extends Identified = Artwork> { items: T[]; next: string; }
+export interface FeedPage<T extends Identified = Artwork> { items: T[]; next: string; singlePage?: boolean; }
 export interface TrendingTag { name: string; translation: string; preview: string; }
 export interface Session {
   accessToken: string;

@@ -132,7 +132,9 @@ export class Client {
     if (generation !== this.generation) throw new Error('STALE');
     const raw = await this.call(operation, args);
     const page = JSON.parse(core.dispatch('decodeSearch', raw)) as FeedPage<SearchHit>;
-    if (operation === 'search' && args.kind !== 'user' && args.sort === 'popular_desc' && !args.premium) page.next = '';
+    if (operation === 'search' && args.kind !== 'user' && args.sort === 'popular_desc' && !args.premium) {
+      page.next = ''; page.singlePage = true;
+    }
     return page;
   }
   async searchPremium(): Promise<boolean> {
