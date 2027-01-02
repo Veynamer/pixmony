@@ -19,7 +19,7 @@ export struct SettingsRow {
         }
       }.width('100%')
     }.buttonStyle(ButtonStyleMode.TEXTUAL).backgroundColor(Color.Transparent).borderRadius(12)
-      .width('100%').constraintSize({ minHeight: 56 }).padding({ left: 12, right: 12, top: 12, bottom: 12 })
+      .width('100%').constraintSize({ minHeight: 48 }).padding({ left: 12, right: 12, top: 8, bottom: 8 })
       .accessibilityText(this.title).onClick(this.onActivate)
   }
 }

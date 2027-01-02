@@ -32,6 +32,7 @@ export struct SettingControl {
       } else if (this.item.type === 'choice') {
         Select(this.options).selected((this.item.options ?? []).findIndex((option: SettingOption) => option.value === this.value))
           .value(this.item.options?.find((option: SettingOption) => option.value === this.value)?.label ?? '')
+          .controlSize(ControlSize.SMALL)
           .font({ size: $r('sys.float.ohos_id_text_size_body1') }).fontColor($r('sys.color.ohos_id_color_text_secondary'))
           .backgroundColor(Color.Transparent).padding(0).space(4).menuAlign(MenuAlignType.END)
           .menuBackgroundBlurStyle(BlurStyle.COMPONENT_ULTRA_THICK)
@@ -45,7 +46,7 @@ export struct SettingControl {
         SymbolGlyph($r('sys.symbol.chevron_right')).fontSize(16)
           .fontColor([$r('sys.color.ohos_id_color_text_tertiary')]).accessibilityLevel('no')
       }
-    }.padding({ left: 12, right: 12, top: 12, bottom: 12 }).constraintSize({ minHeight: 56 }).width('100%')
+    }.padding({ left: 12, right: 12, top: 8, bottom: 8 }).constraintSize({ minHeight: 48 }).width('100%')
       .onClick(() => {
         if (this.item.type === 'toggle') this.select(this.value === 'true' ? 'false' : 'true');
         else if (this.item.type === 'text' || this.item.type === 'number') this.onEdit();
