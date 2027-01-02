@@ -2,11 +2,17 @@
 
 日期：2027 年 1 月 2 日。仓库：Veynamer/pixmony，分支：harmonyos。
 
-[第 45 次 GitHub Actions](https://github.com/Veynamer/pixmony/actions/runs/53301913556) 的 checks 与 hap 全部通过，HAP 源码提交为 1b9cf3d99a9872eea075eba3e08f60268febf447。
+[第 46 次 GitHub Actions](https://github.com/Veynamer/pixmony/actions/runs/53303355962) 的 checks 与 hap 全部通过，HAP 源码提交为 541039a598d28a962740aa4c160e55caddbb6584。
 
 工具链沿用 HeliBoard：HarmonyOS SDK 6.1.1 (24)、Command Line Tools 6.1.1.280、Hvigor 6.24.2。C++23 为必需标准，禁用编译器扩展。目标 HarmonyOS 7 的运行与视觉验证仍待完成；编译通过不代表设备兼容性已确认。
 
 ## 此次修订
+
+读取用户当前账号页截图（pixmony-artifacts/screenshots/account-style-before.png），将账号页统一为已采用的 HarmonyOS 设置风格。紧凑身份卡使用 56 vp 头像、系统 headline8 姓名字号与 ID，姓名自然换行；等权统计按钮分别打开本人资料和现有关注列表。入口复用 SettingsRow/SettingIcon 的 32 vp 彩色系统图标、48 vp 最小行高、文字起点分隔线及原生点击反馈。退出采用独立警告色动作行，进行中原位显示进度并禁止重复点击。
+
+ListItemGroup/ListItem 均使用 CARD，显式适配高度与内边距；组外边距 16 vp、组间距 12 vp，移除 List 重复横向留白。保留现有顶部实测偏移、尾部 96 vp 避让与边界外绘制，使 HDS 标题及玻璃底栏沿用既有实现。未新增本地编译、外部依赖或网络接口。新增关注入口直接复用 userFollowing 集合路由。
+
+## 保留的设置修订
 
 读取手机中的四张 HarmonyOS 设置参考图（Screenshot_20270102-152719、152722、152740、152746），按图更新设置主列表和二级参数：彩色圆形系统图标、圆角卡片、文字起点分隔线、紧凑且自适应的行高、右侧数值、透明 Select 按钮与原生模糊菜单。说明位于卡片外，危险操作使用系统警告色。保留 HDS 模糊标题，主标题使用 TITLE_ML。参考来源与官方 API 见 [原生界面说明](../harmony/docs/native-ui.md)。
 
@@ -32,17 +38,17 @@
 
 | 文件 | 大小 |
 | --- | ---: |
-| Pixmony-0.1.0-build45-unsigned.hap | 6,369,323 字节 |
+| Pixmony-0.1.0-build46-unsigned.hap | 6,387,778 字节 |
 | BUILD-INFO.txt | 511 字节 |
 
 HAP SHA-256：
 
-    1324edea89ce1eb0ba0f26f2a8473ec10e53ffa33a4dbea806e4a18bd6f199d5
+    6f3e4fd9bdae273c5f0210cf1348aa6b861a0ea07285f230fe62d78391131edf
 
-本地副本：/home/vehans/pixmony-artifacts/run-45/。
+本地副本：/home/vehans/pixmony-artifacts/run-46/。
 
 ## 待设备确认
 
-已读取四张设置参考图及用户当前 Pixmony 页面截图，后者确认了语言值异常截断。最终第 45 次 HAP 尚未安装同屏复核。需检查设置首屏、各二级分组、长标题/大字换行、深浅色、标题模糊、Select 菜单、开关整行与独立点击，以及快速滚动和返回导航。先前用户报告的响应延迟已在第 40 次采用目录/内存快照缓存与精确变更通知修订，但尚不能据此声称设备帧率问题已解决。
+已读取四张设置参考图及用户当前 Pixmony 页面截图，后者确认了语言值异常截断。已另行读取账号页修订前截图。最终第 46 次 HAP 尚未安装同屏复核。优先检查账号页长姓名与 ID、未登录入口、资料与关注数量按钮、书签/关注动态/我的作品、设置/关于、滚动到退出及其确认/进行中/失败重试。并回归设置首屏、各二级分组、长标题/大字换行、深浅色、标题模糊、Select 菜单、开关整行与独立点击，以及快速滚动和返回导航。先前用户报告的响应延迟已在第 40 次采用目录/内存快照缓存与精确变更通知修订，但尚不能据此声称设备帧率问题已解决。
 
 原图保存队列、Ugoira GIF/ZIP、账号与备份、隐私/历史/搜索/阅读/AI 参数，以及此前作者页、搜索和玻璃导航修订均包含在本包内。完整移植范围与剩余项见 [移植状态](../harmony/docs/port-status.md)。HAP 为未签名调试包，安装前需签名。
