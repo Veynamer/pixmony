@@ -28,7 +28,7 @@ def check(root=ROOT):
             errors.append(f'Resource keys or translations differ: {path}')
     for path in (root / 'entry/src/main/ets').rglob('*.ets'):
         text = path.read_text()
-        for name in re.findall(r"\$r\('app\.string\.([^']+)'\)", text):
+        for name in re.findall(r"\$r\('app\.string\.([^']+)'", text):
             if name not in names:
                 errors.append(f'Missing string {name} in {path}')
         for relative in re.findall(r"from '(\.[^']+)'", text):

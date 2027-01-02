@@ -93,7 +93,7 @@ export function settingItems(section: string): SettingItem[] {
     number('aiMaxConcurrentRequests', $r('app.string.ai_max_concurrent_requests'), 2, 1, 6),
     toggle('aiResponseApi', $r('app.string.ai_openai_use_response_api'), false), text('aiExtraBody', $r('app.string.ai_extra_body')),
     toggle('aiAllowEmptyKey', $r('app.string.ai_allow_empty_api_key'), false, $r('app.string.ai_allow_empty_api_key_desc'))];
-  if (section === 'download') return [number('maxConcurrentDownloads', $r('app.string.download_max_concurrent_title'), 2, 1, 6),
+  if (section === 'download') return [toggle('backgroundDownloads', $r('app.string.background_downloads'), true), number('maxConcurrentDownloads', $r('app.string.download_max_concurrent_title'), 2, 1, 6),
     toggle('downloadSubFolderByUser', $r('app.string.download_single_folder_by_user_title'), false, $r('app.string.download_single_folder_by_user_desc')),
     text('fileNameFormat', $r('app.string.file_name_format_title'), '{illust_id}_p{index}'),
     toggle('saveAskEveryTime', $r('app.string.save_ask_every_time'), false), toggle('skipExisting', $r('app.string.skip_existing_downloads'), true)];

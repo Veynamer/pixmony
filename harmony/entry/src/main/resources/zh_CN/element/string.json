@@ -1047,6 +1047,14 @@
     {
       "name": "translate_novel",
       "value": "翻译正文"
+    },
+    {
+      "name": "ai_provider_change_message",
+      "value": "切换到 %1$s 会恢复默认接口地址和模型，并清空 API Key 和额外请求参数。"
+    },
+    {
+      "name": "background_downloads",
+      "value": "后台下载"
     }
   ]
 }

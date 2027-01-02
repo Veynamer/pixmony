@@ -1047,6 +1047,14 @@
     {
       "name": "translate_novel",
       "value": "Translate Novel"
+    },
+    {
+      "name": "ai_provider_change_message",
+      "value": "Switching to %1$s restores the default endpoint and model and clears the API key and extra request parameters."
+    },
+    {
+      "name": "background_downloads",
+      "value": "Background downloads"
     }
   ]
 }

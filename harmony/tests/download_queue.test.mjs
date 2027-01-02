@@ -25,7 +25,7 @@ async function fixture(t, options = {}) {
     static remove(path) { try { fs.unlinkSync(path); } catch {} }
   }
   const platform = {
-    OriginalFile,
+    OriginalFile, BackgroundTransfer: class { init() {} setActive() {} update() {} },
     image: { createImageSource: () => ({ getImageInfo: async () => ({ size: { width: 4000, height: 6000 } }), release() {} }) },
     SettingsStore: { shared: {
       text: (key, fallback = '') => settings.get(key) ?? fallback,
@@ -49,7 +49,7 @@ async function fixture(t, options = {}) {
   const key = 'pixmonyQueue' + directory.split('/').at(-1).replaceAll('-', ''); globalThis[key] = platform;
   const source = (await io.readFile(new URL('../entry/src/main/ets/services/DownloadQueue.ets', import.meta.url), 'utf8')).replace(/^import .*;\n/gm, '');
   const path = join(directory, 'DownloadQueue.ts');
-  await io.writeFile(path, 'const { core, fileIo, fileUri, picker, preferences, OriginalFile, SettingsStore, image } = globalThis[' + JSON.stringify(key) + '];\n' + source);
+  await io.writeFile(path, 'const { core, fileIo, fileUri, picker, preferences, OriginalFile, SettingsStore, image, BackgroundTransfer } = globalThis[' + JSON.stringify(key) + '];\n' + source);
   const { DownloadQueue } = await import(pathToFileURL(path).href);
   const queue = new DownloadQueue(); queue.init({ cacheDir: directory });
   t.after(async () => {

@@ -1047,6 +1047,14 @@
     {
       "name": "translate_novel",
       "value": "Haupttext übersetzen"
+    },
+    {
+      "name": "ai_provider_change_message",
+      "value": "Beim Wechsel zu %1$s werden Endpunkt und Modell auf die Standardwerte zurückgesetzt. Der API-Schlüssel und zusätzliche Anfrageparameter werden gelöscht."
+    },
+    {
+      "name": "background_downloads",
+      "value": "Hintergrunddownloads"
     }
   ]
 }

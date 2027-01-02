@@ -1047,6 +1047,14 @@
     {
       "name": "translate_novel",
       "value": "本文を翻訳"
+    },
+    {
+      "name": "ai_provider_change_message",
+      "value": "%1$s に切り替えると、エンドポイントとモデルは既定値に戻り、API キーと追加のリクエストパラメータは消去されます。"
+    },
+    {
+      "name": "background_downloads",
+      "value": "バックグラウンドでダウンロード"
     }
   ]
 }

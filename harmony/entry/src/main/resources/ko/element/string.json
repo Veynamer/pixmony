@@ -1047,6 +1047,14 @@
     {
       "name": "translate_novel",
       "value": "본문 번역"
+    },
+    {
+      "name": "ai_provider_change_message",
+      "value": "%1$s(으)로 전환하면 엔드포인트와 모델이 기본값으로 돌아가고 API 키와 추가 요청 매개변수가 삭제됩니다."
+    },
+    {
+      "name": "background_downloads",
+      "value": "백그라운드 다운로드"
     }
   ]
 }

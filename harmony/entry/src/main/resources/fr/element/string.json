@@ -1047,6 +1047,14 @@
     {
       "name": "translate_novel",
       "value": "Traduire le texte principal"
+    },
+    {
+      "name": "ai_provider_change_message",
+      "value": "Passer à %1$s rétablit le point de terminaison et le modèle par défaut, et efface la clé API et les paramètres de requête supplémentaires."
+    },
+    {
+      "name": "background_downloads",
+      "value": "Téléchargements en arrière-plan"
     }
   ]
 }

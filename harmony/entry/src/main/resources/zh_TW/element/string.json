@@ -1047,6 +1047,14 @@
     {
       "name": "translate_novel",
       "value": "翻譯正文"
+    },
+    {
+      "name": "ai_provider_change_message",
+      "value": "切換至 %1$s 會還原預設端點位址與模型，並清除 API Key 和額外請求參數。"
+    },
+    {
+      "name": "background_downloads",
+      "value": "背景下載"
     }
   ]
 }

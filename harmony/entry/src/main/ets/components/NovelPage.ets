@@ -32,7 +32,7 @@ export struct NovelPage {
     return theme === 'white' ? '#FFFBFE' : theme === 'sepia' ? '#F6EEDC' : theme === 'sage' ? '#E8EEDD' : theme === 'black' ? '#000000' : $r('sys.color.ohos_id_color_background');
   }
   private ink(): ResourceColor { return SettingsStore.shared.text('readerTheme') === 'black' ? '#E6E1E5' : SettingsStore.shared.text('readerTheme', 'system') === 'system' ? $r('sys.color.ohos_id_color_text_primary') : '#211F26'; }
-  private async translate(): Promise<void> {
+  private async translateNovel(): Promise<void> {
     if (this.translating || !this.text) return; this.translating = true; const seq = this.generation;
     try {
       const text = await AiClient.shared.translate(Client.shared.userId(), 'novel:' + this.novel.id, this.novel.title, this.text);
@@ -62,7 +62,7 @@ export struct NovelPage {
             Text($r('app.string.request_failed'))
             Button($r('app.string.retry')).onClick(() => this.load())
           } else {
-            Button($r('app.string.translate_novel')).enabled(!this.translating).onClick(() => this.translate())
+            Button($r('app.string.translate_novel')).enabled(!this.translating).onClick(() => this.translateNovel())
             if (this.translating) { LoadingProgress().width(24).height(24) }
             if (this.translated) {
               Button($r('app.string.show_original_text')).buttonStyle(ButtonStyleMode.TEXTUAL).onClick(() => { this.translated = ''; })

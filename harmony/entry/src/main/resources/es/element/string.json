@@ -1047,6 +1047,14 @@
     {
       "name": "translate_novel",
       "value": "Traducir texto principal"
+    },
+    {
+      "name": "ai_provider_change_message",
+      "value": "Cambiar a %1$s restaura el punto de conexión y el modelo predeterminados y borra la clave de API y los parámetros adicionales de la solicitud."
+    },
+    {
+      "name": "background_downloads",
+      "value": "Descargas en segundo plano"
     }
   ]
 }

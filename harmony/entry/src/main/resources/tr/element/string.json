@@ -1047,6 +1047,14 @@
     {
       "name": "translate_novel",
       "value": "Romanı Çevir"
+    },
+    {
+      "name": "ai_provider_change_message",
+      "value": "%1$s sağlayıcısına geçildiğinde varsayılan uç nokta ve model geri yüklenir, API anahtarı ve ek istek parametreleri silinir."
+    },
+    {
+      "name": "background_downloads",
+      "value": "Arka planda indirme"
     }
   ]
 }

@@ -4,6 +4,7 @@ import { common } from '@kit.AbilityKit';
 import { fileIo, fileUri, picker } from '@kit.CoreFileKit';
 import { preferences } from '@kit.ArkData';
 import { Artwork } from '../model/Models';
+import { BackgroundTransfer } from './BackgroundTransfer';
 import { OriginalFile } from './OriginalFile';
 import { SettingsStore } from './SettingsStore';
 
@@ -23,8 +24,9 @@ export class DownloadQueue {
   private listeners: Set<() => void> = new Set();
   private writes: Promise<void> = Promise.resolve();
   private preparing: boolean = false;
+  private background: BackgroundTransfer = new BackgroundTransfer();
   init(context: common.UIAbilityContext): void {
-    this.context = context;
+    this.context = context; this.background.init(context);
     this.storage = preferences.getPreferencesSync(context, { name: 'pixmony-downloads' });
     try { this.tasks = JSON.parse(this.storage.getSync('tasks', '[]') as string) as DownloadTask[]; } catch (_) { this.tasks = []; }
     this.tasks.forEach((task: DownloadTask) => {
@@ -40,6 +42,10 @@ export class DownloadQueue {
       this.storage.putSync('tasks', JSON.stringify(this.tasks));
       this.writes = this.writes.catch(() => {}).then(() => this.storage?.flush());
     }
+    const pending = this.tasks.filter((task: DownloadTask) => task.status === 'running' || task.status === 'queued');
+    this.background.setActive(pending.length > 0 && SettingsStore.shared.bool('backgroundDownloads', true));
+    if (pending.length) this.background.update('Pixmony', pending[0].page.fileName,
+      pending.reduce((value: number, task: DownloadTask) => value + task.progress, 0) / pending.length);
     this.listeners.forEach((listener: () => void) => listener());
   }
   async enqueue(artwork: Artwork, indices: number[]): Promise<number> {

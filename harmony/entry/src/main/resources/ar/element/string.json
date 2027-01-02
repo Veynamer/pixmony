@@ -1047,6 +1047,14 @@
     {
       "name": "translate_novel",
       "value": "ترجمة النص"
+    },
+    {
+      "name": "ai_provider_change_message",
+      "value": "سيؤدي التبديل إلى %1$s إلى استعادة نقطة النهاية والنموذج الافتراضيين ومسح مفتاح API ومعلمات الطلب الإضافية."
+    },
+    {
+      "name": "background_downloads",
+      "value": "التنزيلات في الخلفية"
     }
   ]
 }

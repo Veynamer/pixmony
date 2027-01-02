@@ -1047,6 +1047,14 @@
     {
       "name": "translate_novel",
       "value": "Traduzir texto principal"
+    },
+    {
+      "name": "ai_provider_change_message",
+      "value": "Mudar para %1$s restaura o endpoint e o modelo padrão e apaga a chave de API e os parâmetros adicionais da solicitação."
+    },
+    {
+      "name": "background_downloads",
+      "value": "Downloads em segundo plano"
     }
   ]
 }

@@ -16,6 +16,10 @@ export struct SettingsPage {
   @State private field: SettingItem = { key: '', title: '', type: 'text', fallback: '' };
   @State private busy: boolean = false;
   aboutToAppear(): void { this.load(); }
+  private label(value: ResourceStr): string {
+    if (typeof value === 'string') return value;
+    return this.getUIContext().getHostContext()?.resourceManager.getStringSync(value.id) ?? '';
+  }
   private load(): void {
     const values: Record<string, string> = {};
     settingItems(this.section || 'general').forEach((item: SettingItem) => { values[item.key] = SettingsStore.shared.text(item.key, item.fallback); });
@@ -32,8 +36,10 @@ export struct SettingsPage {
     this.busy = true;
     try {
       await Vault.clearNamed('ai-key');
-      await SettingsStore.shared.setMany({ aiProvider: value, aiEndpoint: value === 'claude' ? 'https://api.anthropic.com' :
-        value === 'gemini' ? 'https://generativelanguage.googleapis.com' : 'https://api.openai.com/v1', aiModel: '', aiExtraBody: '' });
+      const values: Record<string, string> = {};
+      values['aiProvider'] = value; values['aiEndpoint'] = value === 'claude' ? 'https://api.anthropic.com' :
+        value === 'gemini' ? 'https://generativelanguage.googleapis.com' : 'https://api.openai.com/v1';
+      values['aiModel'] = ''; values['aiExtraBody'] = ''; await SettingsStore.shared.setMany(values);
       this.load();
     } catch (_) { this.getUIContext().getPromptAction().showToast({ message: $r('app.string.request_failed') }); }
     finally { this.busy = false; }
@@ -87,12 +93,12 @@ export struct SettingsPage {
       }.layoutWeight(1).alignItems(HorizontalAlign.Start)
       if (item.type === 'toggle') {
         Toggle({ type: ToggleType.Switch, isOn: this.values[item.key] === 'true' }).enabled(!this.busy)
-          .accessibilityText(item.title).onChange((value: boolean) => { this.change(item, value ? 'true' : 'false'); })
+          .accessibilityText(this.label(item.title)).onChange((value: boolean) => { this.change(item, value ? 'true' : 'false'); })
       } else if (item.type === 'choice') {
         Select((item.options ?? []).map((option: SettingOption): SelectOption => { return { value: option.label }; }))
           .selected((item.options ?? []).findIndex((option: SettingOption) => option.value === this.values[item.key]))
           .value(item.options?.find((option: SettingOption) => option.value === this.values[item.key])?.label ?? '')
-          .constraintSize({ maxWidth: '52%' }).enabled(!this.busy).accessibilityText(item.title)
+          .constraintSize({ maxWidth: '52%' }).enabled(!this.busy).accessibilityText(this.label(item.title))
           .onSelect((index: number) => { const option = item.options?.[index]; if (option) this.choose(item, option.value); })
       } else { SymbolGlyph($r('sys.symbol.chevron_right')).fontSize(14) }
     }.padding(20).width('100%').onClick(() => { if (item.type === 'text' || item.type === 'number') this.edit(item); })
