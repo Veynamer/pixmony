@@ -44,23 +44,20 @@ export function settingActions(section: string): SettingAction[] {
 
 // 分组仅在页面进入时生成，说明位于卡片外，不参与逐行布局。
 export function settingGroups(section: string, items: SettingItem[]): SettingGroup[] {
-  const boundaries: Record<string, string[]> = {
-    appearance: ['liquidGlassNavigation'],
-    network: ['dnsOverHttps', 'imageHost'],
-    browsing: ['previewImageQuality', 'fullscreenImageQuality', 'searchOriginalAspect'],
-    search: ['searchShowAi', 'searchContentType'],
-    privacy: [], history: ['historyAutoClean'],
-    reader: ['readerTheme', 'readerBold', 'readerKeepScreenOn', 'translationStickToBottom'],
-    ai: ['aiGenerationTimeout', 'aiAllowEmptyKey'],
-    download: ['downloadSubFolderByUser', 'fileNameFormat', 'saveAskEveryTime']
-  };
+  const boundaries: string[] = section === 'appearance' ? ['liquidGlassNavigation'] :
+    section === 'network' ? ['dnsOverHttps', 'imageHost'] :
+    section === 'browsing' ? ['previewImageQuality', 'fullscreenImageQuality', 'searchOriginalAspect'] :
+    section === 'search' ? ['searchShowAi', 'searchContentType'] : section === 'history' ? ['historyAutoClean'] :
+    section === 'reader' ? ['readerTheme', 'readerBold', 'readerKeepScreenOn', 'translationStickToBottom'] :
+    section === 'ai' ? ['aiGenerationTimeout', 'aiAllowEmptyKey'] :
+    section === 'download' ? ['downloadSubFolderByUser', 'fileNameFormat', 'saveAskEveryTime'] : [];
   const groups: SettingGroup[] = [];
   let current: SettingItem[] = [];
   const flush = (): void => {
     if (current.length) { groups.push({ key: current[0].key, items: current }); current = []; }
   };
   for (const item of items) {
-    if (item.description || (boundaries[section] ?? []).includes(item.key)) flush();
+    if (item.description || boundaries.includes(item.key)) flush();
     if (item.description) groups.push({ key: item.key, items: [item], description: item.description });
     else current.push(item);
   }

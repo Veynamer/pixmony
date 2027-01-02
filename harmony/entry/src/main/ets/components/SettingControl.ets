@@ -25,9 +25,10 @@ export struct SettingControl {
         }
       }.layoutWeight(1).alignItems(HorizontalAlign.Start).renderGroup(true)
       if (this.item.type === 'toggle') {
+        // 子控件保留独立单击识别，不拦截列表滚动所需的触摸事件。
         Toggle({ type: ToggleType.Switch, isOn: this.value === 'true' }).accessibilityText(this.item.title)
           .onChange((value: boolean) => this.select(value ? 'true' : 'false'))
-          .onClick((event: ClickEvent) => event.stopPropagation())
+          .onClick(() => {})
       } else if (this.item.type === 'choice') {
         Select(this.options).selected((this.item.options ?? []).findIndex((option: SettingOption) => option.value === this.value))
           .value(this.item.options?.find((option: SettingOption) => option.value === this.value)?.label ?? '')
