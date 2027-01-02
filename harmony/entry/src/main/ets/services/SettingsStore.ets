@@ -14,7 +14,7 @@ export class SettingsStore {
   init(context: common.UIAbilityContext): void {
     this.storage = preferences.getPreferencesSync(context, { name: 'pixmony-settings' });
     this.values.clear();
-    const values = this.storage.getAllSync();
+    const values = this.storage.getAllSync() as Record<string, preferences.ValueType>;
     Object.keys(values).forEach((key: string) => { const value = values[key]; if (typeof value === 'string') this.values.set(key, value); });
     this.context = context.getApplicationContext(); this.applyAppearance();
   }
