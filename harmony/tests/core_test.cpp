@@ -11,6 +11,18 @@ int main() {
     assert(Encode("a b&猫") == "a%20b%26%E7%8C%AB");
     auto search = Plan("search", {{"word", "cat&sort=popular"}});
     assert(Plan("manga", Json::object())["url"] == "https://app-api.pixiv.net/v1/manga/recommended?filter=for_android");
+    assert(Plan("trending", Json::object())["url"] == "https://app-api.pixiv.net/v1/trending-tags/illust?filter=for_android");
+    auto trending = DecodeTrending({{"trend_tags", Json::array({
+        {{"tag", "猫"}, {"translated_name", "cat"}, {"illust", {{"image_urls", {{"square_medium", "https://i.pximg.net/square.jpg"}}}}}},
+        {{"tag", "漫画"}, {"translated_name", nullptr}, {"illust", {{"image_urls", {{"square_medium", "https://evil/image.jpg"}}}}}},
+        {{"tag", ""}}
+    })}});
+    assert(trending.size() == 2);
+    assert(trending[0]["name"] == "猫" && trending[0]["translation"] == "cat");
+    assert(trending[0]["preview"] == "https://i.pximg.net/square.jpg");
+    assert(trending[1]["preview"] == "" && trending[1]["translation"] == "");
+    assert(DecodeTrending({{"trend_tags", Json::array()}}).empty());
+    Reject([] { DecodeTrending({{"error", {{"message", "unavailable"}}}}); });
     assert(search["url"].get<std::string>().find("cat%26sort%3Dpopular") != std::string::npos);
     assert(Plan("bookmarkAdd", {{"id", "42"}})["body"] == "illust_id=42&restrict=public");
     assert(Plan("related", {{"id", "42"}})["url"] == "https://app-api.pixiv.net/v2/illust/related?filter=for_android&illust_id=42");

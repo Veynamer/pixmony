@@ -203,6 +203,50 @@
     {
       "name": "new_tab",
       "value": "الجديد"
+    },
+    {
+      "name": "enter_keywords",
+      "value": "أدخل كلمات البحث"
+    },
+    {
+      "name": "bookmark_tags",
+      "value": "الوسوم المحفوظة"
+    },
+    {
+      "name": "no_saved_tags",
+      "value": "لا توجد وسوم محفوظة بعد"
+    },
+    {
+      "name": "view_all",
+      "value": "عرض الكل"
+    },
+    {
+      "name": "popular_tags",
+      "value": "الوسوم الشائعة"
+    },
+    {
+      "name": "search_history",
+      "value": "سجل البحث"
+    },
+    {
+      "name": "clear_history",
+      "value": "مسح السجل"
+    },
+    {
+      "name": "save_tag",
+      "value": "حفظ الوسم"
+    },
+    {
+      "name": "remove_tag",
+      "value": "إزالة الوسم"
+    },
+    {
+      "name": "no_popular_tags",
+      "value": "لا توجد وسوم شائعة بعد"
+    },
+    {
+      "name": "search_save_failed",
+      "value": "تعذر حفظ تغييرات البحث. حاول مجددًا."
     }
   ]
 }

@@ -3,7 +3,7 @@ import { http } from '@kit.NetworkKit';
 import { cryptoFramework } from '@kit.CryptoArchitectureKit';
 import { util } from '@kit.ArkTS';
 import { common } from '@kit.AbilityKit';
-import { Artwork, FeedPage, UserProfile, Session, RequestArgs, RequestPlan } from '../model/Models';
+import { Artwork, FeedPage, UserProfile, Session, RequestArgs, RequestPlan, TrendingTag } from '../model/Models';
 import { Vault } from './Vault';
 
 export class Client {
@@ -120,6 +120,16 @@ export class Client {
   }
   async bookmark(item: Artwork): Promise<void> {
     await this.call(item.bookmarked ? 'bookmarkDelete' : 'bookmarkAdd', { id: item.id });
+  }
+  async searchOwner(): Promise<string> {
+    const generation = this.generation;
+    await this.ensureSession();
+    if (generation !== this.generation) throw new Error('STALE');
+    return this.session?.userId ?? '';
+  }
+  async trending(): Promise<TrendingTag[]> {
+    const raw = await this.call('trending', {});
+    return JSON.parse(core.dispatch('decodeTrending', raw)) as TrendingTag[];
   }
   async profile(userId?: string): Promise<UserProfile> {
     const raw = await this.call('profile', { userId: userId });

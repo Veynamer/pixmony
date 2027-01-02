@@ -203,6 +203,50 @@
     {
       "name": "new_tab",
       "value": "动态"
+    },
+    {
+      "name": "enter_keywords",
+      "value": "输入关键词"
+    },
+    {
+      "name": "bookmark_tags",
+      "value": "收藏的标签"
+    },
+    {
+      "name": "no_saved_tags",
+      "value": "暂无收藏标签"
+    },
+    {
+      "name": "view_all",
+      "value": "查看全部"
+    },
+    {
+      "name": "popular_tags",
+      "value": "热门标签"
+    },
+    {
+      "name": "search_history",
+      "value": "搜索历史"
+    },
+    {
+      "name": "clear_history",
+      "value": "清空历史"
+    },
+    {
+      "name": "save_tag",
+      "value": "收藏标签"
+    },
+    {
+      "name": "remove_tag",
+      "value": "移除标签"
+    },
+    {
+      "name": "no_popular_tags",
+      "value": "暂无热门标签"
+    },
+    {
+      "name": "search_save_failed",
+      "value": "无法保存搜索更改，请重试。"
     }
   ]
 }

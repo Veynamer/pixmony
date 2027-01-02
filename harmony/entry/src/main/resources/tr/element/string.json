@@ -203,6 +203,50 @@
     {
       "name": "new_tab",
       "value": "Yeni"
+    },
+    {
+      "name": "enter_keywords",
+      "value": "Anahtar kelimeleri girin"
+    },
+    {
+      "name": "bookmark_tags",
+      "value": "Kaydedilen etiketler"
+    },
+    {
+      "name": "no_saved_tags",
+      "value": "Henüz kaydedilen etiket yok"
+    },
+    {
+      "name": "view_all",
+      "value": "Tümünü gör"
+    },
+    {
+      "name": "popular_tags",
+      "value": "Popüler etiketler"
+    },
+    {
+      "name": "search_history",
+      "value": "Arama geçmişi"
+    },
+    {
+      "name": "clear_history",
+      "value": "Geçmişi temizle"
+    },
+    {
+      "name": "save_tag",
+      "value": "Etiketi kaydet"
+    },
+    {
+      "name": "remove_tag",
+      "value": "Etiketi kaldır"
+    },
+    {
+      "name": "no_popular_tags",
+      "value": "Henüz popüler etiket yok"
+    },
+    {
+      "name": "search_save_failed",
+      "value": "Arama değişiklikleri kaydedilemedi. Tekrar deneyin."
     }
   ]
 }

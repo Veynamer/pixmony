@@ -203,6 +203,50 @@
     {
       "name": "new_tab",
       "value": "新着"
+    },
+    {
+      "name": "enter_keywords",
+      "value": "キーワードを入力"
+    },
+    {
+      "name": "bookmark_tags",
+      "value": "保存したタグ"
+    },
+    {
+      "name": "no_saved_tags",
+      "value": "保存したタグはありません"
+    },
+    {
+      "name": "view_all",
+      "value": "すべて見る"
+    },
+    {
+      "name": "popular_tags",
+      "value": "人気のタグ"
+    },
+    {
+      "name": "search_history",
+      "value": "検索履歴"
+    },
+    {
+      "name": "clear_history",
+      "value": "履歴を消去"
+    },
+    {
+      "name": "save_tag",
+      "value": "タグを保存"
+    },
+    {
+      "name": "remove_tag",
+      "value": "タグを削除"
+    },
+    {
+      "name": "no_popular_tags",
+      "value": "人気のタグはまだありません"
+    },
+    {
+      "name": "search_save_failed",
+      "value": "検索の変更を保存できませんでした。もう一度お試しください。"
     }
   ]
 }

@@ -203,6 +203,50 @@
     {
       "name": "new_tab",
       "value": "Nouveautés"
+    },
+    {
+      "name": "enter_keywords",
+      "value": "Saisir des mots-clés"
+    },
+    {
+      "name": "bookmark_tags",
+      "value": "Tags enregistrés"
+    },
+    {
+      "name": "no_saved_tags",
+      "value": "Aucun tag enregistré"
+    },
+    {
+      "name": "view_all",
+      "value": "Tout afficher"
+    },
+    {
+      "name": "popular_tags",
+      "value": "Tags populaires"
+    },
+    {
+      "name": "search_history",
+      "value": "Historique de recherche"
+    },
+    {
+      "name": "clear_history",
+      "value": "Effacer l’historique"
+    },
+    {
+      "name": "save_tag",
+      "value": "Enregistrer le tag"
+    },
+    {
+      "name": "remove_tag",
+      "value": "Supprimer le tag"
+    },
+    {
+      "name": "no_popular_tags",
+      "value": "Aucun tag populaire pour le moment"
+    },
+    {
+      "name": "search_save_failed",
+      "value": "Impossible d’enregistrer les modifications de recherche. Réessayez."
     }
   ]
 }

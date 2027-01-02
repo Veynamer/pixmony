@@ -203,6 +203,50 @@
     {
       "name": "new_tab",
       "value": "New"
+    },
+    {
+      "name": "enter_keywords",
+      "value": "Enter keywords"
+    },
+    {
+      "name": "bookmark_tags",
+      "value": "Bookmarked tags"
+    },
+    {
+      "name": "no_saved_tags",
+      "value": "No saved tags yet"
+    },
+    {
+      "name": "view_all",
+      "value": "View all"
+    },
+    {
+      "name": "popular_tags",
+      "value": "Popular tags"
+    },
+    {
+      "name": "search_history",
+      "value": "Search history"
+    },
+    {
+      "name": "clear_history",
+      "value": "Clear history"
+    },
+    {
+      "name": "save_tag",
+      "value": "Save tag"
+    },
+    {
+      "name": "remove_tag",
+      "value": "Remove tag"
+    },
+    {
+      "name": "no_popular_tags",
+      "value": "No popular tags yet"
+    },
+    {
+      "name": "search_save_failed",
+      "value": "Could not save your search changes. Try again."
     }
   ]
 }

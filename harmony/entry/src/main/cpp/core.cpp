@@ -89,6 +89,7 @@ Json Plan(const std::string &op, const Json &a) {
     if (op == "recommended") path = "v1/illust/recommended?filter=for_android";
     else if (op == "manga") path = "v1/manga/recommended?filter=for_android";
     else if (op == "ranking") path = "v1/illust/ranking?mode=day&filter=for_android";
+    else if (op == "trending") path = "v1/trending-tags/illust?filter=for_android";
     else if (op == "following") path = "v2/illust/follow?restrict=public";
     else if (op == "bookmarks") path = "v1/user/bookmarks/illust?restrict=public&user_id=" + Id(a.at("userId"));
     else if (op == "search") {
@@ -167,6 +168,21 @@ Json DecodeFeed(const Json &r) {
             {"width", i.value("width", 0)}, {"height", i.value("height", 0)}});
     }
     return {{"items", items}, {"next", Next(r.value("next_url", Json(nullptr)))}};
+}
+Json DecodeTrending(const Json &r) {
+    if (r.contains("error")) throw std::runtime_error("Pixiv API error");
+    Json tags = Json::array();
+    for (const auto &tag : r.at("trend_tags")) {
+        auto name = tag.value("tag", "");
+        if (name.empty()) continue;
+        const auto urls = tag.value("illust", Json::object()).value("image_urls", Json::object());
+        auto preview = Image(urls.value("square_medium", Json("")));
+        if (preview.empty()) preview = Image(urls.value("medium", Json("")));
+        auto translation = tag.value("translated_name", Json(nullptr));
+        tags.push_back({{"name", name}, {"translation", translation.is_string() ? translation.get<std::string>() : ""},
+            {"preview", preview}});
+    }
+    return tags;
 }
 Json DecodeProfile(const Json &r) {
     if (r.contains("error")) throw std::runtime_error("Pixiv API error");

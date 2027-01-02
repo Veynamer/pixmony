@@ -203,6 +203,50 @@
     {
       "name": "new_tab",
       "value": "새 소식"
+    },
+    {
+      "name": "enter_keywords",
+      "value": "검색어 입력"
+    },
+    {
+      "name": "bookmark_tags",
+      "value": "저장한 태그"
+    },
+    {
+      "name": "no_saved_tags",
+      "value": "저장한 태그가 없습니다"
+    },
+    {
+      "name": "view_all",
+      "value": "모두 보기"
+    },
+    {
+      "name": "popular_tags",
+      "value": "인기 태그"
+    },
+    {
+      "name": "search_history",
+      "value": "검색 기록"
+    },
+    {
+      "name": "clear_history",
+      "value": "기록 지우기"
+    },
+    {
+      "name": "save_tag",
+      "value": "태그 저장"
+    },
+    {
+      "name": "remove_tag",
+      "value": "태그 삭제"
+    },
+    {
+      "name": "no_popular_tags",
+      "value": "아직 인기 태그가 없습니다"
+    },
+    {
+      "name": "search_save_failed",
+      "value": "검색 변경 사항을 저장하지 못했습니다. 다시 시도해 주세요."
     }
   ]
 }

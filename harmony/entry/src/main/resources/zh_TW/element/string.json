@@ -203,6 +203,50 @@
     {
       "name": "new_tab",
       "value": "動態"
+    },
+    {
+      "name": "enter_keywords",
+      "value": "輸入關鍵字"
+    },
+    {
+      "name": "bookmark_tags",
+      "value": "收藏的標籤"
+    },
+    {
+      "name": "no_saved_tags",
+      "value": "尚無收藏標籤"
+    },
+    {
+      "name": "view_all",
+      "value": "查看全部"
+    },
+    {
+      "name": "popular_tags",
+      "value": "熱門標籤"
+    },
+    {
+      "name": "search_history",
+      "value": "搜尋記錄"
+    },
+    {
+      "name": "clear_history",
+      "value": "清除記錄"
+    },
+    {
+      "name": "save_tag",
+      "value": "收藏標籤"
+    },
+    {
+      "name": "remove_tag",
+      "value": "移除標籤"
+    },
+    {
+      "name": "no_popular_tags",
+      "value": "尚無熱門標籤"
+    },
+    {
+      "name": "search_save_failed",
+      "value": "無法儲存搜尋變更，請重試。"
     }
   ]
 }

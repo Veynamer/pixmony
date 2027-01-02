@@ -203,6 +203,50 @@
     {
       "name": "new_tab",
       "value": "नया"
+    },
+    {
+      "name": "enter_keywords",
+      "value": "कीवर्ड दर्ज करें"
+    },
+    {
+      "name": "bookmark_tags",
+      "value": "सहेजे गए टैग"
+    },
+    {
+      "name": "no_saved_tags",
+      "value": "अभी कोई सहेजा गया टैग नहीं है"
+    },
+    {
+      "name": "view_all",
+      "value": "सभी देखें"
+    },
+    {
+      "name": "popular_tags",
+      "value": "लोकप्रिय टैग"
+    },
+    {
+      "name": "search_history",
+      "value": "खोज इतिहास"
+    },
+    {
+      "name": "clear_history",
+      "value": "इतिहास मिटाएँ"
+    },
+    {
+      "name": "save_tag",
+      "value": "टैग सहेजें"
+    },
+    {
+      "name": "remove_tag",
+      "value": "टैग हटाएँ"
+    },
+    {
+      "name": "no_popular_tags",
+      "value": "अभी कोई लोकप्रिय टैग नहीं है"
+    },
+    {
+      "name": "search_save_failed",
+      "value": "खोज के बदलाव सहेजे नहीं जा सके। फिर से कोशिश करें।"
     }
   ]
 }

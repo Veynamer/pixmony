@@ -27,6 +27,7 @@ export interface UserProfile {
   following: number;
 }
 export interface FeedPage { items: Artwork[]; next: string; }
+export interface TrendingTag { name: string; translation: string; preview: string; }
 export interface Session {
   accessToken: string;
   refreshToken: string;

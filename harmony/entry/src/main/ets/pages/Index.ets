@@ -9,6 +9,7 @@ import { UserPage, UserRoute } from '../components/UserPage';
 import { About } from '../components/About';
 import { glassTabs, glassTitle } from '../components/NativeStyle';
 import { GlassIconButton } from '../components/GlassIconButton';
+import { SearchPage } from '../components/SearchPage';
 
 const TAB_TRANSITION_MS: number = 260;
 
@@ -20,7 +21,7 @@ struct Index {
   private manga: Scroller = new Scroller();
   private ranking: Scroller = new Scroller();
   private following: Scroller = new Scroller();
-  private search: Scroller = new Scroller();
+  private searchInput: SearchController = new SearchController();
   private account: ListScroller = new ListScroller();
   private sectionSwiper: SwiperController = new SwiperController();
   @State private selected: number = 0;
@@ -28,10 +29,20 @@ struct Index {
   @State private epoch: number = 0;
   @State private input: string = '';
   @State private query: string = '';
+  @State private searchEditing: boolean = false;
   @State private titleBottom: number = 0;
   @State private sectionsBottom: number = 0;
   @State private contentTop: number = 0;
   private open(item: Artwork): void { this.paths.pushPath({ name: 'artwork', param: item }); }
+  private submitSearch(word: string): void {
+    const query = word.trim();
+    if (!query) return;
+    this.input = query; this.query = query;
+    this.searchInput.stopEditing(); this.searchEditing = false;
+  }
+  private leaveSearch(): void {
+    this.searchInput.stopEditing(); this.searchEditing = false; this.input = ''; this.query = '';
+  }
   private switchSection(index: number): void {
     if (index === this.section) { return; }
     this.section = index;
@@ -40,6 +51,10 @@ struct Index {
   private header(): HdsNavigationTitleBarOptions {
     const options = glassTitle($r('app.string.app_name'));
     options.enableComponentSafeArea = false;
+    if (this.selected === 3) {
+      options.content = { stackBuilder: () => { this.searchHeader(); } };
+      return options;
+    }
     options.content = {
       title: { mainTitle: $r('app.string.app_name') },
       stackBuilder: () => { this.measureTitle(); },
@@ -59,6 +74,22 @@ struct Index {
   @Builder
   measureTitle() {
     Column() {}.width('100%').height('100%').hitTestBehavior(HitTestMode.None)
+      .onAreaChange((_old: Area, area: Area) => { this.titleBottom = Number(area.globalPosition.y) + Number(area.height); })
+  }
+  @Builder
+  searchHeader() {
+    Row({ space: 8 }) {
+      if (this.query || this.searchEditing) {
+        GlassIconButton({ glyph: $r('sys.symbol.arrow_left'), label: $r('app.string.go_back'),
+          buttonSize: 40, glass: false, onAction: () => this.leaveSearch() })
+      }
+      Search({ value: this.input, placeholder: $r('app.string.enter_keywords'), controller: this.searchInput })
+        .height(48).layoutWeight(1).maxLength(200).searchButton($r('app.string.search_tab'))
+        .backgroundColor(Color.Transparent).backgroundBlurStyle(BlurStyle.COMPONENT_THICK).borderRadius(24)
+        .onChange((value: string) => { this.input = value; if (!value.trim()) this.query = ''; })
+        .onEditChange((editing: boolean) => { this.searchEditing = editing; })
+        .onSubmit((value: string) => this.submitSearch(value))
+    }.width('100%').height('100%').padding({ left: 16, right: 16 })
       .onAreaChange((_old: Area, area: Area) => { this.titleBottom = Number(area.globalPosition.y) + Number(area.height); })
   }
   @Builder
@@ -87,7 +118,7 @@ struct Index {
       Detail({ item: param as Artwork, onBookmarkChanged: () => { ++this.epoch; },
         onBack: () => this.paths.pop(), onHome: () => { this.paths.clear(); this.selected = 0; },
         onAuthor: (id: string, author: string) => this.paths.pushPath({ name: 'user', param: { id: id, name: author } as UserRoute }),
-        onTag: (tag: string) => { this.paths.clear(); this.input = tag; this.query = tag; this.selected = 3; },
+        onTag: (tag: string) => { this.paths.clear(); this.input = tag; this.query = tag; this.searchEditing = false; this.selected = 3; },
         onRelated: (id: string) => this.paths.pushPath({ name: 'related', param: id }) })
     } else if (name === 'user') {
       UserPage({ route: param as UserRoute, epoch: this.epoch, onOpen: (item: Artwork) => this.open(item) })
@@ -127,14 +158,10 @@ struct Index {
               onOpen: (item: Artwork) => this.open(item) })
           }.clip(false).tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.heart')) }, $r('app.string.new_tab')))
           TabContent() {
-            Column() {
-              Search({ value: this.input, placeholder: $r('app.string.search') })
-                .onChange((value: string) => { this.input = value; })
-                .onSubmit((value: string) => { this.query = value; }).margin(16)
-              Feed({ operation: 'search', scroller: this.search, word: this.query, epoch: this.epoch, active: this.selected === 3,
-                onOpen: (item: Artwork) => this.open(item) }).layoutWeight(1)
-            }.width('100%').height('100%').padding({ top: this.headerGap() })
-          }.tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.magnifyingglass')) }, $r('app.string.search_tab')))
+            SearchPage({ query: this.query, editing: this.searchEditing, epoch: this.epoch, active: this.selected === 3,
+              topInset: this.headerGap() + 16, onSearch: (word: string) => this.submitSearch(word),
+              onOpen: (item: Artwork) => this.open(item) })
+          }.clip(false).tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.magnifyingglass')) }, $r('app.string.search_tab')))
           TabContent() {
             Account({ scroller: this.account, topInset: this.headerGap() + 16, epoch: this.epoch, active: this.selected === 4,
               onProfile: (id: string, name: string) => this.paths.pushPath({ name: 'user', param: { id: id, name: name } as UserRoute }),
