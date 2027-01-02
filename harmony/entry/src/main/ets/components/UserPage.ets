@@ -149,7 +149,7 @@ export struct UserPage {
           Button({ type: ButtonType.Capsule }) {
             Row({ space: 4 }) {
               Text((this.profile?.following ?? 0).toString())
-              Text($r('app.string.following'))
+              Text($r('app.string.followed'))
             }
           }.buttonStyle(ButtonStyleMode.TEXTUAL)
             .onClick(() => this.collection('userFollowing', $r('app.string.following')))

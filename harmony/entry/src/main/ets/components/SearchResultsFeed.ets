@@ -91,6 +91,18 @@ export struct SearchResultsFeed {
     }.width(this.cardWidth).borderRadius(20).onClick(() => this.onUser(user.id, user.name))
   }
   @Builder
+  novelCard(novel: Novel) {
+    Button({ type: ButtonType.Normal }) {
+      Column({ space: 8 }) {
+        ArtworkImage({ src: novel.preview }).width(this.cardWidth).height(this.cardWidth)
+        Text(novel.title).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis }).padding({ left: 12, right: 12 })
+          .fontColor($r('sys.color.ohos_id_color_text_primary'))
+        Text(novel.author).maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).padding({ left: 12, right: 12, bottom: 12 })
+          .fontSize($r('sys.float.ohos_id_text_size_body2')).fontColor($r('sys.color.ohos_id_color_text_secondary'))
+      }.width(this.cardWidth)
+    }.width(this.cardWidth).borderRadius(20).clip(true).onClick(() => this.onNovel(novel))
+  }
+  @Builder
   seriesCard(series: WorkSeries) {
     Button({ type: ButtonType.Normal }) {
       Row({ space: 12 }) {
@@ -121,7 +133,8 @@ export struct SearchResultsFeed {
               if (hit.artwork) { ArtworkCard({ item: hit.artwork, cardWidth: this.cardWidth, compact: true, epoch: this.epoch, onOpen: this.onOpen }) }
               else if (hit.user) { this.userCard(hit.user) }
               else if (hit.novel) {
-                NovelPreviewCard({ novel: hit.novel, epoch: this.epoch, onOpen: this.onNovel, onSeries: this.onSeries })
+                if (this.collection) { NovelPreviewCard({ novel: hit.novel, epoch: this.epoch, onOpen: this.onNovel, onSeries: this.onSeries }) }
+                else { this.novelCard(hit.novel) }
               } else if (hit.series) { this.seriesCard(hit.series) }
             }.width(this.cardWidth)
           }, (hit: SearchHit) => hit.id)
