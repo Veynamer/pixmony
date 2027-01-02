@@ -33,12 +33,14 @@ export struct SettingsDataPage {
   @State private failed: boolean = false;
   @State private diagnostic: string = '';
   private changed: () => void = () => { this.downloads = DownloadQueue.shared.list(); };
-  aboutToAppear(): void { DownloadQueue.shared.onChange(this.changed); }
+  aboutToAppear(): void { if (this.mode === 'downloads') DownloadQueue.shared.onChange(this.changed); }
   aboutToDisappear(): void { ++this.generation; DownloadQueue.shared.offChange(this.changed); }
   private kind(): string { return this.mode === 'blockedUsers' ? 'users' : this.mode === 'blockedTags' ? 'tags' : this.mode === 'blockedNovels' ? 'novels' : 'artworks'; }
   private load(): void {
-    this.downloads = DownloadQueue.shared.list(); this.accounts = AccountStore.shared.list();
-    this.history = HistoryStore.shared.list(Client.shared.userId()); this.translations = AiClient.shared.list(Client.shared.userId());
+    if (this.mode === 'downloads') this.downloads = DownloadQueue.shared.list();
+    else if (this.mode === 'accounts') this.accounts = AccountStore.shared.list();
+    else if (this.mode === 'history') this.history = HistoryStore.shared.list(Client.shared.userId());
+    else if (this.mode === 'aiData') this.translations = AiClient.shared.list(Client.shared.userId());
     if (this.mode.startsWith('blocked')) this.values = Client.shared.blockedEntries(this.kind());
     if (this.mode === 'cloudMutes') this.loadCloud();
     if (this.mode === 'aiModels') this.models();
@@ -219,7 +221,7 @@ export struct SettingsDataPage {
         if (this.busy) { ListItem() { LoadingProgress().width(32).height(32) } }
         if (this.failed) { ListItem() { Text($r('app.string.request_failed')).padding(16) } }
       }.width('100%').height('100%').padding({ left: 16, right: 16 }).contentStartOffset(16).contentEndOffset(32).clip(false)
-    }.titleBar(glassTitle(this.title())).onShown(() => this.load()).onHidden(() => { ++this.generation; this.busy = false; })
+    }.backgroundColor($r('sys.color.ohos_id_color_background')).titleBar(glassTitle(this.title())).onShown(() => this.load()).onHidden(() => { ++this.generation; this.busy = false; })
   }
   private async cloudHistory(): Promise<void> {
     this.busy = true; this.failed = false;

@@ -22,7 +22,7 @@ export class AiClient {
   private storage?: preferences.Preferences;
   private active: number = 0;
   private waiters: Array<() => void> = [];
-  init(context: common.Context): void { this.storage = preferences.getPreferencesSync(context, { name: 'pixmony-translations' }); SettingsStore.shared.onChange(() => this.drain()); }
+  init(context: common.Context): void { this.storage = preferences.getPreferencesSync(context, { name: 'pixmony-translations' }); SettingsStore.shared.onChange((keys: string[]) => { if (keys.includes('aiMaxConcurrentRequests')) this.drain(); }); }
   list(owner: string): TranslationEntry[] {
     try { return JSON.parse(this.storage?.getSync(owner, '[]') as string ?? '[]') as TranslationEntry[]; } catch (_) { return []; }
   }

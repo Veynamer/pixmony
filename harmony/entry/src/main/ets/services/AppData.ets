@@ -47,12 +47,14 @@ export class AppData {
     } finally { await fileIo.close(file); }
   }
   static async restore(backup: Backup): Promise<void> {
+    const values: Record<string, string> = {};
     for (const section of ['general', 'appearance', 'network', 'browsing', 'search', 'history', 'privacy', 'reader', 'ai', 'download']) {
       for (const item of settingItems(section)) {
         const value = backup.settings[item.key];
-        if (item.key !== 'aiApiKey' && typeof value === 'string') await SettingsStore.shared.set(item.key, value);
+        if (item.key !== 'aiApiKey' && typeof value === 'string') values[item.key] = value;
       }
     }
+    await SettingsStore.shared.setMany(values);
     for (const kind of ['users', 'tags', 'artworks', 'novels']) {
       const values = backup.blocks[kind]; if (!Array.isArray(values)) continue;
       for (const value of Client.shared.blockedEntries(kind)) await Client.shared.setBlocked(kind, value, false);

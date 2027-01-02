@@ -34,7 +34,7 @@ export function settingsTitle(section: string): ResourceStr {
   if (section === 'accounts') return $r('app.string.switch_account');
   return $r('app.string.setting');
 }
-export function settingItems(section: string): SettingItem[] {
+function createSettingItems(section: string): SettingItem[] {
   if (section === 'general') return [choice('language', $r('app.string.app_language'), '', [
     { value: '', label: $r('app.string.label_default') }, { value: 'en', label: 'English' }, { value: 'ru', label: 'Русский' },
     { value: 'zh-Hans', label: '简体中文' }, { value: 'zh-Hant', label: '繁體中文' }, { value: 'ja', label: '日本語' },
@@ -102,4 +102,19 @@ export function settingItems(section: string): SettingItem[] {
     choice('ugoiraFormat', $r('app.string.ugoira_export_format'), 'gif', [{ value: 'gif', label: 'GIF' }, { value: 'zip', label: 'ZIP' }]),
     toggle('saveAskEveryTime', $r('app.string.save_ask_every_time'), false), toggle('skipExisting', $r('app.string.skip_existing_downloads'), true)];
   return [];
+}
+
+// 资源对象可随语言重新解析；目录定义只构造一次，不在布局/滚动时创建。
+const catalog: Map<string, SettingItem[]> = new Map();
+const definitions: Map<string, SettingItem> = new Map();
+export function settingItems(section: string): SettingItem[] {
+  let items = catalog.get(section);
+  if (!items) { items = createSettingItems(section); catalog.set(section, items); items.forEach((item: SettingItem) => definitions.set(item.key, item)); }
+  return items;
+}
+export function settingDefinition(key: string): SettingItem | undefined {
+  if (!definitions.has(key)) {
+    for (const section of ['general', 'appearance', 'network', 'browsing', 'search', 'history', 'privacy', 'reader', 'ai', 'download']) settingItems(section);
+  }
+  return definitions.get(key);
 }

@@ -87,3 +87,9 @@ Huawei отдаёт руководства через JavaScript-приложе�
 文件输出依据 OpenHarmony 官方 save-user-file.md 的 DOWNLOAD 模式获取应用下载目录及持久授权，再经 fileUri.FileUri 转为可操作路径。用户选择逐次另存时使用 DocumentViewPicker.save 的 newFileNames。网络图片通过 requestInStream 分片落盘；成功响应、数据结束、非空内容及 Content-Length 一致后才交给 ImageSource 读取尺寸，不做缩放和重编码。常规目录使用同目录临时副本与 rename 提交，队列并发在执行入口限制为 1–6，默认 2。另存 URI 按平台能力通过目标 FD 拷贝。
 
 官方参考：OpenHarmony docs/master/en/application-dev/file-management/save-user-file.md、reference/apis-core-file-kit/js-apis-file-picker.md、js-apis-file-fs.md、reference/apis-arkui/arkui-ts/ts-container-listitemgroup.md、ts-basic-components-toggle.md、ts-basic-components-select.md、ts-basic-components-slider.md。SDK 6.1.1 (24) 的 ArkTS 类型检查仅由 CI 执行。
+
+### 设置性能修订
+
+设置目录及选项定义缓存为稳定引用；Preferences 在初始化时读取一次，渲染、选择器和滚动相关读取只访问内存快照。原生系统权限/语言操作不放入逐行布局。控制行拆为独立组件，静态文字和导航行采用 renderGroup，保留 Toggle/Select 自身的原生交互和标题玻璃。设置页使用系统页面背景，使模糊仅采样当前页内容。二级数据页只读取当前分支，不在任意页面打开时解析全部下载、历史和翻译记录。
+
+设置写入先过滤相同值，再批量校验和串行落盘；失败恢复旧快照并允许重试。通知携带真实变更键，下载并发/文件名/阅读偏好等不再触发根推荐流的 epoch 变化，作品列数单独更新网格。Node 直接执行目录与存储实现，验证 10,000 次读取不重复创建资源或跨越 Preferences 桥，验证无效批量写入、失败恢复及快速连续更新。此检查不是设备帧率测量；ADB 未发现连接设备，需用新包复查实际滚动与导航。

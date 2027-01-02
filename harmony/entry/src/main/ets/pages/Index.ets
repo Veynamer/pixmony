@@ -44,7 +44,13 @@ struct Index {
   @State private titleBottom: number = 0;
   @State private sectionsBottom: number = 0;
   @State private contentTop: number = 0;
-  private settingsChanged: () => void = () => { ++this.epoch; };
+  @State private gridRevision: number = 0;
+  @State private floatingNavigation: boolean = SettingsStore.shared.bool('liquidGlassNavigation', true);
+  private settingsChanged: (keys: string[]) => void = (keys: string[]) => {
+    if (keys.includes('liquidGlassNavigation')) this.floatingNavigation = SettingsStore.shared.bool('liquidGlassNavigation', true);
+    if (keys.includes('isR18Enabled')) ++this.epoch;
+    if (keys.includes('spanCountPortrait') || keys.includes('spanCountLandscape')) ++this.gridRevision;
+  };
   aboutToAppear(): void { SettingsStore.shared.onChange(this.settingsChanged); this.openDownloadIntent(); }
   private openDownloadIntent(): void {
     if (!this.downloadIntent) return; this.downloadIntent = 0;
@@ -208,11 +214,11 @@ struct Index {
       UserReportPage({ userId: param as string, onComplete: () => this.paths.pop() })
     } else if (name === 'bookmarks') {
       HdsNavDestination() {
-        Feed({ operation: 'bookmarks', epoch: this.epoch, bottomInset: 16, onOpen: (item: Artwork) => this.open(item) })
+        Feed({ gridRevision: this.gridRevision, operation: 'bookmarks', epoch: this.epoch, bottomInset: 16, onOpen: (item: Artwork) => this.open(item) })
       }.titleBar(glassTitle($r('app.string.bookmarks')))
     } else if (name === 'related') {
       HdsNavDestination() {
-        Feed({ operation: 'related', artworkId: param as string, epoch: this.epoch, bottomInset: 16,
+        Feed({ gridRevision: this.gridRevision, operation: 'related', artworkId: param as string, epoch: this.epoch, bottomInset: 16,
           onOpen: (item: Artwork) => this.open(item) })
       }.titleBar(glassTitle($r('app.string.related_works')))
     } else if (name === 'searchInput') {
@@ -232,9 +238,9 @@ struct Index {
         HdsTabs({ barPosition: BarPosition.End, index: this.selected }) {
           TabContent() {
             Swiper(this.sectionSwiper) {
-              Feed({ operation: 'recommended', scroller: this.illustrations, topInset: this.headerGap() + 16, epoch: this.epoch, active: this.selected === 0 && this.section === 0,
+              Feed({ gridRevision: this.gridRevision, operation: 'recommended', scroller: this.illustrations, topInset: this.headerGap() + 16, epoch: this.epoch, active: this.selected === 0 && this.section === 0,
                 onOpen: (item: Artwork) => this.open(item) })
-              Feed({ operation: 'manga', scroller: this.manga, topInset: this.headerGap() + 16, epoch: this.epoch, active: this.selected === 0 && this.section === 1,
+              Feed({ gridRevision: this.gridRevision, operation: 'manga', scroller: this.manga, topInset: this.headerGap() + 16, epoch: this.epoch, active: this.selected === 0 && this.section === 1,
                 onOpen: (item: Artwork) => this.open(item) })
             }.index(0).loop(false).indicator(false).cachedCount(1)
               .duration(TAB_TRANSITION_MS).curve(Curve.EaseInOut)
@@ -243,11 +249,11 @@ struct Index {
               .width('100%').height('100%').clip(false)
           }.clip(false).tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.house')) }, $r('app.string.home_tab')))
           TabContent() {
-            Feed({ operation: 'ranking', scroller: this.ranking, topInset: this.headerGap() + 16, epoch: this.epoch, active: this.selected === 1,
+            Feed({ gridRevision: this.gridRevision, operation: 'ranking', scroller: this.ranking, topInset: this.headerGap() + 16, epoch: this.epoch, active: this.selected === 1,
               onOpen: (item: Artwork) => this.open(item) })
           }.clip(false).tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.ranking')) }, $r('app.string.ranking')))
           TabContent() {
-            Feed({ operation: 'following', scroller: this.following, topInset: this.headerGap() + 16, epoch: this.epoch, active: this.selected === 2,
+            Feed({ gridRevision: this.gridRevision, operation: 'following', scroller: this.following, topInset: this.headerGap() + 16, epoch: this.epoch, active: this.selected === 2,
               onOpen: (item: Artwork) => this.open(item) })
           }.clip(false).tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.heart')) }, $r('app.string.new_tab')))
           TabContent() {
@@ -265,7 +271,7 @@ struct Index {
               } })
           }.clip(false).tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.person')) }, $r('app.string.account')))
         }.barOverlap(true).vertical(false).animationDuration(TAB_TRANSITION_MS)
-          .barFloatingStyle(SettingsStore.shared.bool('liquidGlassNavigation', true) ? glassTabs(8) : undefined)
+          .barFloatingStyle(this.floatingNavigation ? glassTabs(8) : undefined)
           .onChange((index: number) => { this.selected = index; }).width('100%').height('100%').clip(false)
         if (this.selected === 0) {
           GlassIconButton({ glyph: $r('sys.symbol.bookmark'), label: $r('app.string.bookmarks'), buttonSize: 56,

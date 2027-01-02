@@ -8,6 +8,9 @@ import { ArtworkCard } from './ArtworkCard';
 @Component
 export struct Feed {
   scroller: Scroller = new Scroller();
+  @Prop @Watch('layoutGrid') gridRevision: number = 0;
+  private viewportWidth: number = 0;
+  private viewportHeight: number = 0;
   @Prop operation: string = 'recommended';
   @Prop @Watch('invalidate') epoch: number = 0;
   @Prop @Watch('activate') active: boolean = true;
@@ -42,6 +45,13 @@ export struct Feed {
     this.model.reset(this.operation, { word: this.word.trim(), userId: this.userId || undefined, id: this.artworkId || undefined });
     this.activate();
   }
+  private layoutGrid(): void {
+    const width = this.viewportWidth; if (width <= 0) return;
+    const landscape = width > this.viewportHeight;
+    const preferred = SettingsStore.shared.number(landscape ? 'spanCountLandscape' : 'spanCountPortrait', landscape ? -1 : 2);
+    const count = preferred > 0 ? Math.max(2, Math.min(4, preferred)) : width >= 840 ? 4 : width >= 600 ? 3 : 2;
+    this.columns = '1fr '.repeat(count).trim(); this.cardWidth = Math.max(1, (width - (count - 1) * 8) / count);
+  }
   @Builder
   status() {
     if (!Client.shared.signedIn()) {
@@ -72,11 +82,7 @@ export struct Feed {
           .onScrollIndex((_first: number, last: number) => this.model.visible(last))
           .onReachEnd(() => this.model.visible(this.count - 1))
           .onAreaChange((_old: Area, area: Area) => {
-            const width = Number(area.width);
-            const preferred = SettingsStore.shared.number(width > Number(area.height) ? 'spanCountLandscape' : 'spanCountPortrait', width > Number(area.height) ? -1 : 2);
-            const count = preferred > 0 ? Math.max(2, Math.min(4, preferred)) : width >= 840 ? 4 : width >= 600 ? 3 : 2;
-            this.columns = '1fr '.repeat(count).trim();
-            this.cardWidth = Math.max(1, (width - (count - 1) * 8) / count);
+            this.viewportWidth = Number(area.width); this.viewportHeight = Number(area.height); this.layoutGrid();
           })
       }.layoutWeight(1).clip(false).onRefreshing(() => { this.model.refresh(); if (!this.busy) this.refreshing = false; })
       if (this.count > 0 && this.error) { Column() { this.status() }.padding({ bottom: this.bottomInset }) }

@@ -3,6 +3,7 @@ import { SettingItem, SettingOption, settingItems, settingsTitle } from '../mode
 import { SettingsStore } from '../services/SettingsStore';
 import { Vault } from '../services/Vault';
 import { Client } from '../services/Client';
+import { SettingControl } from './SettingControl';
 import { glassTitle } from './NativeStyle';
 
 @Component
@@ -15,14 +16,16 @@ export struct SettingsPage {
   @State private edited: string = '';
   @State private field: SettingItem = { key: '', title: '', type: 'text', fallback: '' };
   @State private busy: boolean = false;
-  aboutToAppear(): void { this.load(); }
+  private items: SettingItem[] = [];
+  private sections: string[] = ['browsing', 'search', 'history', 'privacy', 'block', 'reader', 'ai'];
+  aboutToAppear(): void { this.items = settingItems(this.section || 'general'); this.load(); }
   private label(value: ResourceStr): string {
     if (typeof value === 'string') return value;
     return this.getUIContext().getHostContext()?.resourceManager.getStringSync(value.id) ?? '';
   }
   private load(): void {
     const values: Record<string, string> = {};
-    settingItems(this.section || 'general').forEach((item: SettingItem) => { values[item.key] = SettingsStore.shared.text(item.key, item.fallback); });
+    this.items.forEach((item: SettingItem) => { values[item.key] = SettingsStore.shared.text(item.key, item.fallback); });
     this.values = values;
   }
   private choose(item: SettingItem, value: string): void {
@@ -45,6 +48,7 @@ export struct SettingsPage {
     finally { this.busy = false; }
   }
   private async change(item: SettingItem, value: string): Promise<void> {
+    if (item.key !== 'aiApiKey' && value === SettingsStore.shared.text(item.key, item.fallback)) return;
     this.busy = true;
     try {
       if (item.type === 'number' && (!Number.isInteger(Number(value)) || Number(value) < (item.min ?? 0) || Number(value) > (item.max ?? 0))) throw new Error('INVALID_NUMBER');
@@ -73,7 +77,7 @@ export struct SettingsPage {
     Row({ space: 12 }) {
       Text(settingsTitle(section)).layoutWeight(1)
       SymbolGlyph($r('sys.symbol.chevron_right')).fontSize(14).fontColor([$r('sys.color.ohos_id_color_text_secondary')])
-    }.padding(20).width('100%').onClick(() => this.onNavigate(section)).focusable(true).accessibilityGroup(true)
+    }.padding(20).width('100%').onClick(() => this.onNavigate(section)).focusable(true).accessibilityGroup(true).renderGroup(true)
   }
   @Builder
   action(title: ResourceStr, action: string) {
@@ -82,26 +86,8 @@ export struct SettingsPage {
   }
   @Builder
   row(item: SettingItem) {
-    Row({ space: 16 }) {
-      Column({ space: 6 }) {
-        Text(item.title).fontSize($r('sys.float.ohos_id_text_size_body1')).width('100%')
-        if (item.description) { Text(item.description).fontSize($r('sys.float.ohos_id_text_size_body2')).fontColor($r('sys.color.ohos_id_color_text_secondary')).width('100%') }
-        if (item.type === 'number' || item.type === 'text') {
-          Text(item.key === 'aiApiKey' ? '••••••••' : this.values[item.key] || item.fallback || $r('app.string.ai_not_set'))
-            .fontSize($r('sys.float.ohos_id_text_size_body2')).fontColor($r('sys.color.ohos_id_color_text_secondary')).maxLines(3).width('100%')
-        }
-      }.layoutWeight(1).alignItems(HorizontalAlign.Start)
-      if (item.type === 'toggle') {
-        Toggle({ type: ToggleType.Switch, isOn: this.values[item.key] === 'true' }).enabled(!this.busy)
-          .accessibilityText(this.label(item.title)).onChange((value: boolean) => { this.change(item, value ? 'true' : 'false'); })
-      } else if (item.type === 'choice') {
-        Select((item.options ?? []).map((option: SettingOption): SelectOption => { return { value: option.label }; }))
-          .selected((item.options ?? []).findIndex((option: SettingOption) => option.value === this.values[item.key]))
-          .value(item.options?.find((option: SettingOption) => option.value === this.values[item.key])?.label ?? '')
-          .constraintSize({ maxWidth: '52%' }).enabled(!this.busy).accessibilityText(this.label(item.title))
-          .onSelect((index: number) => { const option = item.options?.[index]; if (option) this.choose(item, option.value); })
-      } else { SymbolGlyph($r('sys.symbol.chevron_right')).fontSize(14) }
-    }.padding(20).width('100%').onClick(() => { if (item.type === 'text' || item.type === 'number') this.edit(item); })
+    SettingControl({ item: item, value: this.values[item.key] ?? item.fallback,
+      onValue: (value: string) => this.choose(item, value), onEdit: () => { this.edit(item); } })
   }
   @Builder
   editor() {
@@ -129,13 +115,13 @@ export struct SettingsPage {
         if (!this.section) {
           ListItem() { this.heading($r('app.string.settings_section_general')) }
           ListItemGroup({ style: ListItemGroupStyle.CARD }) {
-            ForEach(settingItems('general'), (item: SettingItem) => { ListItem() { this.row(item) } }, (item: SettingItem) => item.key)
+            ForEach(this.items, (item: SettingItem) => { ListItem() { this.row(item) } }, (item: SettingItem) => item.key)
             ListItem() { this.navigation('appearance') }
             ListItem() { this.navigation('network') }
           }
           ListItem() { this.heading($r('app.string.settings_section_content')) }
           ListItemGroup({ style: ListItemGroupStyle.CARD }) {
-            ForEach(['browsing', 'search', 'history', 'privacy', 'block', 'reader', 'ai'], (section: string) => {
+            ForEach(this.sections, (section: string) => {
               ListItem() { this.navigation(section) }
             }, (section: string) => section)
           }
@@ -152,7 +138,7 @@ export struct SettingsPage {
           }
         } else {
           ListItemGroup({ style: ListItemGroupStyle.CARD }) {
-            ForEach(settingItems(this.section), (item: SettingItem) => { ListItem() { this.row(item) } }, (item: SettingItem) => item.key)
+            ForEach(this.items, (item: SettingItem) => { ListItem() { this.row(item) } }, (item: SettingItem) => item.key)
           }
           if (this.section === 'download') {
             ListItem() { Text($r('app.string.original_download_description')).padding(16).fontColor($r('sys.color.ohos_id_color_text_secondary')) }
@@ -180,8 +166,8 @@ export struct SettingsPage {
             ListItem() { this.action($r('app.string.ai_translation_data_title'), 'aiData') }
           }
         }
-      }.width('100%').height('100%').padding({ left: 16, right: 16 }).contentStartOffset(16).contentEndOffset(32).clip(false)
+      }.width('100%').height('100%').cachedCount(2).padding({ left: 16, right: 16 }).contentStartOffset(16).contentEndOffset(32).clip(false)
         .bindSheet($$this.editing, this.editor, { height: SheetSize.FIT_CONTENT, showClose: true })
-    }.titleBar(glassTitle(settingsTitle(this.section)))
+    }.titleBar(glassTitle(settingsTitle(this.section))).backgroundColor($r('sys.color.ohos_id_color_background'))
   }
 }

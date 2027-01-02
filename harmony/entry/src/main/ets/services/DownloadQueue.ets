@@ -33,7 +33,7 @@ export class DownloadQueue {
     this.tasks.forEach((task: DownloadTask) => {
       if (task.status === 'running' || task.status === 'queued') { task.status = 'paused'; task.progress = 0; }
     });
-    SettingsStore.shared.onChange(() => this.pump());
+    SettingsStore.shared.onChange((keys: string[]) => { if (keys.includes('maxConcurrentDownloads') || keys.includes('backgroundDownloads')) this.pump(); });
   }
   list(): DownloadTask[] { return JSON.parse(JSON.stringify(this.tasks)) as DownloadTask[]; }
   onChange(listener: () => void): void { this.listeners.add(listener); }
