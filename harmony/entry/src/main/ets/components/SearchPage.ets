@@ -166,12 +166,12 @@ export struct SearchPage {
           if (this.storageFailed) { Text($r('app.string.search_save_failed')).padding(12) }
         }.width('100%').padding({ top: this.topInset, bottom: 112 }).alignItems(HorizontalAlign.Start)
           .onAreaChange((_old: Area, area: Area) => { this.gridWidth = Number(area.width); })
-      }.width('100%').height('100%').scrollBar(BarState.Off)
-    }.width('100%').height('100%').onRefreshing(() => { this.busy = false; this.load(); })
+      }.width('100%').height('100%').scrollBar(BarState.Off).clip(false)
+    }.width('100%').height('100%').clip(false).onRefreshing(() => { this.busy = false; this.load(); })
       .padding({ left: 16, right: 16 })
   }
   build() {
-    Column() { this.preview() }.width('100%').height('100%')
+    Column() { this.preview() }.width('100%').height('100%').clip(false)
       .bindSheet($$this.showTags, this.savedTagsSheet(), { height: SheetSize.LARGE, showClose: true })
   }
 }
