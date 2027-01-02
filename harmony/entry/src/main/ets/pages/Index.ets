@@ -277,6 +277,7 @@ struct Index {
         .onAreaChange((_old: Area, area: Area) => { this.contentTop = Number(area.globalPosition.y); })
     }.titleBar(this.header()).titleMode(HdsNavigationTitleMode.MINI).hideBackButton(true)
       .mode(NavigationMode.Auto).navDestination(this.destination).onNavBarStateChange((visible: boolean) => { this.rootVisible = visible; })
-      .width('100%').height('100%').backgroundColor($r('sys.color.ohos_id_color_background'))
+      .width('100%').height('100%').backgroundColor(this.selected === 4 ?
+        $r('sys.color.ohos_id_color_sub_background') : $r('sys.color.ohos_id_color_background'))
   }
 }

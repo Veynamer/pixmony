@@ -176,6 +176,6 @@ export struct SettingsPage {
         }
       }.width('100%').height('100%').cachedCount(2).contentStartOffset(12).contentEndOffset(32).clip(false)
         .bindSheet($$this.editing, this.editor, { height: SheetSize.FIT_CONTENT, showClose: true })
-    }.titleBar(this.titleBar()).backgroundColor($r('sys.color.ohos_id_color_background'))
+    }.titleBar(this.titleBar()).backgroundColor($r('sys.color.ohos_id_color_sub_background'))
   }
 }

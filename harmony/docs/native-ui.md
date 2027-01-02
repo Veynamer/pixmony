@@ -124,3 +124,9 @@ Huawei отдаёт руководства через JavaScript-приложе�
 第 47 次构建的设备截图显示 COMPONENT_REGULAR 产生了不透明灰色背景，不能代表参考图的玻璃材质。升级 API 26 后，组件改用 backgroundSystemMaterial: new uiMaterial.ImmersiveMaterial({ style: uiMaterial.ImmersiveStyle.THIN })；不设置额外背景色和手工圆角，由原生材质负责外观与反色。enableStateAnimation 使程序修改 selectedIndex 时也启用属性动画。保留 HDS 标题原有配置；左右 16 vp、40 vp 最小高度、48 vp 标题底部区域、4 vp 内边距和系统 body1 字号属于应用适配。
 
 依据所下载 SDK 的 @ohos.arkui.advanced.SegmentButtonV2.d.ets 与 @ohos.arkui.uiMaterial.d.ts：backgroundSystemMaterial、ImmersiveMaterial 从 API 26.0.0 公开；enableStateAnimation 从 API 24 提供。材质效果受设备能力及系统设置影响。CI 在编译前核对实际 API 26、材质声明及 UIDesignKit，拒绝误装 API 24。需在新 HAP 上复查玻璃边界、深浅色、大字、点击/滑动/快速反向切换；尚未声称完成设备验收。
+
+### 浅色设置卡片背景（2027-01-02）
+
+手机截图 Screenshot_20270102-184936、184939 显示设置与账号页使用白色页面背景，原生 CARD 分组因此与页面融合；184927 的系统设置参考则为浅灰底上的白色卡片。本次页面改用系统 ohos_id_color_sub_background，保留 ListItemGroupStyle.CARD/ListItemStyle.CARD 的原生卡片颜色。账号根导航同步该背景，覆盖标题及系统区域；设置二级页使用同一背景，下载任务卡片采用 ohos_id_color_background。
+
+颜色依据官方 OpenHarmony [基础资源](https://github.com/openharmony/global_system_resources/blob/master/systemres/main/resources/base/element/color.json)与[深色资源](https://github.com/openharmony/global_system_resources/blob/master/systemres/main/resources/dark/element/color.json)：sub_background 的浅色为 #F1F3F5，深色为黑色，background 及 CARD 表面由系统适配。没有增加自定义固定灰色，也不替换现有 HDS 玻璃材质。参考图位于工作区 pixmony-artifacts/screenshots/light-theme-20270102；修改后设备视觉仍待确认。

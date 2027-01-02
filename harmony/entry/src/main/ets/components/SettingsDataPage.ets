@@ -131,7 +131,7 @@ export struct SettingsDataPage {
                   else if (task.status !== 'success') { Button($r('app.string.retry')).onClick(() => DownloadQueue.shared.retry(task.key)) }
                   Button($r('app.string.remove')).buttonStyle(ButtonStyleMode.TEXTUAL).onClick(() => DownloadQueue.shared.remove(task.key))
                 }
-              }.padding(16).borderRadius(16).backgroundColor($r('sys.color.ohos_id_color_component_normal')).width('100%').alignItems(HorizontalAlign.Start)
+              }.padding(16).borderRadius(16).backgroundColor($r('sys.color.ohos_id_color_background')).width('100%').alignItems(HorizontalAlign.Start)
             }
           }, (task: DownloadTask) => task.key)
           if (!this.downloads.length) { ListItem() { Text($r('app.string.empty')).padding(24) } }
@@ -221,7 +221,7 @@ export struct SettingsDataPage {
         if (this.busy) { ListItem() { LoadingProgress().width(32).height(32) } }
         if (this.failed) { ListItem() { Text($r('app.string.request_failed')).padding(16) } }
       }.width('100%').height('100%').padding({ left: 16, right: 16 }).contentStartOffset(16).contentEndOffset(32).clip(false)
-    }.backgroundColor($r('sys.color.ohos_id_color_background')).titleBar(glassTitle(this.title())).onShown(() => this.load()).onHidden(() => { ++this.generation; this.busy = false; })
+    }.backgroundColor($r('sys.color.ohos_id_color_sub_background')).titleBar(glassTitle(this.title())).onShown(() => this.load()).onHidden(() => { ++this.generation; this.busy = false; })
   }
   private async cloudHistory(): Promise<void> {
     this.busy = true; this.failed = false;

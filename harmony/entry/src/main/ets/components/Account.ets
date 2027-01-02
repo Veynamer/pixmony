@@ -169,5 +169,6 @@ export struct Account {
         }.card()
       }
     }.width('100%').height('100%').cachedCount(2).contentStartOffset(this.topInset).contentEndOffset(96).clip(false)
+      .backgroundColor($r('sys.color.ohos_id_color_sub_background'))
   }
 }
