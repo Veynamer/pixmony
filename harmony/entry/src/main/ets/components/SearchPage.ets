@@ -23,7 +23,7 @@ export struct SearchPage {
   @State private storageFailed: boolean = false;
   @State private showTags: boolean = false;
   @State private tagDraft: string = '';
-  @State private width: number = 328;
+  @State private gridWidth: number = 328;
   private owner: string = '';
   private sequence: number = 0;
   private loaded: boolean = false;
@@ -72,7 +72,7 @@ export struct SearchPage {
   private remember(): void {
     if (!this.active || !this.owner || !this.store || !this.query.trim() || this.recorded === this.query) return;
     this.recorded = this.query;
-    this.persist(this.store.remember(this.owner, this.query));
+    try { this.persist(this.store.remember(this.owner, this.query)); } catch (_) { this.storageFailed = true; }
   }
   private persist(write: Promise<void>): void {
     const sequence = this.sequence;
@@ -88,8 +88,8 @@ export struct SearchPage {
     this.recorded = '';
     try { this.persist(this.store.clearHistory(this.owner)); } catch (_) { this.storageFailed = true; }
   }
-  private columns(): number { return Math.max(2, Math.min(6, Math.floor((this.width + 8) / 112))); }
-  private tileSize(): number { return Math.max(1, (this.width - (this.columns() - 1) * 8) / this.columns()); }
+  private columns(): number { return Math.max(2, Math.min(6, Math.floor((this.gridWidth + 8) / 112))); }
+  private tileSize(): number { return Math.max(1, (this.gridWidth - (this.columns() - 1) * 8) / this.columns()); }
   private gridHeight(): number {
     const rows = Math.ceil(this.trending.length / this.columns());
     return rows * this.tileSize() + Math.max(0, rows - 1) * 8;
@@ -190,7 +190,7 @@ export struct SearchPage {
           }.width('100%').margin({ top: 24 }).alignItems(HorizontalAlign.Start)
           if (this.storageFailed) { Text($r('app.string.search_save_failed')).padding(12) }
         }.width('100%').padding({ top: this.topInset, bottom: 112 }).alignItems(HorizontalAlign.Start)
-          .onAreaChange((_old: Area, area: Area) => { this.width = Number(area.width); })
+          .onAreaChange((_old: Area, area: Area) => { this.gridWidth = Number(area.width); })
       }.width('100%').height('100%').scrollBar(BarState.Off)
     }.width('100%').height('100%').onRefreshing(() => { this.busy = false; this.load(); })
       .padding({ left: 16, right: 16 })

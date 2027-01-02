@@ -167,7 +167,9 @@ struct Index {
               onProfile: (id: string, name: string) => this.paths.pushPath({ name: 'user', param: { id: id, name: name } as UserRoute }),
               onBookmarks: () => this.paths.pushPath({ name: 'bookmarks' }), onFollowing: () => { this.selected = 2; },
               onAbout: () => this.paths.pushPath({ name: 'about' }), onWebLogin: () => this.paths.pushPath({ name: 'login' }),
-              onChanged: () => { this.paths.clear(); ++this.epoch; } })
+              onChanged: () => {
+                this.paths.clear(); this.input = ''; this.query = ''; this.searchEditing = false; ++this.epoch;
+              } })
           }.clip(false).tabBar(BottomTabBarStyle.of({ normal: new SymbolGlyphModifier($r('sys.symbol.person')) }, $r('app.string.account')))
         }.barOverlap(true).vertical(false).animationDuration(TAB_TRANSITION_MS)
           .barFloatingStyle(glassTabs(8))
